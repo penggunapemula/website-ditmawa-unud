@@ -240,3 +240,34 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
         reveal.observe(el);
     });
 }
+<<<<<<< HEAD
+=======
+
+// Filter program layanan; tautan ekspor mengikuti filter aktif.
+const programs = document.querySelector('[data-programs]');
+if (programs) {
+    const tabs = [...programs.querySelectorAll('.prog-tabs button')];
+    const search = programs.querySelector('[data-prog-search]');
+    const items = [...programs.querySelectorAll('.prog-list li')];
+    let cat = new URLSearchParams(location.search).get('kategori') || '';
+    const apply = () => {
+        const q = search.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach((li) => {
+            li.hidden = !((!cat || li.dataset.cat === cat) && li.textContent.toLowerCase().includes(q));
+            if (!li.hidden) shown++;
+        });
+        tabs.forEach((t) => t.setAttribute('aria-pressed', t.dataset.cat === cat));
+        programs.querySelector('[data-prog-count]').textContent = shown ? `${shown} program ditampilkan` : 'Tidak ada program yang cocok. Ubah kata kunci atau pilih Semua.';
+        programs.querySelectorAll('[data-prog-export]').forEach((a) => { a.href = `${programs.dataset.export}/${a.dataset.progExport}?${new URLSearchParams({ kategori: cat, q: search.value.trim() })}`; });
+    };
+    const animate = () => (document.startViewTransition ? document.startViewTransition(apply) : apply());
+    tabs.forEach((t) => t.addEventListener('click', () => { cat = t.dataset.cat; animate(); }));
+    search.addEventListener('input', apply);
+    apply();
+}
+document.querySelectorAll('[data-hub-tab]').forEach((tab) => tab.addEventListener('click', () => {
+    document.querySelectorAll('[data-hub-tab]').forEach((t) => t.setAttribute('aria-pressed', t === tab));
+    document.querySelectorAll('[data-hub-panel]').forEach((p) => { p.hidden = p.dataset.hubPanel !== tab.dataset.hubTab; });
+}));
+>>>>>>> main

@@ -31,7 +31,11 @@ class Navigation
                     $item('PKM Saya', 'pkm.mahasiswa.index', 'flask', 'pkm.mahasiswa.*'),
                     $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
+<<<<<<< HEAD
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*'), $item('Pusat Dokumen', 'documents.index', 'folder'), $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],
+=======
+                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*'), $item('Pusat Dokumen', 'documents.index', 'folder'), $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
+>>>>>>> main
                 ['label' => 'Informasi Publik', 'items' => [
                     $item('Galeri Prestasi', 'prestasi.public.index', 'image'),
                     $item('Informasi PKM', 'pkm.public.index', 'megaphone'),
@@ -46,7 +50,11 @@ class Navigation
                     $item('Review Kompetisi', 'competitions.reviews', 'badge-check', 'competitions.*'),
                     $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
                 ]],
+<<<<<<< HEAD
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],
+=======
+                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
+>>>>>>> main
             ],
             UserRole::Admin => [
                 ['label' => 'Utama', 'items' => [$item('Dashboard', 'dashboard.admin', 'home', 'dashboard.*')]],
@@ -66,7 +74,11 @@ class Navigation
                     $item('Pengguna & Hak Akses', 'admin.users.index', 'users', 'admin.users.*'),
                     $item('Laporan', 'reports.index', 'chart', 'reports.*'),
                 ]],
+<<<<<<< HEAD
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity, $item('Struktur Organisasi', 'directorate.organization', 'users')]],
+=======
+                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
+>>>>>>> main
             ],
         };
     }

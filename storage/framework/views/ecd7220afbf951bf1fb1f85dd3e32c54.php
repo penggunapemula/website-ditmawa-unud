@@ -1,0 +1,2 @@
+<iframe class="pdf-frame" src="<?php echo e(route('surat.pdf', $submission)); ?>#toolbar=0&navpanes=0" title="Pratinjau surat <?php echo e($submission->registration_number); ?>" loading="lazy"></iframe>
+<?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\website direktorat\resources\views\modules\surat\partials\document-preview.blade.php ENDPATH**/ ?>

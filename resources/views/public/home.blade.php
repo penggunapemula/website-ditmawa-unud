@@ -3,6 +3,10 @@
 @section('content')
 @php($banner = $banners->first())
 @include('public.landing')
+<<<<<<< HEAD
+=======
+@include('public.partials.hub')
+>>>>>>> main
 @if($links->isNotEmpty())
 <section class="directorate-section">
     <div class="directorate-section-head"><div><span>Koneksi Cepat</span><h2>Akses Sistem Informasi</h2></div></div>
@@ -22,7 +26,11 @@
         <span class="directorate-eyebrow dark">Tentang Kami</span>
         <h2>{{ $settings['site_name'] }}</h2>
         <p>{{ $settings['profile_description'] ?: 'Informasi profil Direktorat dapat diperbarui secara mandiri melalui dashboard Operator.' }}</p>
+<<<<<<< HEAD
         <a class="text-link" href="{{ route('directorate.profile') }}">Selengkapnya tentang Direktorat →</a>
+=======
+        <a class="text-link" href="{{ route('directorate.about') }}">Selengkapnya tentang Direktorat →</a>
+>>>>>>> main
     </div>
     <div class="directorate-stat-grid">
         <article><strong>{{ $news->count() + ($featuredNews ? 1 : 0) }}</strong><span>Berita tersedia</span></article>

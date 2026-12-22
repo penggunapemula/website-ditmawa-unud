@@ -39,22 +39,33 @@ class DirectoratePublicController extends Controller
         ]);
     }
 
+<<<<<<< HEAD
     public function profile()
     {
         return view('public.profile', ['settings' => $this->website->settings()]);
     }
 
+=======
+>>>>>>> main
     public function vision()
     {
         return view('public.vision', ['settings' => $this->website->settings()]);
     }
 
+<<<<<<< HEAD
     public function organization()
     {
         $positions = OrganizationalPosition::query()->where('is_active', true)->orderBy('sort_order')->get();
         $roots = $positions->whereNull('parent_id');
 
         return view('public.organization', ['settings' => $this->website->settings(), 'roots' => $roots, 'positions' => $positions]);
+=======
+    public function about()
+    {
+        $positions = OrganizationalPosition::query()->where('is_active', true)->orderBy('sort_order')->get();
+
+        return view('public.about', ['settings' => $this->website->settings(), 'positions' => $positions]);
+>>>>>>> main
     }
 
     public function news(Request $request)
@@ -105,7 +116,37 @@ class DirectoratePublicController extends Controller
 
     public function services()
     {
+<<<<<<< HEAD
         return view('public.services', ['services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get()]);
+=======
+        return view('public.services', ['services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get(), 'programs' => config('programs')]);
+    }
+
+    public function programExport(Request $request, string $format)
+    {
+        $category = strtoupper((string) $request->query('kategori'));
+        $term = mb_strtolower(trim((string) $request->query('q')));
+        $rows = collect(config('programs'))
+            ->when($category !== '', fn ($c) => $c->only($category))
+            ->flatMap(fn ($group, $key) => collect($group['items'])->map(fn ($item) => ['category' => $key] + $item))
+            ->filter(fn ($r) => $term === '' || str_contains(mb_strtolower(implode(' ', $r)), $term))
+            ->values()->all();
+        $name = 'daftar-program-'.strtolower($category ?: 'semua');
+
+        if ($format === 'pdf') {
+            return response(\App\Support\SimplePdf::table('Daftar Program '.($category ?: 'Kemahasiswaan'), $rows), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => "attachment; filename=\"$name.pdf\""]);
+        }
+
+        return response()->streamDownload(function () use ($rows) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['Kategori', 'Kode', 'Nama', 'Deskripsi', 'Peserta']);
+            foreach ($rows as $r) {
+                fputcsv($out, array_values($r));
+            }
+            fclose($out);
+        }, "$name.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
+>>>>>>> main
     }
 
     public function systems()
