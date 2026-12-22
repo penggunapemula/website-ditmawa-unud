@@ -1,0 +1,15 @@
+/* Petugas Program Studi: antrean padat bergaya kotak masuk (inbox). */
+.inbox-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.6rem; margin-bottom: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--brand-700); border-radius: var(--radius-lg); }
+.inbox-hero h1 { font-size: 1.35rem; font-weight: 800; color: var(--navy-900); letter-spacing: -.02em; }
+.inbox-hero p { margin: .2rem 0 0; font-size: .85rem; color: var(--text-3); }
+.queue-count { text-align: right; }
+.queue-count b { display: block; font-size: 2.3rem; font-weight: 800; line-height: 1; color: var(--blue-700); }
+.queue-count span { font-size: .75rem; color: var(--text-3); }
+.inbox-item { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: .9rem; align-items: center; padding: .85rem 1.2rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.inbox-item:hover { background: var(--blue-50); }
+.inbox-item:last-child { border-bottom: 0; }
+.inbox-item .t { font-weight: 700; font-size: .9rem; color: var(--text); }
+.inbox-item .s { font-size: .78rem; color: var(--text-3); }
+.age { font-size: .74rem; font-weight: 700; color: var(--text-3); }
+.age.is-old { color: var(--danger); }
+@media (max-width: 640px) { .inbox-item { grid-template-columns: 2.4rem 1fr; } .inbox-item .age { display: none; } }

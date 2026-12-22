@@ -1,0 +1,66 @@
+/* Lapisan desain ulang: berlaku lintas halaman lewat komponen bersama. */
+body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.page-title{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.125rem);line-height:1.2;letter-spacing:-.02em;color:var(--brand-900)}
+.section-title{font-size:1.4375rem;letter-spacing:-.01em;color:var(--brand-900)}
+.card-title{font-size:1.125rem;line-height:1.35;color:var(--brand-900)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgb(16 41 87/.04),0 12px 32px -24px rgb(16 41 87/.25)}
+.card-head{border-bottom:1px solid var(--line)}
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:1.1rem;bottom:1.1rem;width:3px;border-radius:0 3px 3px 0;background:#c2a15a}
+.stat-value{font-size:2rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--brand-900)}
+.btn{border-radius:999px;font-weight:600;transition:background-color .15s,box-shadow .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--brand-700);border-color:var(--brand-700);color:#fff}
+.btn-primary:hover{background:var(--brand-900)}
+.btn-secondary{background:#fff;border:1px solid var(--line);color:var(--brand-900)}
+.btn-secondary:hover{background:var(--brand-50)}
+.input,.select,.textarea{border-radius:var(--radius);border-color:#cfd7e6;background:#fff}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--brand-600);box-shadow:0 0 0 4px rgb(40 93 194/.15);outline:none}
+.field-label{font-size:.875rem;font-weight:600;color:var(--text)}
+:where(a,button,summary):focus-visible{outline:3px solid #c2a15a;outline-offset:2px}
+.badge{border-radius:999px;font-weight:600}
+table th{font-size:.8125rem;font-weight:600;color:var(--text-3);background:var(--brand-50);text-transform:none;letter-spacing:0}
+table tbody tr:hover{background:#f8faff}
+.sidebar{background:#132a4f}
+.nav-link{border-radius:12px}
+.nav-link.is-active{background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12)}
+.nav-link.is-active::before{background:#c2a15a}
+.topbar{background:rgb(255 255 255/.72);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid var(--line)}
+.public-page-head h1{font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem);letter-spacing:-.025em;line-height:1.12}
+.directorate-section h2{letter-spacing:-.015em;color:var(--brand-900)}
+.lp-hero h1{font-size:clamp(2.25rem,1.5rem + 3vw,3.75rem);line-height:1.08;letter-spacing:-.03em}
+@media(max-width:640px){.card{border-radius:16px}.input,.select,.textarea{font-size:16px}.btn:not(.btn-sm){min-height:44px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* Tata letak seragam */
+.content{max-width:1200px;padding-inline:clamp(1rem,3vw,2.25rem)}
+.content .page-head{position:relative;align-items:center;margin-bottom:1.5rem;padding:1.5rem clamp(1.25rem,3vw,2rem);border:0;border-radius:24px;background:#132a4f;color:#fff;overflow:hidden}
+.content .page-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#c2a15a}
+.content .page-head .page-title{color:#fff;margin:0}
+.content .page-head .page-desc{color:#dbe4fb;margin:.35rem 0 0;max-width:65ch}
+.content .page-head .btn-primary{background:#fff;border-color:#fff;color:#132a4f}
+.content .card + .card{margin-top:1.25rem}
+.content .grid > .card + .card{margin-top:0}
+.content table{width:100%}
+.section-nav{position:sticky;top:var(--topbar-h);z-index:20;display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 0;margin-bottom:.75rem;background:var(--bg)}
+.content section[id]{scroll-margin-top:calc(var(--topbar-h) + 4rem)}
+
+/* Judul di panel gelap login harus terang. */
+.auth-hero h1,.auth-hero h2{color:#fff}
+.content .page-head .page-actions .btn:not(.btn-primary){background:transparent;border:1px solid rgb(255 255 255/.45);color:#fff;opacity:1}
+
+/* Gerak: hanya bila pengguna tidak meminta pengurangan gerak. */
+.btn-gold{background:#c2a15a;border-color:#c2a15a;color:#132a4f}
+@media(prefers-reduced-motion:no-preference){
+.content .card,.comp-grid>*,.lp-stats>div{transition:translate .25s,box-shadow .25s}
+.content a.card:hover,.content .stat:hover,.comp-grid>*:hover,.lp-stats>div:hover{translate:0 -4px;box-shadow:0 18px 36px -22px rgb(19 42 79/.45)}
+.nav-link svg,.btn svg{transition:translate .2s}
+.nav-link:hover svg{translate:3px 0}
+.lp-hero img{animation:melayang 6s ease-in-out infinite}
+.content .page-head::after{transform-origin:left;animation:garis .9s .2s cubic-bezier(.2,.7,.2,1) backwards}
+}
+@keyframes melayang{50%{translate:0 -8px}}
+@keyframes garis{from{transform:scaleX(0)}}
+/* Judul di panel gelap harus terang, dan tombol aksi harus terbaca. */
+.content .hero h1,.content .hero h2,.content [class*="hero-"] h1,.content .inbox-hero h1{color:#fff}
+.content .page-head .page-actions .btn-primary{background:#fff!important;border-color:#fff!important;color:#132a4f!important}

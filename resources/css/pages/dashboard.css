@@ -1,0 +1,24 @@
+/* Dashboard (semua role): grid dua kolom, panel antrean, feed aktivitas, pengumuman. */
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.dash-col { display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
+.track { display: block; padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .15s; }
+.track:last-child { border-bottom: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.track:hover { background: rgb(189 35 42 / .045); }
+.track-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.track-title { font-weight: 700; color: var(--text); font-size: .92rem; }
+.track-sub { font-size: .78rem; color: var(--text-3); margin-top: .1rem; }
+.track-msg { margin-top: .55rem; font-size: .82rem; color: var(--text-2); display: flex; align-items: center; gap: .4rem; }
+.feed { list-style: none; margin: 0; padding: .6rem 1.5rem 1rem; }
+.feed li { position: relative; padding: .65rem 0 .65rem 1.3rem; font-size: .84rem; color: var(--text-2); border-left: 2px solid var(--line); margin-left: .3rem; }
+.feed li::before { content: ''; position: absolute; left: -.36rem; top: 1rem; width: .62rem; height: .62rem; border-radius: 50%; background: var(--brand-500); border: 2px solid #fff; box-shadow: 0 0 0 3px rgb(189 35 42 / .12); }
+.feed time { display: block; font-size: .72rem; color: var(--text-3); margin-top: .1rem; }
+.announce { padding: .95rem 1.5rem; border-bottom: 1px solid var(--line); }
+.announce:last-child { border-bottom: 0; }
+.announce-cat { display: inline-block; margin-bottom: .3rem; padding: .08rem .55rem; border-radius: 999px; background: var(--amber-soft); color: #8f5a00; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.announce strong { display: block; font-size: .9rem; color: var(--text); }
+.announce p { margin: .25rem 0 0; font-size: .8rem; color: var(--text-3); }
+.mini-list { list-style: none; margin: 0; padding: 0; }
+.mini-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .78rem 1.5rem; border-bottom: 1px solid var(--line); font-size: .86rem; }
+.mini-list li:last-child { border-bottom: 0; }
+.mini-list .num { font-weight: 800; color: var(--ink); }
+@media (max-width: 1024px) { .dash-grid { grid-template-columns: 1fr; } }

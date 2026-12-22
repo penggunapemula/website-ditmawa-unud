@@ -1,0 +1,9 @@
+/* Gelembung chat (modul Chat). Dimuat hanya pada halaman percakapan. */
+.chat-row { display: flex; }
+.chat-row-mine { justify-content: flex-end; }
+.chat-bubble { max-width: 75%; border-radius: .75rem; padding: .5rem .75rem; font-size: .875rem; box-shadow: 0 1px 1px rgb(0 0 0 / .05); }
+.chat-bubble-mine { background: #1d4ed8; color: #fff; }
+.chat-bubble-other { background: #fff; color: #1e293b; }
+.chat-sender { font-size: .7rem; font-weight: 600; color: #475569; margin-bottom: .15rem; }
+.chat-time { font-size: .65rem; opacity: .7; margin-top: .25rem; text-align: right; }
+.chat-attachment { display: block; font-size: .8rem; text-decoration: underline; margin-top: .25rem; }

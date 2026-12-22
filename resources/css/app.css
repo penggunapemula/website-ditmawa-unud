@@ -1,0 +1,46 @@
+/*
+ * Entri gaya tunggal. Urutan impor = urutan kaskade.
+ *
+ *   base/        token desain & reset
+ *   layout/      kerangka: shell (sidebar, header, bottom-nav), auth, halaman publik
+ *   components/  komponen UI yang dipakai lintas halaman dan modul
+ *   pages/       gaya khusus halaman lintas modul (dashboard, laporan, dst.)
+ *   modul        gaya milik tiap modul berada di app/Modules/<Modul>/Resources/css
+ */
+@import 'tailwindcss';
+
+@import './base/tokens.css';
+@import './base/reset.css';
+
+@import './layout/shell.css';
+@import './layout/auth.css';
+@import './layout/public.css';
+
+@import './components/buttons.css';
+@import './components/surfaces.css';
+@import './components/forms.css';
+@import './components/tables.css';
+@import './components/feedback.css';
+@import './components/overlays.css';
+@import './components/misc.css';
+
+@import './pages/dashboard.css';
+@import './pages/admin.css';
+@import './pages/account.css';
+@import './pages/public.css';
+
+@import '../../app/Modules/Prestasi/Resources/css/prestasi.css';
+@import '../../app/Modules/PKM/Resources/css/pkm.css';
+@import '../../app/Modules/Chat/Resources/css/chat.css';
+@import '../../app/Modules/Chat/Resources/css/guidance.css';
+@import './polish.css';
+@import './glass.css';
+@import './components/flow.css';
+@import './redesign.css';
+@import './layout/consistency.css';
+@import './modern.css';
+
+/* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
+@source '../views/**/*.blade.php';
+@source '../../app/**/*.php';
+@source '../js/**/*.js';

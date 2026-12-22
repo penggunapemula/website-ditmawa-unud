@@ -1,0 +1,132 @@
+/* ============================================================
+   Token desain — Sistem Informasi Kemahasiswaan UNUD
+   Identitas Udayana: biru langit, biru akademik, emas, navy, dan netral.
+   Lapisan "kaca" (glass) ala iOS: permukaan translusen + blur + highlight tipis.
+   ============================================================ */
+/* Hanya memakai SF Pro yang terpasang di perangkat. Tambahkan url() bila berkas berlisensi tersedia. */
+@font-face { font-family: "SF Pro Display"; src: local("SF Pro Display"), local("SFProDisplay-Regular"); font-display: swap; }
+
+@theme {
+    --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --color-blue-50: #eef1f8;
+    --color-blue-100: #dbe4fb;
+    --color-blue-200: #c6d4f7;
+    --color-blue-300: #adc1f2;
+    --color-blue-400: #6c91e8;
+    --color-blue-500: #4a76e0;
+    --color-blue-600: #3a5fa8;
+    --color-blue-700: #27498b;
+    --color-blue-800: #1d3766;
+    --color-blue-900: #132a4f;
+    --color-blue-950: #06143d;
+
+    --color-slate-50: #f7f8fa;
+    --color-slate-100: #eef1f5;
+    --color-slate-200: #e1e5ec;
+    --color-slate-300: #cdd3dd;
+    --color-slate-400: #9aa4b2;
+    --color-slate-500: #7a8494;
+    --color-slate-600: #566174;
+    --color-slate-700: #3d4859;
+    --color-slate-800: #27313f;
+    --color-slate-900: #1d2939;
+}
+
+:root {
+    color-scheme: light;
+
+    /* Merek */
+    --brand-950: #0c1c38;
+    --brand-900: #132a4f;
+    --brand-800: #1d3766;
+    --brand-700: #27498b;
+    --brand-600: #3a5fa8;
+    --brand-500: #3a5fa8;
+    --brand-300: #7195d9;
+    --brand-100: #dbe4fb;
+    --brand-50: #eef1f8;
+
+    /* Aksen SIMAK: oranye (garis atas kartu, banner) dan biru (tombol informasi) */
+    --amber: #f2c200;
+    --amber-soft: #fbf4dd;
+    --amber-ink: #6b4300;
+    --sky: #0b73c4;
+    --sky-soft: #e2effa;
+
+    /* Slate: sidebar & teks judul. Nama --navy-* dipertahankan untuk kompatibilitas. */
+    --navy-950: #06143d;
+    --navy-900: #132a4f;
+    --navy-800: #1d3766;
+    --ink: #243447;
+
+    /* Alias lama */
+    --blue-700: var(--brand-700);
+    --blue-600: var(--brand-600);
+    --blue-500: var(--brand-500);
+    --blue-300: var(--brand-300);
+    --blue-100: var(--brand-100);
+    --blue-50: var(--brand-50);
+    --gold: var(--amber);
+    --gold-soft: var(--amber-soft);
+    --gold-700: #8f5a00;
+
+    /* Permukaan & teks */
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f5f7fa;
+    --line: #e5eaf0;
+    --line-strong: rgb(22 32 44 / .16);
+    --text: #17263d;
+    --text-2: #40516b;
+    --text-3: #5f6c85;
+
+    /* Status */
+    --success: #167a4c;
+    --success-bg: #ddf3e7;
+    --warning: #a85d00;
+    --warning-bg: #fdecc8;
+    --danger: #c62828;
+    --danger-bg: #fde4e2;
+    --info: #1559b8;
+    --info-bg: #e0ebfb;
+    --neutral: #4b586b;
+    --neutral-bg: #e6eaf0;
+
+    /* Kaca */
+    --glass: rgb(255 255 255 / .70);
+    --glass-strong: rgb(255 255 255 / .86);
+    --glass-edge: rgb(255 255 255 / .75);
+    --blur: blur(22px) saturate(170%);
+    --glass-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 10px 32px -10px rgb(40 20 28 / .16), 0 2px 6px -2px rgb(40 20 28 / .08);
+    --glass26: rgb(255 255 255 / .58);
+    --glass26-edge: rgb(255 255 255 / .72);
+    --glass26-blur: blur(26px) saturate(180%);
+
+    /* Bentuk */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 2px rgb(22 32 44 / .06);
+    --shadow: 0 12px 30px -12px rgb(16 45 70 / .24), 0 2px 6px rgb(16 45 70 / .06);
+    --shadow-lg: 0 28px 70px -20px rgb(11 34 54 / .42);
+
+    --sidebar-w: 248px;
+    --sidebar-w-collapsed: 76px;
+    --topbar-h: 64px;
+    --bottom-nav-h: 4.6rem;
+    --focus: 0 0 0 4px rgb(36 126 170 / .18);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+
+    /* Pola segitiga khas SIMAK pada header & hero */
+    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='120' viewBox='0 0 520 120'%3E%3Cg fill='%23000' fill-opacity='.13'%3E%3Cpolygon points='60,120 120,10 180,120'/%3E%3Cpolygon points='250,120 300,40 350,120'/%3E%3Cpolygon points='420,120 470,0 520,120'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.05'%3E%3Cpolygon points='0,120 40,50 80,120'/%3E%3Cpolygon points='180,120 215,60 250,120'/%3E%3Cpolygon points='350,120 385,70 420,120'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Perangkat tanpa dukungan blur, atau pengguna yang meminta transparansi dikurangi: permukaan solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --glass: rgb(255 255 255 / .96); --glass-strong: #fff; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    :root { --glass: rgb(255 255 255 / .97); --glass-strong: #fff; --blur: none; }
+}

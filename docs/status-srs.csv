@@ -1,0 +1,43 @@
+﻿Kode,Kebutuhan,Status,Catatan
+FR-001,Autentikasi SSO,Sebagian,Ada integrasi SIMAK; SSO resmi perlu konfigurasi dari UNUD
+FR-002,Provisioning dan role assignment,Sebagian,"Role ada; scope, periode, dan masa berlaku belum dipastikan"
+FR-003,Master organisasi akademik,Ada di kode,Model fakultas dan prodi
+FR-004,Master kompetisi dan periode,Ada di kode,Model kompetisi; periode PKM
+FR-005,Workflow configurable,Sebagian,Alur status tertulis tetap di kode
+FR-006,Kalender dan target,Sebagian,Ada tanggal dan target
+FR-007,Registrasi individu/tim,Sebagian,Daftar ada; tim dan anggota baru ditambahkan
+FR-008,Validasi kelayakan,Sebagian,Cek anggota ganda dan batas maksimal (angka asumsi)
+FR-009,Manajemen dokumen,Sebagian,Unggah berkas ada
+FR-010,Verifikasi administrasi,Ada di kode,Status pemeriksaan dan pengembalian
+FR-011,Penugasan reviewer,Ada di kode,Penugasan reviewer
+FR-012,Penilaian berbasis rubrik,Sebagian,Rubrik bisa diatur per program; bobot resmi belum diisi
+FR-013,Kerahasiaan review,Sebagian,Deklarasi konflik ada; pemblokiran belum diuji
+FR-014,Pleno dan penetapan,Sebagian,Keputusan lewat status; pleno dan berita acara belum dipastikan
+FR-015,Pembinaan dan mentoring,Sebagian,Modul bimbingan dan logbook
+FR-016,Versioning proposal,Sebagian,Versi proposal ada di modul PKM
+FR-017,Submission nasional,Sebagian,Status dan catatan bukti kirim
+FR-018,Pengumuman hasil nasional,Sebagian,Status hasil nasional
+FR-019,Milestone dan Monev,Sebagian,Milestone 30/60/90/100 baru ditambahkan
+FR-020,Monitoring anggaran,Sebagian,"Pos anggaran, realisasi, bukti, verifikasi admin; rekap lintas tim belum ada"
+FR-021,Prestasi dan validasi,Ada di kode,Modul Prestasi
+FR-022,Rekognisi,Sebagian,Pengajuan dan keputusan admin; belum ada lampiran
+FR-023,Notifikasi,Sebagian,Notifikasi surat dan prestasi; lainnya belum dipastikan
+FR-024,Dashboard berbasis role,Sebagian,Rekap per program untuk admin
+FR-025,Pelaporan dan ekspor,Sebagian,Ekspor CSV; PDF/XLSX belum dipastikan
+FR-026,Audit trail,Sebagian,ActivityLogger ada; cakupan belum dipastikan
+FR-027,Import data,Tidak ditemukan,
+FR-028,Talent pool/portfolio,Sebagian,Halaman portofolio
+FR-029,Survey/evaluasi,Tidak ditemukan,
+FR-030,API integrasi,Tidak ditemukan,Tidak ada route API
+NFR-01,Ketersediaan,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-02,Kinerja,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-03,Kapasitas,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-04,Keamanan,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-05,Privasi,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-06,Audit,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-07,Backup,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-08,Kompatibilitas,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-09,Aksesibilitas,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-10,Maintainability,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-11,Interoperabilitas,Belum diperiksa,Perlu pengujian non-fungsional
+NFR-12,Portabilitas,Belum diperiksa,Perlu pengujian non-fungsional

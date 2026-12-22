@@ -1,0 +1,20 @@
+/* Jadwal & logbook bimbingan. */
+.g-list { display: grid; gap: 1rem; }
+.g-card { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem 1.3rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--brand-600); border-radius: var(--radius-lg); }
+.g-card.is-requested { border-top-color: var(--warning); }
+.g-card.is-completed { border-top-color: var(--success); }
+.g-card.is-rejected, .g-card.is-cancelled { border-top-color: var(--line-strong); }
+.g-date { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 4.2rem; border-radius: var(--radius); background: var(--brand-50); color: var(--brand-700); text-align: center; line-height: 1.1; }
+.g-date b { font-size: 1.5rem; font-weight: 800; }
+.g-date span { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.g-card h3 { font-size: .98rem; font-weight: 800; color: var(--ink); }
+.g-meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .3rem; font-size: .8rem; color: var(--text-3); }
+.g-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+.g-meta svg { width: .95rem; height: .95rem; }
+.g-body { margin-top: .7rem; font-size: .86rem; color: var(--text-2); }
+.g-result { margin-top: .8rem; padding: .8rem 1rem; border-radius: var(--radius); background: var(--success-bg); border-left: 3px solid var(--success); font-size: .84rem; color: #14633f; }
+.g-result b { display: block; margin-bottom: .15rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+.g-note { margin-top: .6rem; padding: .6rem .9rem; border-radius: var(--radius); background: var(--warning-bg); font-size: .82rem; color: #6f4806; }
+.g-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.g-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+@media (max-width: 640px) { .g-card { grid-template-columns: 1fr; } .g-date { flex-direction: row; gap: .5rem; height: auto; padding: .5rem; justify-content: flex-start; } .g-split { grid-template-columns: 1fr; } }

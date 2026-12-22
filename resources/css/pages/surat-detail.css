@@ -1,0 +1,52 @@
+/* Detail surat & pemantauan status: timeline, panel dokumen, riwayat. */
+.detail-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr); gap: 1.4rem; align-items: start; }
+.status-head { padding: 1.4rem; border-bottom: 1px solid var(--line); }
+.status-head .big { margin: .5rem 0 .2rem; font-size: 1.15rem; font-weight: 800; color: var(--navy-900); letter-spacing: -.01em; }
+.status-head .reg { font-size: .8rem; color: var(--text-3); }
+.progress-lg { height: .6rem; margin-top: .9rem; border-radius: 999px; background: var(--neutral-bg); overflow: hidden; }
+.progress-lg i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-600), var(--brand-800)); transition: width .4s; }
+.status-head.is-done .progress-lg i { background: var(--success); }
+.status-head.is-bad .progress-lg i { background: var(--danger); }
+
+.tl { list-style: none; margin: 0; padding: 1.4rem 1.4rem 1.2rem; }
+.tl-item { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .9rem; padding-bottom: 1.5rem; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before { content: ''; position: absolute; left: .93rem; top: 2rem; bottom: 0; width: 2px; background: var(--line); }
+.tl-item:last-child::before { display: none; }
+.tl-item.is-done::before { background: var(--success); }
+.tl-dot { z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); color: var(--text-3); }
+.tl-dot svg { width: 1rem; height: 1rem; }
+.is-done .tl-dot { background: var(--success); border-color: var(--success); color: #fff; }
+.is-current .tl-dot { background: var(--blue-600); border-color: var(--blue-600); color: #fff; box-shadow: 0 0 0 5px rgb(47 111 224 / .18); animation: pulse 2s infinite; }
+.is-revision .tl-dot { background: var(--warning); border-color: var(--warning); color: #fff; }
+.is-rejected .tl-dot { background: var(--danger); border-color: var(--danger); color: #fff; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px rgb(47 111 224 / .05); } }
+.tl-body h4 { font-size: .9rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.is-pending .tl-body h4 { color: var(--text-3); font-weight: 600; }
+.tl-desc { margin-top: .15rem; font-size: .8rem; color: var(--text-2); }
+.tl-meta { margin-top: .2rem; font-size: .74rem; color: var(--text-3); }
+.tl-note { margin-top: .45rem; padding: .5rem .7rem; border-left: 3px solid var(--warning); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--warning-bg); font-size: .8rem; color: #6f4806; }
+.is-rejected .tl-note { border-color: var(--danger); background: var(--danger-bg); color: #8a2a1f; }
+.is-done .tl-note { border-color: var(--blue-500); background: var(--blue-50); color: var(--blue-800); }
+
+.doc-list { list-style: none; margin: 0; padding: 0; }
+.doc-list li { display: flex; align-items: center; gap: .8rem; padding: .75rem 1.4rem; border-bottom: 1px solid var(--line); }
+.doc-list li:last-child { border-bottom: 0; }
+.doc-ico { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: var(--radius-sm); background: var(--blue-50); color: var(--blue-600); flex-shrink: 0; }
+.doc-ico svg { width: 1.1rem; height: 1.1rem; }
+.doc-name { min-width: 0; flex: 1; }
+.doc-name strong { display: block; font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-name span { font-size: .74rem; color: var(--text-3); }
+.alert-note { margin: 1.2rem 1.4rem 0; }
+.history { list-style: none; margin: 0; padding: .5rem 1.4rem 1.2rem; }
+.history li { padding: .7rem 0; border-bottom: 1px dashed var(--line); font-size: .84rem; }
+.history li:last-child { border-bottom: 0; }
+.history .h-title { font-weight: 700; color: var(--text); }
+.history .h-meta { font-size: .74rem; color: var(--text-3); }
+.history .h-note { margin-top: .25rem; color: var(--text-2); }
+.sig-badge { display: flex; gap: .7rem; align-items: center; padding: .8rem 1.4rem; border-bottom: 1px solid var(--line); font-size: .84rem; }
+.sig-badge svg { width: 1.3rem; height: 1.3rem; color: var(--success); flex-shrink: 0; }
+.sig-badge.is-revoked svg { color: var(--danger); }
+.sig-badge.is-revoked { opacity: .65; text-decoration: line-through; }
+.action-card { position: sticky; top: calc(var(--topbar-h) + 1rem); }
+@media (max-width: 1024px) { .detail-layout { grid-template-columns: 1fr; } .action-card { position: static; } }

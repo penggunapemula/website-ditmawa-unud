@@ -1,0 +1,16 @@
+/* Modul Prestasi: ringkasan, kartu galeri, progres verifikasi. */
+.prestasi-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.1rem; }
+.gallery-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.gallery-card:hover { border-color: var(--blue-500); box-shadow: var(--shadow); transform: translateY(-2px); }
+.gallery-top { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; background: var(--pattern) right center / auto 140% no-repeat, linear-gradient(105deg, var(--brand-900), var(--brand-700)); color: #fff; }
+.gallery-rank { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 800; color: var(--gold); }
+.gallery-rank svg { width: 1.1rem; height: 1.1rem; }
+.gallery-level { padding: .1rem .55rem; border-radius: 999px; background: rgb(255 255 255 / .12); font-size: .7rem; font-weight: 600; }
+.gallery-body { padding: 1.1rem 1.2rem 1.2rem; }
+.gallery-body h3 { font-size: .98rem; font-weight: 800; line-height: 1.35; color: var(--text); }
+.gallery-body p { margin: .35rem 0 0; font-size: .8rem; color: var(--text-3); }
+.verify-steps { display: flex; gap: .4rem; margin-top: .5rem; }
+.verify-steps i { flex: 1; height: .35rem; border-radius: 999px; background: var(--neutral-bg); }
+.verify-steps i.on { background: var(--blue-600); }
+.verify-steps i.done { background: var(--success); }

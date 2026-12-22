@@ -1,0 +1,19 @@
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+::selection { background: var(--brand-100); }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 8px; }
+h1, h2, h3, h4 { margin: 0; }
+.icon { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
+
+/* Latar ambient: gumpalan warna lembut agar efek kaca terlihat. */
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; background:
+    radial-gradient(42rem 30rem at 8% -6%, rgb(36 126 170 / .14), transparent 62%),
+    radial-gradient(38rem 28rem at 98% 8%, rgb(215 170 54 / .10), transparent 60%),
+    radial-gradient(46rem 34rem at 60% 108%, rgb(22 76 112 / .10), transparent 62%),
+    linear-gradient(180deg, #f7f9fc, #edf3f8); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
