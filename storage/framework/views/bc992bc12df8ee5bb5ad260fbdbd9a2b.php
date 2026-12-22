@@ -60,9 +60,10 @@
     <?php if($featuredNews || $news->isNotEmpty()): ?>
         <div class="news-grid">
             <?php $__currentLoopData = $featuredNews ? collect([$featuredNews])->merge($news) : $news; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <?php ($itemUrl = route('public.news.show', $item)); ?>
                 <article class="<?php if($loop->first): ?> news-featured <?php endif; ?>">
                     <?php if($item->thumbnail): ?><img src="<?php echo e(asset('storage/'.$item->thumbnail)); ?>" alt="<?php echo e($item->title); ?>"><?php endif; ?>
-                    <div><span><?php echo e($item->category?->name ?? 'Informasi'); ?> · <?php echo e(optional($item->published_at)->translatedFormat('d M Y')); ?></span><h3><a href="<?php echo e(route('public.news.show', $item)); ?>"><?php echo e($item->title); ?></a></h3><p><?php echo e($item->excerpt); ?></p></div>
+                    <div><span><?php echo e($item->category?->name ?? 'Informasi'); ?> · <?php echo e(optional($item->published_at)->translatedFormat('d M Y')); ?></span><h3><a href="<?php echo e($itemUrl); ?>"><?php echo e($item->title); ?></a></h3><p><?php echo e($item->excerpt); ?></p><button type="button" class="reading-save" data-reading-list-item="news-<?php echo e($item->id); ?>" data-reading-list-title="<?php echo e($item->title); ?>" data-reading-list-url="<?php echo e($itemUrl); ?>" aria-pressed="false">Simpan untuk nanti</button></div>
                 </article>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </div>
@@ -109,9 +110,10 @@
     <div class="directorate-section-head"><div><span>Pengumuman</span><h2>Papan Informasi</h2></div><a class="text-link" href="<?php echo e(route('public.announcements')); ?>">Semua Pengumuman →</a></div>
     <div class="announcement-board">
         <?php $__empty_1 = true; $__currentLoopData = $announcements; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $announcement): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+            <?php ($announcementUrl = route('public.announcements.show', $announcement)); ?>
             <article class="<?php if($announcement->priority === 'urgent'): ?> is-important <?php endif; ?>">
                 <time><?php echo e(optional($announcement->published_at)->translatedFormat('d M')); ?></time>
-                <div><span><?php echo e($announcement->category); ?></span><h3><?php echo e($announcement->title); ?></h3><p><?php echo e(\Illuminate\Support\Str::limit($announcement->excerpt ?: strip_tags($announcement->body), 130)); ?></p></div>
+                <div><span><?php echo e($announcement->category); ?></span><h3><a href="<?php echo e($announcementUrl); ?>"><?php echo e($announcement->title); ?></a></h3><p><?php echo e(\Illuminate\Support\Str::limit($announcement->excerpt ?: strip_tags($announcement->body), 130)); ?></p><a class="text-link" href="<?php echo e($announcementUrl); ?>">Baca pengumuman →</a><br><button type="button" class="reading-save" data-reading-list-item="announcement-<?php echo e($announcement->id); ?>" data-reading-list-title="<?php echo e($announcement->title); ?>" data-reading-list-url="<?php echo e($announcementUrl); ?>" aria-pressed="false">Simpan untuk nanti</button></div>
             </article>
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
             <p class="muted">Belum ada pengumuman aktif.</p>

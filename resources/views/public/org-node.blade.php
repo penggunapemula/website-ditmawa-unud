@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-<button type="button" class="org-node is-{{ $tone }}" data-name="{{ $n->name }}" data-info="{{ collect([$n->title, $n->description, $n->email, $n->phone])->filter()->implode("\n") }}">
-    @if ($n->photo)<img src="{{ asset('storage/'.$n->photo) }}" alt="">@endif
-    <strong>{{ $n->name }}</strong><span>{{ $n->title }}</span>
-</button>
-=======
 @php($children = $tree->where('parent_id', $n->id))
 <li>
     <button type="button" class="org-node tone-{{ min($depth, 3) }}" data-name="{{ $n->name }}" data-info="{{ collect([$n->title, $n->description, $n->email, $n->phone])->filter()->implode("\n") }}">
@@ -14,4 +8,3 @@
         <ul @class(['is-stack' => $depth >= 1 && $children->every(fn ($c) => $tree->where('parent_id', $c->id)->isEmpty())])>@foreach ($children as $child)@include('public.org-node', ['n' => $child, 'depth' => $depth + 1])@endforeach</ul>
     @endif
 </li>
->>>>>>> main

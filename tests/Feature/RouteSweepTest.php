@@ -33,11 +33,7 @@ it('opens every public parameterless GET page without server errors', function (
 });
 
 it('serves guest pages', function () {
-<<<<<<< HEAD
-    foreach (['/', '/direktorat/profil', '/direktorat/visi-misi', '/berita', '/pengumuman', '/agenda', '/layanan', '/kontak'] as $uri) {
-=======
     foreach (['/', '/direktorat/tentang', '/direktorat/visi-misi', '/berita', '/pengumuman', '/agenda', '/layanan', '/kontak'] as $uri) {
->>>>>>> main
         $this->get($uri)->assertOk();
     }
 });

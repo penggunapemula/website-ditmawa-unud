@@ -1,7 +1,0 @@
-<?php $__env->startSection('title','Layanan'); ?>
-<?php $__env->startSection('content'); ?>
-<section class="public-page-head"><span>Kemahasiswaan</span><h1>Layanan Direktorat</h1></section>
-<div class="services-grid"><?php $__empty_1 = true; $__currentLoopData = $services; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $service): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><article><span class="quick-access-icon"><?php echo e(mb_substr($service->name,0,1)); ?></span><h2><?php echo e($service->name); ?></h2><p><?php echo e($service->short_description); ?></p><?php if($service->external_url): ?><a class="btn btn-primary btn-sm" href="<?php echo e($service->external_url); ?>" target="_blank" rel="noopener">Akses Layanan</a><?php endif; ?></article><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><p class="muted">Belum ada layanan aktif.</p><?php endif; ?></div>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\sistem-kemahasiswaan\resources\views/public/services.blade.php ENDPATH**/ ?>

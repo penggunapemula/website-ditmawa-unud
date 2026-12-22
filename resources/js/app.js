@@ -104,6 +104,106 @@ publicMenu?.addEventListener('click', () => {
     publicMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
+// Daftar bacaan lokal untuk berita dan pengumuman.
+const readingDialog = document.querySelector('[data-reading-list-dialog]');
+if (readingDialog) {
+    const READING_LIST_KEY = 'unud-reading-list-v1';
+    const status = readingDialog.querySelector('[data-reading-list-status]');
+    const list = readingDialog.querySelector('[data-reading-list-items]');
+    const empty = readingDialog.querySelector('[data-reading-list-empty]');
+    const isSavedItem = (item) => item && typeof item.id === 'string' && typeof item.title === 'string'
+        && typeof item.url === 'string' && safeReadingUrl(item.url);
+    const safeReadingUrl = (value) => {
+        try {
+            const url = new URL(value, location.href);
+            return url.origin === location.origin && /^\/(berita|pengumuman)\//.test(url.pathname)
+                ? `${url.pathname}${url.search}${url.hash}` : null;
+        } catch {
+            return null;
+        }
+    };
+    const readReadingList = () => {
+        try {
+            const stored = localStorage.getItem(READING_LIST_KEY);
+            const entries = stored ? JSON.parse(stored) : [];
+            return Array.isArray(entries) ? entries.filter(isSavedItem) : [];
+        } catch {
+            status.textContent = 'Penyimpanan browser tidak tersedia. Periksa pengaturan privasi browser.';
+            return null;
+        }
+    };
+    const writeReadingList = (entries) => {
+        try {
+            localStorage.setItem(READING_LIST_KEY, JSON.stringify(entries));
+            return true;
+        } catch {
+            status.textContent = 'Perubahan tidak dapat disimpan. Periksa ruang penyimpanan browser.';
+            return false;
+        }
+    };
+    const renderReadingList = () => {
+        const entries = readReadingList();
+        if (!entries) return;
+        const savedIds = new Set(entries.map((entry) => entry.id));
+        document.querySelectorAll('[data-reading-list-count]').forEach((counter) => { counter.textContent = String(entries.length); });
+        document.querySelectorAll('[data-reading-list-item]').forEach((button) => {
+            const saved = savedIds.has(button.dataset.readingListItem);
+            button.setAttribute('aria-pressed', String(saved));
+            button.textContent = saved ? 'Tersimpan' : 'Simpan untuk nanti';
+        });
+        list.replaceChildren(...entries.map((entry) => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = safeReadingUrl(entry.url);
+            link.textContent = entry.title;
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'reading-list-remove';
+            remove.dataset.readingListRemove = entry.id;
+            remove.textContent = 'Hapus';
+            item.append(link, remove);
+            return item;
+        }));
+        empty.hidden = entries.length > 0;
+    };
+    const saveButton = (button) => {
+        const entries = readReadingList();
+        if (!entries) return;
+        const id = button.dataset.readingListItem;
+        const next = entries.some((entry) => entry.id === id)
+            ? entries.filter((entry) => entry.id !== id)
+            : [...entries, { id, title: button.dataset.readingListTitle, url: button.dataset.readingListUrl }];
+        if (writeReadingList(next)) {
+            status.textContent = next.some((entry) => entry.id === id) ? 'Disimpan ke daftar bacaan.' : 'Dihapus dari daftar bacaan.';
+            renderReadingList();
+        }
+    };
+    document.addEventListener('click', (event) => {
+        const save = event.target.closest('[data-reading-list-item]');
+        if (save) { saveButton(save); return; }
+        const remove = event.target.closest('[data-reading-list-remove]');
+        if (remove) {
+            const entries = readReadingList();
+            if (!entries) return;
+            const next = entries.filter((entry) => entry.id !== remove.dataset.readingListRemove);
+            if (writeReadingList(next)) {
+                status.textContent = 'Dihapus dari daftar bacaan.';
+                renderReadingList();
+            }
+        }
+    });
+    document.querySelector('[data-reading-list-open]')?.addEventListener('click', () => {
+        renderReadingList();
+        if (!readingDialog.open) readingDialog.showModal();
+        publicNav?.classList.remove('is-open');
+        publicMenu?.setAttribute('aria-expanded', 'false');
+    });
+    readingDialog.querySelectorAll('[data-reading-list-close]').forEach((button) => button.addEventListener('click', () => readingDialog.close()));
+    readingDialog.addEventListener('click', (event) => { if (event.target === readingDialog) readingDialog.close(); });
+    addEventListener('storage', (event) => { if (event.key === READING_LIST_KEY) renderReadingList(); });
+    renderReadingList();
+}
+
 // Pencarian kata kunci pada tabel (client-side) — tampil bila baris cukup banyak.
 document.querySelectorAll('[data-filterable]').forEach((wrap) => {
     const rows = [...wrap.querySelectorAll('tbody tr')].filter((r) => r.children.length > 1 || !r.querySelector('.empty'));
@@ -240,9 +340,6 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
         reveal.observe(el);
     });
 }
-<<<<<<< HEAD
-=======
-
 // Filter program layanan; tautan ekspor mengikuti filter aktif.
 const programs = document.querySelector('[data-programs]');
 if (programs) {
@@ -270,4 +367,3 @@ document.querySelectorAll('[data-hub-tab]').forEach((tab) => tab.addEventListene
     document.querySelectorAll('[data-hub-tab]').forEach((t) => t.setAttribute('aria-pressed', t === tab));
     document.querySelectorAll('[data-hub-panel]').forEach((p) => { p.hidden = p.dataset.hubPanel !== tab.dataset.hubTab; });
 }));
->>>>>>> main

@@ -1,0 +1,8 @@
+<?php $__env->startSection('title','Galeri'); ?>
+<?php $__env->startSection('content'); ?>
+<section class="public-page-head"><span>Dokumentasi</span><h1>Galeri Kegiatan</h1></section>
+<div class="gallery-grid"><?php $__empty_1 = true; $__currentLoopData = $galleries; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $gallery): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><article><?php if($gallery->cover_image): ?><img src="<?php echo e(asset('storage/'.$gallery->cover_image)); ?>" alt="<?php echo e($gallery->title); ?>"><?php elseif($gallery->images->first()): ?><img src="<?php echo e(asset('storage/'.$gallery->images->first()->image_path)); ?>" alt="<?php echo e($gallery->title); ?>"><?php endif; ?><h2><?php echo e($gallery->title); ?></h2><span><?php echo e(optional($gallery->event_date)->translatedFormat('d M Y')); ?></span></article><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><p class="muted">Belum ada album yang dipublikasikan.</p><?php endif; ?></div>
+<div class="public-pagination"><?php echo e($galleries->links()); ?></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\website direktorat\resources\views/public/gallery.blade.php ENDPATH**/ ?>

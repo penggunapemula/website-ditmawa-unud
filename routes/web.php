@@ -5,16 +5,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DirectoratePublicController::class, 'home'])->name('home');
 Route::prefix('direktorat')->name('directorate.')->group(function () {
-<<<<<<< HEAD
-    Route::get('/profil', [DirectoratePublicController::class, 'profile'])->name('profile');
-    Route::get('/visi-misi', [DirectoratePublicController::class, 'vision'])->name('vision');
-    Route::get('/struktur-organisasi', [DirectoratePublicController::class, 'organization'])->name('organization');
-=======
     Route::get('/tentang', [DirectoratePublicController::class, 'about'])->name('about');
     Route::get('/profil', fn () => redirect()->route('directorate.about'))->name('profile');
     Route::get('/struktur-organisasi', fn () => redirect()->to(route('directorate.about').'#organisasi'))->name('organization');
     Route::get('/visi-misi', [DirectoratePublicController::class, 'vision'])->name('vision');
->>>>>>> main
 });
 Route::get('/berita', [DirectoratePublicController::class, 'news'])->name('public.news.index');
 Route::get('/berita/{news}', [DirectoratePublicController::class, 'newsShow'])->name('public.news.show');
@@ -22,10 +16,7 @@ Route::get('/pengumuman', [DirectoratePublicController::class, 'announcements'])
 Route::get('/pengumuman/{announcement}', [DirectoratePublicController::class, 'announcementShow'])->name('public.announcements.show');
 Route::get('/agenda', [DirectoratePublicController::class, 'agenda'])->name('public.agenda');
 Route::get('/layanan', [DirectoratePublicController::class, 'services'])->name('public.services');
-<<<<<<< HEAD
-=======
 Route::get('/layanan/ekspor/{format}', [DirectoratePublicController::class, 'programExport'])->whereIn('format', ['csv', 'pdf'])->name('public.programs.export');
->>>>>>> main
 Route::get('/sistem-informasi', [DirectoratePublicController::class, 'systems'])->name('public.systems');
 Route::get('/galeri', [DirectoratePublicController::class, 'gallery'])->name('public.gallery');
 Route::get('/dokumen', [DirectoratePublicController::class, 'documents'])->name('public.documents');

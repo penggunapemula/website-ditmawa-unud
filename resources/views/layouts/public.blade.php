@@ -3,17 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<<<<<<< HEAD
-    <meta name="theme-color" content="#132a4f">
-    <meta name="description" content="@yield('meta_description', 'Informasi dan layanan kemahasiswaan Universitas Udayana')">
-    <title>@yield('title', 'Informasi') — Profil Direktorat Universitas Udayana</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-=======
     <meta name="theme-color" content="#0f2147">
     <meta name="description" content="@yield('meta_description', 'Informasi dan layanan kemahasiswaan Universitas Udayana')">
     <title>@yield('title', 'Informasi') — Profil Direktorat Universitas Udayana</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
->>>>>>> main
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
@@ -22,45 +15,25 @@
 <header class="pub-nav">
     <div class="pub-nav-in">
         <a href="{{ route('home') }}" class="pub-brand" aria-label="Beranda Direktorat Kemahasiswaan">
-<<<<<<< HEAD
-            @php($siteLogo = app(\App\Services\DirectorateWebsiteService::class)->get('site_logo'))
-            @if($siteLogo)
-                <img src="{{ asset('storage/'.$siteLogo) }}" alt="Logo Universitas Udayana">
-                <span><strong>Profil Direktorat</strong><small>Universitas Udayana</small></span>
-            @else
-                <x-brand />
-            @endif
-=======
             <x-brand />
->>>>>>> main
         </a>
         <button class="pub-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-public-menu>Menu</button>
         <nav data-public-nav>
             <a href="{{ route('home') }}" @class(['is-active' => request()->routeIs('home')])>Beranda</a>
-<<<<<<< HEAD
-            <a href="{{ route('directorate.profile') }}" @class(['is-active' => request()->routeIs('directorate.profile')])>Profil</a>
-            <a href="{{ route('directorate.organization') }}" @class(['is-active' => request()->routeIs('directorate.organization')])>Organisasi</a>
-=======
             <a href="{{ route('directorate.about') }}" @class(['is-active' => request()->routeIs('directorate.about')])>Tentang</a>
->>>>>>> main
             <a href="{{ route('public.news.index') }}" @class(['is-active' => request()->routeIs('public.news.*')])>Informasi</a>
             <a href="{{ route('public.services') }}" @class(['is-active' => request()->routeIs('public.services')])>Layanan</a>
             <a href="{{ route('public.systems') }}" @class(['is-active' => request()->routeIs('public.systems')])>Sistem Informasi</a>
             <a href="{{ route('public.contact') }}" @class(['is-active' => request()->routeIs('public.contact')])>Kontak</a>
             <a href="{{ route('public.search') }}" class="pub-search" aria-label="Pencarian">Cari</a>
+            <button type="button" class="reading-list-toggle" data-reading-list-open aria-haspopup="dialog">
+                Tersimpan <span class="reading-list-count" data-reading-list-count>0</span>
+            </button>
         </nav>
     </div>
 </header>
 <main class="pub-main">@yield('content')</main>
 <footer class="pub-foot">
-<<<<<<< HEAD
-=======
-    <nav class="foot-programs" aria-label="Program unggulan">
-        @foreach(config('programs') as $key => $group)
-            <a href="{{ route('public.services', ['kategori' => $key]) }}#program"><strong>{{ $key }}</strong><span>{{ $group['title'] }}</span></a>
-        @endforeach
-    </nav>
->>>>>>> main
     @php($footerSettings = app(\App\Services\DirectorateWebsiteService::class)->settings())
     @php($socialLinks = collect(preg_split('/[\r\n,]+/', trim($footerSettings['social_media'])))->map(fn ($url) => trim($url))->filter(fn ($url) => filter_var($url, FILTER_VALIDATE_URL) && in_array(parse_url($url, PHP_URL_SCHEME), ['http', 'https'], true))->values())
     <div class="pub-foot-main">
@@ -73,11 +46,7 @@
         <section class="pub-foot-column">
             <h2>Informasi Pilihan</h2>
             <ul class="pub-foot-links">
-<<<<<<< HEAD
-                <li><a href="{{ route('directorate.profile') }}">Profil Direktorat</a></li>
-=======
                 <li><a href="{{ route('directorate.about') }}">Tentang Direktorat</a></li>
->>>>>>> main
                 <li><a href="{{ route('public.news.index') }}">Berita</a></li>
                 <li><a href="{{ route('public.announcements') }}">Pengumuman</a></li>
                 <li><a href="{{ route('public.agenda') }}">Agenda</a></li>
@@ -126,14 +95,23 @@
         </section>
     </div>
     <div class="pub-foot-bottom">
-<<<<<<< HEAD
-=======
         <button type="button" class="foot-top" onclick="scrollTo({top:0,behavior:'smooth'})">Kembali ke atas</button>
->>>>>>> main
         <span>{{ $footerSettings['copyright_text'] ?: 'Copyright' }} &copy; {{ now()->year }} {{ $footerSettings['site_name'] ?: 'Universitas Udayana' }}</span>
         <a href="{{ route('home') }}">Direktorat Kemahasiswaan Universitas Udayana</a>
     </div>
 </footer>
+<dialog class="reading-list-dialog" data-reading-list-dialog aria-labelledby="reading-list-title">
+    <div class="reading-list-panel">
+        <header>
+            <div><span>Untuk dibaca nanti</span><h2 id="reading-list-title">Daftar tersimpan</h2></div>
+            <button type="button" class="reading-list-close" data-reading-list-close aria-label="Tutup daftar tersimpan">×</button>
+        </header>
+        <p class="reading-list-status" data-reading-list-status aria-live="polite"></p>
+        <p class="reading-list-empty" data-reading-list-empty>Belum ada berita atau pengumuman yang disimpan.</p>
+        <ul data-reading-list-items></ul>
+        <form method="dialog"><button class="btn btn-primary">Selesai</button></form>
+    </div>
+</dialog>
 @include('live-chat.widget')
 </body>
 </html>

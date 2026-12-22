@@ -45,16 +45,14 @@
             <a href="<?php echo e(route('public.systems')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.systems')]); ?>">Sistem Informasi</a>
             <a href="<?php echo e(route('public.contact')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.contact')]); ?>">Kontak</a>
             <a href="<?php echo e(route('public.search')); ?>" class="pub-search" aria-label="Pencarian">Cari</a>
+            <button type="button" class="reading-list-toggle" data-reading-list-open aria-haspopup="dialog">
+                Tersimpan <span class="reading-list-count" data-reading-list-count>0</span>
+            </button>
         </nav>
     </div>
 </header>
 <main class="pub-main"><?php echo $__env->yieldContent('content'); ?></main>
 <footer class="pub-foot">
-    <nav class="foot-programs" aria-label="Program unggulan">
-        <?php $__currentLoopData = config('programs'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $group): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-            <a href="<?php echo e(route('public.services', ['kategori' => $key])); ?>#program"><strong><?php echo e($key); ?></strong><span><?php echo e($group['title']); ?></span></a>
-        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-    </nav>
     <?php ($footerSettings = app(\App\Services\DirectorateWebsiteService::class)->settings()); ?>
     <?php ($socialLinks = collect(preg_split('/[\r\n,]+/', trim($footerSettings['social_media'])))->map(fn ($url) => trim($url))->filter(fn ($url) => filter_var($url, FILTER_VALIDATE_URL) && in_array(parse_url($url, PHP_URL_SCHEME), ['http', 'https'], true))->values()); ?>
     <div class="pub-foot-main">
@@ -159,6 +157,18 @@
         <a href="<?php echo e(route('home')); ?>">Direktorat Kemahasiswaan Universitas Udayana</a>
     </div>
 </footer>
+<dialog class="reading-list-dialog" data-reading-list-dialog aria-labelledby="reading-list-title">
+    <div class="reading-list-panel">
+        <header>
+            <div><span>Untuk dibaca nanti</span><h2 id="reading-list-title">Daftar tersimpan</h2></div>
+            <button type="button" class="reading-list-close" data-reading-list-close aria-label="Tutup daftar tersimpan">×</button>
+        </header>
+        <p class="reading-list-status" data-reading-list-status aria-live="polite"></p>
+        <p class="reading-list-empty" data-reading-list-empty>Belum ada berita atau pengumuman yang disimpan.</p>
+        <ul data-reading-list-items></ul>
+        <form method="dialog"><button class="btn btn-primary">Selesai</button></form>
+    </div>
+</dialog>
 <?php echo $__env->make('live-chat.widget', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 </body>
 </html>

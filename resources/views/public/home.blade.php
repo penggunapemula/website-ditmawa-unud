@@ -3,10 +3,7 @@
 @section('content')
 @php($banner = $banners->first())
 @include('public.landing')
-<<<<<<< HEAD
-=======
 @include('public.partials.hub')
->>>>>>> main
 @if($links->isNotEmpty())
 <section class="directorate-section">
     <div class="directorate-section-head"><div><span>Koneksi Cepat</span><h2>Akses Sistem Informasi</h2></div></div>
@@ -26,11 +23,7 @@
         <span class="directorate-eyebrow dark">Tentang Kami</span>
         <h2>{{ $settings['site_name'] }}</h2>
         <p>{{ $settings['profile_description'] ?: 'Informasi profil Direktorat dapat diperbarui secara mandiri melalui dashboard Operator.' }}</p>
-<<<<<<< HEAD
-        <a class="text-link" href="{{ route('directorate.profile') }}">Selengkapnya tentang Direktorat →</a>
-=======
         <a class="text-link" href="{{ route('directorate.about') }}">Selengkapnya tentang Direktorat →</a>
->>>>>>> main
     </div>
     <div class="directorate-stat-grid">
         <article><strong>{{ $news->count() + ($featuredNews ? 1 : 0) }}</strong><span>Berita tersedia</span></article>
@@ -68,9 +61,10 @@
     @if($featuredNews || $news->isNotEmpty())
         <div class="news-grid">
             @foreach($featuredNews ? collect([$featuredNews])->merge($news) : $news as $item)
+                @php($itemUrl = route('public.news.show', $item))
                 <article class="@if($loop->first) news-featured @endif">
                     @if($item->thumbnail)<img src="{{ asset('storage/'.$item->thumbnail) }}" alt="{{ $item->title }}">@endif
-                    <div><span>{{ $item->category?->name ?? 'Informasi' }} · {{ optional($item->published_at)->translatedFormat('d M Y') }}</span><h3><a href="{{ route('public.news.show', $item) }}">{{ $item->title }}</a></h3><p>{{ $item->excerpt }}</p></div>
+                    <div><span>{{ $item->category?->name ?? 'Informasi' }} · {{ optional($item->published_at)->translatedFormat('d M Y') }}</span><h3><a href="{{ $itemUrl }}">{{ $item->title }}</a></h3><p>{{ $item->excerpt }}</p><button type="button" class="reading-save" data-reading-list-item="news-{{ $item->id }}" data-reading-list-title="{{ $item->title }}" data-reading-list-url="{{ $itemUrl }}" aria-pressed="false">Simpan untuk nanti</button></div>
                 </article>
             @endforeach
         </div>
@@ -98,9 +92,10 @@
     <div class="directorate-section-head"><div><span>Pengumuman</span><h2>Papan Informasi</h2></div><a class="text-link" href="{{ route('public.announcements') }}">Semua Pengumuman →</a></div>
     <div class="announcement-board">
         @forelse($announcements as $announcement)
+            @php($announcementUrl = route('public.announcements.show', $announcement))
             <article class="@if($announcement->priority === 'urgent') is-important @endif">
                 <time>{{ optional($announcement->published_at)->translatedFormat('d M') }}</time>
-                <div><span>{{ $announcement->category }}</span><h3>{{ $announcement->title }}</h3><p>{{ \Illuminate\Support\Str::limit($announcement->excerpt ?: strip_tags($announcement->body), 130) }}</p></div>
+                <div><span>{{ $announcement->category }}</span><h3><a href="{{ $announcementUrl }}">{{ $announcement->title }}</a></h3><p>{{ \Illuminate\Support\Str::limit($announcement->excerpt ?: strip_tags($announcement->body), 130) }}</p><a class="text-link" href="{{ $announcementUrl }}">Baca pengumuman →</a><br><button type="button" class="reading-save" data-reading-list-item="announcement-{{ $announcement->id }}" data-reading-list-title="{{ $announcement->title }}" data-reading-list-url="{{ $announcementUrl }}" aria-pressed="false">Simpan untuk nanti</button></div>
             </article>
         @empty
             <p class="muted">Belum ada pengumuman aktif.</p>

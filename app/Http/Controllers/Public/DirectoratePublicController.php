@@ -39,33 +39,16 @@ class DirectoratePublicController extends Controller
         ]);
     }
 
-<<<<<<< HEAD
-    public function profile()
-    {
-        return view('public.profile', ['settings' => $this->website->settings()]);
-    }
-
-=======
->>>>>>> main
     public function vision()
     {
         return view('public.vision', ['settings' => $this->website->settings()]);
     }
 
-<<<<<<< HEAD
-    public function organization()
-    {
-        $positions = OrganizationalPosition::query()->where('is_active', true)->orderBy('sort_order')->get();
-        $roots = $positions->whereNull('parent_id');
-
-        return view('public.organization', ['settings' => $this->website->settings(), 'roots' => $roots, 'positions' => $positions]);
-=======
     public function about()
     {
         $positions = OrganizationalPosition::query()->where('is_active', true)->orderBy('sort_order')->get();
 
         return view('public.about', ['settings' => $this->website->settings(), 'positions' => $positions]);
->>>>>>> main
     }
 
     public function news(Request $request)
@@ -116,9 +99,6 @@ class DirectoratePublicController extends Controller
 
     public function services()
     {
-<<<<<<< HEAD
-        return view('public.services', ['services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get()]);
-=======
         return view('public.services', ['services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get(), 'programs' => config('programs')]);
     }
 
@@ -146,7 +126,6 @@ class DirectoratePublicController extends Controller
             }
             fclose($out);
         }, "$name.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
->>>>>>> main
     }
 
     public function systems()

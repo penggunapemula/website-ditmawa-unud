@@ -1,8 +1,0 @@
-<?php $__env->startSection('title','Pengumuman'); ?>
-<?php $__env->startSection('content'); ?>
-<section class="public-page-head"><span>Informasi</span><h1>Pengumuman</h1></section>
-<div class="announcement-board page"><?php $__empty_1 = true; $__currentLoopData = $announcements; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><article class="<?php if($item->priority === 'urgent'): ?> is-important <?php endif; ?>"><time><?php echo e(optional($item->published_at)->translatedFormat('d M Y')); ?></time><div><span><?php echo e($item->category); ?><?php if($item->announcement_number): ?> · <?php echo e($item->announcement_number); ?><?php endif; ?></span><h2><a href="<?php echo e(route('public.announcements.show',$item)); ?>"><?php echo e($item->title); ?></a></h2><p><?php echo e($item->excerpt ?: $item->body); ?></p><a class="text-link" href="<?php echo e(route('public.announcements.show',$item)); ?>">Baca pengumuman →</a></div></article><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><p class="muted">Belum ada pengumuman aktif.</p><?php endif; ?></div>
-<div class="public-pagination"><?php echo e($announcements->links()); ?></div>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\website direktorat\resources\views\public\announcements.blade.php ENDPATH**/ ?>

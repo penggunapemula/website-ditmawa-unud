@@ -1,8 +1,0 @@
-<?php $__env->startSection('title','Agenda'); ?>
-<?php $__env->startSection('content'); ?>
-<section class="public-page-head"><span>Kegiatan</span><h1>Agenda Direktorat</h1></section>
-<div class="agenda-grid page"><?php $__empty_1 = true; $__currentLoopData = $agendas; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><article><time><strong><?php echo e($item->start_at->format('d')); ?></strong><span><?php echo e($item->start_at->translatedFormat('M Y')); ?></span></time><div><h2><?php echo e($item->title); ?></h2><p><?php echo e($item->location ?: 'Lokasi belum ditentukan'); ?></p><p><?php echo e($item->start_at->format('H:i')); ?><?php echo e($item->end_at ? ' — '.$item->end_at->format('H:i') : ''); ?></p><?php if($item->registration_url): ?><a class="text-link" href="<?php echo e($item->registration_url); ?>" target="_blank" rel="noopener">Pendaftaran →</a><?php endif; ?></div></article><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><p class="muted">Belum ada agenda yang dipublikasikan.</p><?php endif; ?></div>
-<div class="public-pagination"><?php echo e($agendas->links()); ?></div>
-<?php $__env->stopSection(); ?>
-
-<?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\website direktorat\resources\views\public\agenda.blade.php ENDPATH**/ ?>

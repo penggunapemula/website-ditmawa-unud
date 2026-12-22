@@ -9,6 +9,7 @@
         @if($announcement->announcement_number)<p>Nomor: {{ $announcement->announcement_number }}</p>@endif
         <h1>{{ $announcement->title }}</h1>
         @if($announcement->excerpt)<p>{{ $announcement->excerpt }}</p>@endif
+        <button type="button" class="reading-save" data-reading-list-item="announcement-{{ $announcement->id }}" data-reading-list-title="{{ $announcement->title }}" data-reading-list-url="{{ route('public.announcements.show',$announcement) }}" aria-pressed="false">Simpan untuk nanti</button>
     </header>
     <div class="news-body">{!! nl2br(e($announcement->body)) !!}</div>
     @if($announcement->attachment)
