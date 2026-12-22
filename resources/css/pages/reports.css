@@ -1,0 +1,7 @@
+/* Laporan & statistik. */
+.report-filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .8rem; align-items: end; padding: 1.1rem 1.4rem; }
+.report-filter .field { margin: 0; }
+.bar-row { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr 3rem; gap: .8rem; align-items: center; padding: .5rem 1.4rem; font-size: .84rem; }
+.bar-track { height: .6rem; border-radius: 999px; background: var(--neutral-bg); overflow: hidden; }
+.bar-track i { display: block; height: 100%; border-radius: inherit; background: var(--blue-600); }
+.bar-row b { text-align: right; color: var(--navy-900); }

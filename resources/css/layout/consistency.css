@@ -1,0 +1,260 @@
+/* Shared layout safeguards for authenticated and public pages. */
+html,
+body {
+    min-width: 320px;
+    overflow-x: clip;
+}
+
+.shell,
+.main,
+.content,
+.pub-main {
+    min-width: 0;
+}
+
+.content {
+    width: 100%;
+    padding-inline: clamp(1rem, 3vw, 2.25rem);
+}
+
+.content > *,
+.content .page-head > *,
+.content .card,
+.content .card-head > *,
+.pub-main > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.content .page-head {
+    align-items: flex-start;
+}
+
+.content .page-head > div:first-child {
+    flex: 1 1 24rem;
+}
+
+.content .page-head .page-actions {
+    flex: 0 1 auto;
+    justify-content: flex-end;
+}
+
+.page-title,
+.page-desc,
+.card-title,
+.card-sub,
+.cell-title,
+.cell-sub,
+.notice,
+.callout,
+.track-title,
+.track-sub {
+    overflow-wrap: anywhere;
+}
+
+.card-head {
+    flex-wrap: wrap;
+}
+
+.filters,
+.table-tools,
+.form-actions,
+.page-actions,
+.hero-actions {
+    min-width: 0;
+}
+
+.table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap > table {
+    min-width: max(100%, 38rem);
+}
+
+.content img,
+.pub-main img {
+    max-width: 100%;
+}
+
+.content pre,
+.content code,
+.content .mono,
+.pub-main pre,
+.pub-main code {
+    overflow-wrap: anywhere;
+}
+
+.form-layout > *,
+.form-grid > *,
+.grid-2 > *,
+.dash-grid > *,
+.dash-col > *,
+.profile-grid > *,
+.cms-dashboard-grid > *,
+.cms-section-grid > * {
+    min-width: 0;
+}
+
+@media (max-width: 1024px) {
+    .content {
+        max-width: none;
+    }
+
+    .topbar {
+        min-width: 0;
+    }
+
+    .sidebar {
+        max-width: 88vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .content {
+        padding: 1rem .9rem calc(var(--bottom-nav-h) + 2rem + env(safe-area-inset-bottom));
+    }
+
+    .content .page-head {
+        gap: 1rem;
+        margin-bottom: 1.1rem;
+        padding: 1.2rem 1.15rem;
+        border-radius: 18px;
+    }
+
+    .content .page-head > div:first-child {
+        flex-basis: 100%;
+    }
+
+    .content .page-head .page-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .page-actions > .btn,
+    .hero-actions > .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .card-head {
+        align-items: flex-start;
+        gap: .65rem;
+        padding-inline: 1rem;
+    }
+
+    .content .card-pad,
+    .content .form-section {
+        padding-inline: 1rem;
+    }
+
+    .filters {
+        align-items: stretch;
+    }
+
+    .filters .input,
+    .filters .select,
+    .filters .grow {
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+        padding-inline: 1rem;
+    }
+
+    .form-actions > .btn {
+        flex: 1 1 auto;
+    }
+
+    .pub-main {
+        padding-inline: .9rem;
+    }
+
+    .public-content-card,
+    .news-detail,
+    .faq-list,
+    .contact-grid article {
+        padding: 1.2rem;
+    }
+
+    .directorate-section {
+        margin-bottom: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        gap: .35rem;
+        padding-inline: .65rem;
+    }
+
+    .topbar .btn {
+        padding-inline: .65rem;
+        font-size: .75rem;
+    }
+
+    .topbar-brand {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .topbar-brand .unud-brand {
+        gap: .4rem;
+    }
+
+    .topbar-brand .unud-brand img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .content {
+        padding-inline: .75rem;
+    }
+
+    .content .page-head {
+        padding: 1rem;
+    }
+
+    .content .page-head .page-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    }
+
+    .content .page-head .page-actions > .btn {
+        justify-content: center;
+    }
+
+    .table-wrap > table {
+        min-width: 34rem;
+    }
+
+    .pager {
+        align-items: flex-start;
+    }
+
+    .pager-links {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .pub-main {
+        padding-inline: .75rem;
+    }
+
+    .pub-brand .pub-brand-logo {
+        max-width: min(54vw, 190px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content .page-head::after {
+        animation: none;
+    }
+}

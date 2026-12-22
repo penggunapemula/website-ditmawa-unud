@@ -1,0 +1,2 @@
+# Dev dependency yang dipakai test (bila belum memilih Pest saat `laravel new`):
+composer require pestphp/pest pestphp/pest-plugin-laravel --dev --with-all-dependencies

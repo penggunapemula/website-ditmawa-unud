@@ -1,0 +1,17 @@
+/* Halaman dosen/penandatangan: antrean tanda tangan, penugasan, halaman penandatanganan. */
+.assign-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .75rem; border-radius: 999px; background: var(--gold-soft); color: #6b5410; font-size: .78rem; font-weight: 600; }
+.chip svg { width: .9rem; height: .9rem; }
+.sign-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.sign-preview { position: sticky; top: calc(var(--topbar-h) + 1rem); }
+.pdf-frame { display: block; width: 100%; height: 76vh; min-height: 32rem; border: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: #ecebe8; }
+.signer-card { display: flex; gap: .9rem; align-items: center; padding: 1rem; border-radius: var(--radius); background: var(--blue-50); border: 1px solid var(--blue-100); }
+.signer-card strong { display: block; color: var(--navy-900); }
+.signer-card div span { font-size: .8rem; color: var(--text-3); }
+.sign-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.sign-steps li { position: relative; padding: .5rem 0 .5rem 2.1rem; font-size: .84rem; color: var(--text-2); counter-increment: s; }
+.sign-steps li::before { content: counter(s); position: absolute; left: 0; top: .45rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--brand-700); color: #fff; font-size: .72rem; font-weight: 700; display: grid; place-items: center; }
+.notice { display: flex; gap: .6rem; padding: .8rem 1rem; border-radius: var(--radius); background: var(--warning-bg); color: #6f4806; font-size: .8rem; line-height: 1.45; }
+.notice svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; margin-top: .1rem; }
+.sign-actions { display: grid; gap: .6rem; margin-top: 1rem; }
+@media (max-width: 1024px) { .sign-layout { grid-template-columns: 1fr; } .sign-preview { position: static; } .pdf-frame { height: 60vh; } }

@@ -1,0 +1,21 @@
+/* ---------- Tabel (kepala abu-abu ala SIMAK-NG) ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--glass-edge); border-radius: var(--radius-lg); background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: inset 0 3px 0 var(--card-accent, var(--amber)), var(--glass-shadow); }
+.table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+.table th { padding: .85rem 1rem; text-align: left; font-size: .78rem; font-weight: 700; color: var(--ink); background: rgb(205 211 222 / .5); border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.table th:first-child { padding-top: calc(.85rem + 3px); }
+.table td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr { transition: background .15s; }
+.table tbody tr:hover { background: rgb(189 35 42 / .04); }
+.cell-title { font-weight: 600; color: var(--text); }
+.cell-sub { font-size: .78rem; color: var(--text-3); margin-top: .1rem; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1rem; font-size: .8125rem; color: var(--text-3); }
+.pager-links { display: flex; gap: .3rem; }
+.pager-links a, .pager-links span { display: inline-grid; place-items: center; min-width: 2.3rem; height: 2.3rem; padding: 0 .6rem; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-strong); color: var(--text-2); text-decoration: none; font-weight: 600; transition: border-color .15s, color .15s; }
+.pager-links a:hover { border-color: var(--brand-500); color: var(--brand-700); }
+.pager-links .is-current { background: linear-gradient(180deg, #c92c33, var(--brand-700)); border-color: var(--brand-700); color: #fff; }
+.pager-links .is-disabled { opacity: .45; }
+
+/* Tabel di dalam kartu: tanpa bingkai ganda. */
+.card .table-wrap { border: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.card .table th:first-child, .table th { padding-top: .85rem; }

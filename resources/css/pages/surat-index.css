@@ -1,0 +1,15 @@
+/* Daftar pengajuan surat (mahasiswa & pengelola). */
+.letter-cards { display: grid; gap: .9rem; }
+.letter-card { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.letter-card:hover { border-color: var(--blue-500); box-shadow: var(--shadow); }
+.letter-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--radius); background: var(--blue-50); color: var(--blue-600); }
+.letter-icon svg { width: 1.4rem; height: 1.4rem; }
+.letter-card.is-revision .letter-icon { background: var(--warning-bg); color: var(--warning); }
+.letter-card.is-done .letter-icon { background: var(--success-bg); color: var(--success); }
+.letter-card h3 { font-size: .95rem; font-weight: 700; color: var(--text); }
+.letter-card .meta { font-size: .78rem; color: var(--text-3); margin-top: .1rem; }
+.letter-card .msg { margin-top: .4rem; font-size: .82rem; color: var(--text-2); }
+.letter-side { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+.summary-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+.summary-strip .stat-value { font-size: 1.6rem; }
+@media (max-width: 640px) { .letter-card { grid-template-columns: 3rem 1fr; } .letter-side { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; } .summary-strip { grid-template-columns: 1fr; } }

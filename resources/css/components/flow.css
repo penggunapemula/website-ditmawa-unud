@@ -1,0 +1,13 @@
+.flow{list-style:none;margin:1.5rem auto 0;padding:0;max-width:60rem}
+.flow li{position:relative;padding:0 0 1.25rem 3.75rem}
+.flow li:not(:last-child)::before{content:"";position:absolute;left:1.2rem;top:2.5rem;bottom:0;width:2px;background:var(--gold);transform-origin:top;transition:transform .5s .25s}
+.flow i{position:absolute;left:0;top:0;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-style:normal;font-weight:700}
+.flow li>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.25rem}
+.flow h3{margin:0;font-size:1.125rem}.flow p{margin:.25rem 0 0;font-size:.875rem}
+.flow li>div,.flow i{transition:opacity .45s,transform .45s}
+.flow.is-animated li:not(.is-in)>div,.flow.is-animated li:not(.is-in) i{opacity:0;transform:translateY(16px)}
+.flow.is-animated li:not(.is-in)::before{transform:scaleY(0)}
+@media(min-width:900px){.flow li{width:50%;box-sizing:border-box;padding:0 3rem .5rem 0}.flow li:nth-child(even){margin-left:50%;padding:0 0 .5rem 3rem}
+.flow i{left:auto;right:-1.25rem}.flow li:nth-child(even) i{left:-1.25rem;right:auto}
+.flow li:not(:last-child)::before{left:auto;right:-1px}.flow li:nth-child(even):not(:last-child)::before{left:-1px;right:auto}}
+@media(prefers-reduced-motion:reduce){.flow *,.flow li::before{transition:none!important}}

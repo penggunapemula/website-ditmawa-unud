@@ -1,0 +1,11 @@
+/* Pusat dokumen mahasiswa. */
+.doc-section { margin-bottom: 1.4rem; }
+.doc-section h2 { display: flex; align-items: center; gap: .5rem; margin-bottom: .7rem; font-size: 1rem; font-weight: 800; color: var(--navy-900); }
+.doc-section h2 svg { width: 1.1rem; height: 1.1rem; color: var(--blue-600); }
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem; }
+.doc-tile { display: flex; gap: .8rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; }
+.doc-tile:hover { border-color: var(--blue-500); box-shadow: var(--shadow); }
+.doc-tile .ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--radius); background: var(--success-bg); color: var(--success); flex-shrink: 0; }
+.doc-tile .ico svg { width: 1.3rem; height: 1.3rem; }
+.doc-tile strong { display: block; font-size: .86rem; color: var(--text); line-height: 1.3; }
+.doc-tile span { font-size: .75rem; color: var(--text-3); }

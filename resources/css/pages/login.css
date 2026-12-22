@@ -1,0 +1,26 @@
+/* Halaman masuk: panel hero + kartu form. */
+.auth-body { background: var(--bg); }
+.auth-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 100vh; }
+.auth-hero { position: relative; display: flex; align-items: center; padding: 3rem; color: #fff; overflow: hidden; background: var(--pattern) left bottom / auto 55% repeat-x, linear-gradient(150deg, var(--brand-950), var(--brand-800) 55%, var(--brand-700)); }
+.auth-hero::before, .auth-hero::after { content: ''; position: absolute; border-radius: 50%; border: 2.4rem solid rgb(224 168 46 / .14); pointer-events: none; }
+.auth-hero::before { width: 26rem; height: 26rem; right: -9rem; bottom: -9rem; }
+.auth-hero::after { width: 14rem; height: 14rem; left: -5rem; top: -5rem; border-color: rgb(255 255 255 / .08); }
+.auth-hero-in { position: relative; max-width: 30rem; }
+.auth-hero .brand-mark { width: 3rem; height: 3rem; font-size: 1.1rem; margin-bottom: 1.6rem; }
+.auth-hero h1 { font-size: 2.2rem; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
+.auth-hero p { margin: 1rem 0 1.8rem; color: #ffd9da; font-size: .98rem; }
+.auth-hero ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.auth-hero li { display: flex; align-items: center; gap: .7rem; font-size: .9rem; color: #ffeaea; }
+.auth-hero li svg { width: 1.25rem; height: 1.25rem; color: var(--gold); flex-shrink: 0; }
+.auth-panel { display: grid; place-items: center; padding: 2rem 1.2rem; }
+.auth-card { width: min(26rem, 100%); }
+.auth-card-head { margin-bottom: 1.6rem; }
+.auth-card-head h2 { font-size: 1.6rem; font-weight: 800; color: var(--navy-900); letter-spacing: -.02em; }
+.auth-card-head p { margin: .3rem 0 0; font-size: .86rem; color: var(--text-3); }
+.pw-wrap { position: relative; }
+.pw-toggle { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-3); cursor: pointer; }
+.pw-toggle:hover { color: var(--navy-900); background: var(--neutral-bg); }
+.pw-toggle svg { width: 1.1rem; height: 1.1rem; }
+.auth-verify { margin-top: 1.6rem; text-align: center; font-size: .82rem; color: var(--text-3); }
+.auth-verify a { color: var(--blue-700); font-weight: 600; }
+@media (max-width: 900px) { .auth-grid { grid-template-columns: 1fr; } .auth-hero { display: none; } }

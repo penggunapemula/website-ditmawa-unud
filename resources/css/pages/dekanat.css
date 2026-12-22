@@ -1,0 +1,16 @@
+/* Petugas Dekanat: tampilan "jalur" (pipeline) lintas program studi. */
+.pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.pipe { position: relative; padding: 1.1rem 1.3rem; text-decoration: none; border-right: 1px solid var(--line); }
+.pipe:last-child { border-right: 0; }
+.pipe:hover { background: var(--surface-2); }
+.pipe-label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.pipe-num { margin-top: .35rem; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; color: var(--navy-900); line-height: 1; }
+.pipe.is-hot { background: #fffaf0; }
+.pipe.is-hot .pipe-num { color: var(--warning); }
+.pipe::after { content: ''; position: absolute; right: -.5rem; top: 50%; z-index: 1; width: 1rem; height: 1rem; background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: translateY(-50%) rotate(45deg); }
+.pipe:last-child::after { display: none; }
+.prodi-tag { display: inline-block; padding: .08rem .5rem; border-radius: var(--radius-sm); background: var(--neutral-bg); font-size: .72rem; font-weight: 700; color: var(--text-2); }
+.lane { margin-bottom: 1.4rem; }
+.lane-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .6rem; }
+.lane-head h2 { font-size: 1rem; font-weight: 800; color: var(--navy-900); }
+@media (max-width: 900px) { .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pipe:nth-child(2) { border-right: 0; } .pipe:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .pipe::after { display: none; } }

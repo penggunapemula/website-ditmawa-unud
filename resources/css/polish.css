@@ -1,0 +1,54 @@
+/* Lapisan visual: navy, emas, glassmorphism. Diimpor terakhir. */
+:root { --p-gold: #f2c200; --p-navy: #132a4f; --p-royal: #27498b; --p-ease: cubic-bezier(.2,.8,.2,1); }
+body { background-image: radial-gradient(60rem 30rem at 100% 0, rgb(29 70 184 / .09), transparent 70%), radial-gradient(45rem 30rem at 0 100%, rgb(242 194 0 / .08), transparent 70%); background-attachment: fixed; }
+
+.card, .stat, .quick-access-card, .action-card, .info-panel, .public-content-card {
+    border-radius: 20px; border: 1px solid rgb(29 70 184 / .1);
+    box-shadow: 0 1px 2px rgb(10 31 92 / .05), 0 12px 32px -18px rgb(10 31 92 / .28);
+    transition: transform .3s var(--p-ease), box-shadow .3s var(--p-ease), border-color .3s;
+}
+.stat { position: relative; overflow: hidden; }
+.stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--p-royal), var(--p-gold)); }
+.stat-value { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+@media (hover: hover) {
+    .stat:hover, .quick-access-card:hover, .action-card:hover, .public-content-card:hover { transform: translateY(-4px); border-color: rgb(242 194 0 / .7); box-shadow: 0 22px 40px -20px rgb(10 31 92 / .4); }
+}
+
+.hero { position: relative; overflow: hidden; border-radius: 24px; color: #fff; background: linear-gradient(125deg, #06143d, var(--p-navy) 45%, var(--p-royal)); }
+.hero::after, .auth-hero::after { content: ""; position: absolute; right: -90px; top: -90px; width: 340px; height: 340px; background: url('/images/unud-logo.png') center / contain no-repeat; opacity: .09; pointer-events: none; animation: p-spin 90s linear infinite; }
+.auth-hero { background: linear-gradient(145deg, #06143d, var(--p-navy) 50%, var(--p-royal)); }
+.auth-card { border-radius: 26px; box-shadow: 0 30px 70px -30px rgb(10 31 92 / .45); }
+
+.btn { border-radius: 12px; transition: transform .2s var(--p-ease), box-shadow .2s, filter .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: linear-gradient(135deg, var(--p-royal), var(--p-navy)); color: #fff; box-shadow: 0 8px 20px -10px var(--p-royal); }
+:focus-visible { outline: 3px solid var(--p-gold); outline-offset: 2px; }
+
+.sidebar { background: linear-gradient(180deg, #06143d, var(--p-navy)); }
+.nav-link { border-radius: 12px; transition: background .2s, transform .2s var(--p-ease); }
+.nav-link:hover { transform: translateX(3px); }
+.nav-link.is-active { box-shadow: inset 3px 0 0 var(--p-gold); }
+.table tbody tr { transition: background .2s; }
+.table tbody tr:hover { background: rgb(29 70 184 / .05); }
+
+.directorate-hero-overlay { background: linear-gradient(100deg, rgb(6 20 61 / .94), rgb(10 31 92 / .75) 55%, rgb(29 70 184 / .35)); }
+.directorate-eyebrow { color: var(--p-gold); letter-spacing: .14em; }
+.directorate-section-head h2::after { content: ""; display: block; width: 3.5rem; height: 4px; margin-top: .5rem; border-radius: 4px; background: var(--p-gold); }
+
+.p-reveal { opacity: 0; translate: 0 18px; }
+.p-reveal.p-in { opacity: 1; translate: 0 0; transition: opacity .6s var(--p-ease), translate .6s var(--p-ease), transform .3s var(--p-ease), box-shadow .3s; }
+@keyframes p-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+
+/* Dashboard mahasiswa: avatar, cincin progres, dan batang status. */
+.p-avatar { display: grid; place-items: center; flex-shrink: 0; width: 4.5rem; height: 4.5rem; border-radius: 22px; font-size: 1.5rem; font-weight: 800; color: #06143d; background: linear-gradient(135deg, #ffe37a, var(--p-gold)); box-shadow: 0 0 0 5px rgb(255 255 255 / .18); }
+.hero .hero-greet { flex: 1; min-width: 14rem; }
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.p-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 1.5rem; margin-block: 1.25rem; }
+.p-ring { display: grid; place-content: center; text-align: center; width: 9rem; height: 9rem; margin-inline: auto; border-radius: 50%; background: radial-gradient(closest-side, #fff 76%, transparent 77%), conic-gradient(var(--p-royal) calc(var(--p) * 1%), #dbe4fb 0); color: var(--p-navy); }
+.p-ring strong { font-size: 1.8rem; line-height: 1; }
+.p-bars { flex: 1; min-width: min(100%, 18rem); display: grid; gap: .75rem; }
+.p-bar { display: grid; grid-template-columns: minmax(8rem, auto) 1fr 2rem; align-items: center; gap: .75rem; }
+.p-track { height: .55rem; border-radius: 99px; background: #dbe4fb; overflow: hidden; }
+.p-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--p-royal), var(--p-gold)); }

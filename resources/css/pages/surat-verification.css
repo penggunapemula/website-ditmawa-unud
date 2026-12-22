@@ -1,0 +1,21 @@
+/* Halaman publik verifikasi keaslian dokumen. */
+body.verify { background: var(--bg); }
+.verify-wrap { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.verify-brand { display: flex; align-items: center; justify-content: center; gap: .7rem; margin-bottom: 1.5rem; text-decoration: none; color: var(--navy-900); font-weight: 800; }
+.verify-result { overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.verify-banner { display: flex; gap: 1rem; align-items: center; padding: 1.4rem 1.6rem; color: #fff; }
+.verify-banner.is-valid { background: var(--success); }
+.verify-banner.is-invalid { background: var(--danger); }
+.verify-banner.is-unknown { background: var(--neutral); }
+.verify-banner svg { width: 2.6rem; height: 2.6rem; flex-shrink: 0; }
+.verify-banner h1 { font-size: 1.2rem; font-weight: 800; }
+.verify-banner p { margin: .15rem 0 0; font-size: .85rem; opacity: .92; }
+.verify-body { padding: 1.4rem 1.6rem; }
+.check-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.check-list li { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; font-size: .85rem; border-bottom: 1px dashed var(--line); }
+.check-list li:last-child { border-bottom: 0; }
+.check-list .ok { color: var(--success); } .check-list .bad { color: var(--danger); }
+.check-list svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.verify-note { margin-top: 1.2rem; padding: .9rem 1rem; border-radius: var(--radius); background: var(--warning-bg); color: #6f4806; font-size: .8rem; line-height: 1.5; }
+.verify-form { display: flex; gap: .6rem; }
+.verify-form .input { flex: 1; }

@@ -1,0 +1,22 @@
+/* ---------- Utilitas & komponen kecil ---------- */
+.muted { color: var(--text-3); }
+.grid-2 { display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }
+.kv { display: grid; grid-template-columns: 9rem 1fr; gap: .5rem 1rem; font-size: .875rem; margin: 0; }
+.kv dt { color: var(--text-3); }
+.kv dd { margin: 0; color: var(--text); font-weight: 500; word-break: break-word; }
+.avatar { display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: linear-gradient(160deg, var(--navy-800), var(--navy-950)); color: #fff; font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+.avatar-lg { width: 3.4rem; height: 3.4rem; font-size: 1.1rem; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border-radius: 999px; background: var(--brand-50); border: 1px solid var(--brand-100); color: var(--brand-800); font-size: .78rem; font-weight: 700; }
+.chip svg { width: .9rem; height: .9rem; }
+.assign-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.notice { display: flex; gap: .6rem; padding: .8rem 1rem; border-radius: var(--radius); background: var(--warning-bg); color: #6f4806; font-size: .8rem; line-height: 1.45; }
+.notice svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; margin-top: .1rem; }
+.placeholder-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.progress { height: .45rem; margin-top: .65rem; border-radius: 999px; background: var(--neutral-bg); overflow: hidden; }
+.progress > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-600), var(--amber)); }
+.legend { display: flex; gap: 1rem; font-size: .76rem; color: var(--text-3); }
+.legend i { display: inline-block; width: .6rem; height: .6rem; margin-right: .35rem; border-radius: 3px; }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; gap: .1rem; } .kv dt { margin-top: .5rem; font-size: .78rem; } }

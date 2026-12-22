@@ -1,0 +1,8 @@
+/* Profil pengguna. */
+.profile-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.4rem; align-items: start; }
+.profile-card { text-align: center; padding: 2rem 1.4rem; }
+.profile-card .avatar { width: 5rem; height: 5rem; font-size: 1.7rem; margin-bottom: 1rem; background: var(--navy-900); box-shadow: 0 0 0 5px var(--gold-soft); }
+.profile-card h2 { font-size: 1.15rem; font-weight: 800; color: var(--navy-900); }
+.profile-card .role { display: inline-block; margin: .4rem 0 1.2rem; padding: .2rem .8rem; border-radius: 999px; background: var(--blue-50); color: var(--blue-700); font-size: .76rem; font-weight: 700; }
+.profile-card .kv { text-align: left; grid-template-columns: 7rem 1fr; }
+@media (max-width: 900px) { .profile-grid { grid-template-columns: 1fr; } }
