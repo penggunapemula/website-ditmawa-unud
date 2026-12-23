@@ -6,5 +6,5 @@
 .notif-row.is-read .ico { background: var(--neutral-bg); color: var(--text-3); }
 .notif-row strong { display: block; font-size: .9rem; }
 .notif-row span.m { display: block; font-size: .8rem; color: var(--text-3); margin-top: .1rem; }
-.notif-row time { font-size: .74rem; color: var(--text-3); white-space: nowrap; }
+.notif-row time { font-size: .8rem; color: var(--text-3); white-space: nowrap; }
 .notif-row .ico svg { width: 1.1rem; height: 1.1rem; }

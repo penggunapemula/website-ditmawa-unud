@@ -7,7 +7,7 @@
 <section class="lp-hero">
     <div>
         <img src="<?php echo e(asset('images/unud-logo.png')); ?>" alt="Logo Universitas Udayana" width="72">
-        <h1><?php echo e($banner->title ?? 'Prestasi mahasiswa Udayana dimulai di sini'); ?></h1>
+        <h2><?php echo e($banner->title ?? 'Prestasi mahasiswa Udayana dimulai di sini'); ?></h2>
         <p><?php echo e($banner->subtitle ?? 'Kompetisi, PKM, bimbingan, dan prestasi dalam satu sistem.'); ?></p>
         <a class="btn btn-glass" href="#kompetisi">Lihat kompetisi</a>
     </div>

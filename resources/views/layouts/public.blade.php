@@ -21,8 +21,12 @@
         <nav data-public-nav>
             <a href="{{ route('home') }}" @class(['is-active' => request()->routeIs('home')])>Beranda</a>
             <a href="{{ route('directorate.about') }}" @class(['is-active' => request()->routeIs('directorate.about')])>Tentang</a>
-            <a href="{{ route('public.news.index') }}" @class(['is-active' => request()->routeIs('public.news.*')])>Informasi</a>
+            <details class="dd nav-more">
+                <summary @class(['is-active' => request()->routeIs('public.news.*', 'public.announcements*', 'public.agenda', 'public.gallery', 'public.documents', 'public.faq')])>Informasi</summary>
+                <div>@foreach(['public.news.index' => 'Berita', 'public.announcements' => 'Pengumuman', 'public.agenda' => 'Agenda', 'public.gallery' => 'Galeri', 'public.documents' => 'Dokumen', 'public.faq' => 'Tanya jawab'] as $r => $label)<a href="{{ route($r) }}">{{ $label }}</a>@endforeach</div>
+            </details>
             <a href="{{ route('public.services') }}" @class(['is-active' => request()->routeIs('public.services')])>Layanan</a>
+            <a href="{{ route('public.student') }}" @class(['is-active' => request()->routeIs('public.student')])>Ruang Mahasiswa</a>
             <a href="{{ route('public.systems') }}" @class(['is-active' => request()->routeIs('public.systems')])>Sistem Informasi</a>
             <a href="{{ route('public.contact') }}" @class(['is-active' => request()->routeIs('public.contact')])>Kontak</a>
             <a href="{{ route('public.search') }}" class="pub-search" aria-label="Pencarian">Cari</a>

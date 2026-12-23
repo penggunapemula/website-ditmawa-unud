@@ -5,4 +5,4 @@
 .search-hit:hover { background: var(--surface-2); }
 .search-hit:last-child { border-bottom: 0; }
 .search-hit .t { font-weight: 600; font-size: .9rem; color: var(--text); }
-.search-hit .s { font-size: .78rem; color: var(--text-3); }
+.search-hit .s { font-size: .8rem; color: var(--text-3); }

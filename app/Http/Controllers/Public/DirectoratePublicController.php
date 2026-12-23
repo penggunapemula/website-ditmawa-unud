@@ -47,8 +47,13 @@ class DirectoratePublicController extends Controller
     public function about()
     {
         $positions = OrganizationalPosition::query()->where('is_active', true)->orderBy('sort_order')->get();
+        // Selama admin belum mengisi nama asli, tampilkan susunan contoh.
+        $isDummy = $positions->every(fn ($p) => $p->name === '' || str_starts_with((string) $p->name, '['));
+        if ($isDummy) {
+            $positions = collect(config('organisasi'))->map(fn ($r, $i) => (object) (array_combine(['id', 'parent_id', 'name', 'title', 'avatar', 'unit_name'], $r) + ['photo' => null, 'description' => 'Data contoh', 'email' => null, 'phone' => null]));
+        }
 
-        return view('public.about', ['settings' => $this->website->settings(), 'positions' => $positions]);
+        return view('public.about', ['settings' => $this->website->settings(), 'positions' => $positions, 'isDummy' => $isDummy]);
     }
 
     public function news(Request $request)

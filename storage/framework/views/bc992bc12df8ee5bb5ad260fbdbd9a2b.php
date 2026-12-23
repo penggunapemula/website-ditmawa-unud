@@ -1,6 +1,14 @@
 <?php $__env->startSection('title', 'Beranda'); ?>
 <?php $__env->startSection('content'); ?>
 <?php ($banner = $banners->first()); ?>
+<section class="home-start">
+    <form action="<?php echo e(route('public.search')); ?>" role="search"><img src="<?php echo e(asset('images/rektorat.webp')); ?>" alt="Gedung Rektorat Universitas Udayana di Jimbaran" width="1290" height="1019" fetchpriority="high"><h1><label for="home-q">Apa yang Anda cari hari ini?</label></h1><div><input id="home-q" name="q" type="search" placeholder="Misalnya: beasiswa, PKM, jadwal" required><button>Cari</button></div></form>
+    <nav aria-label="Pintasan">
+        <?php $__currentLoopData = [['public.services', 'Program', 'PKM, PPKO, P2MW, Pilmapres'], ['public.student', 'Ruang Mahasiswa', 'Kalkulator IP dan persiapan'], ['public.agenda', 'Agenda', 'Jadwal kegiatan'], ['public.documents', 'Dokumen', 'Panduan dan formulir'], ['public.announcements', 'Pengumuman', 'Kabar resmi terbaru'], ['public.faq', 'Tanya jawab', 'Jawaban cepat']]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as [$r, $name, $desc]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <a href="<?php echo e(route($r)); ?>"><strong><?php echo e($name); ?></strong><span><?php echo e($desc); ?></span></a>
+        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    </nav>
+</section>
 <?php echo $__env->make('public.landing', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <?php echo $__env->make('public.partials.hub', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <?php if($links->isNotEmpty()): ?>

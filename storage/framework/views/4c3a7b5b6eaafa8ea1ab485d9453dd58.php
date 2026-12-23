@@ -40,8 +40,12 @@
         <nav data-public-nav>
             <a href="<?php echo e(route('home')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('home')]); ?>">Beranda</a>
             <a href="<?php echo e(route('directorate.about')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('directorate.about')]); ?>">Tentang</a>
-            <a href="<?php echo e(route('public.news.index')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.news.*')]); ?>">Informasi</a>
+            <details class="dd nav-more">
+                <summary class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.news.*', 'public.announcements*', 'public.agenda', 'public.gallery', 'public.documents', 'public.faq')]); ?>">Informasi</summary>
+                <div><?php $__currentLoopData = ['public.news.index' => 'Berita', 'public.announcements' => 'Pengumuman', 'public.agenda' => 'Agenda', 'public.gallery' => 'Galeri', 'public.documents' => 'Dokumen', 'public.faq' => 'Tanya jawab']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $r => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><a href="<?php echo e(route($r)); ?>"><?php echo e($label); ?></a><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
+            </details>
             <a href="<?php echo e(route('public.services')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.services')]); ?>">Layanan</a>
+            <a href="<?php echo e(route('public.student')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.student')]); ?>">Ruang Mahasiswa</a>
             <a href="<?php echo e(route('public.systems')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.systems')]); ?>">Sistem Informasi</a>
             <a href="<?php echo e(route('public.contact')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.contact')]); ?>">Kontak</a>
             <a href="<?php echo e(route('public.search')); ?>" class="pub-search" aria-label="Pencarian">Cari</a>

@@ -5,7 +5,7 @@
  --lift:0 1px 2px rgb(11 35 80/.06),0 18px 40px -26px rgb(11 35 80/.35)}
 html,body,button,input,select,textarea,h1,h2,h3,h4,table{font-family:var(--font-sans)}
 body{background:var(--bg)}
-h1,h2,h3{letter-spacing:-.018em;text-wrap:balance}
+h1,h2,h3{letter-spacing: 0;text-wrap:balance}
 .card,.stat,.stat-grid>article,.surface-card,.table-wrap,.action-card,.quick-access-card,.info-panel,.services-grid>article,.news-grid>article,.pub-feature{border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:var(--lift)}
 a.action-card,a.quick-access-card,a.pub-feature{transition:translate .18s,border-color .18s}
 a.action-card:hover,a.quick-access-card:hover,a.pub-feature:hover{translate:0 -3px;border-color:var(--blue)}
@@ -32,10 +32,10 @@ a.action-card:hover,a.quick-access-card:hover,a.pub-feature:hover{translate:0 -3
 .portal-grid span{display:block;color:#53617a;margin-top:.35rem}
 @media(prefers-reduced-motion:reduce){a.action-card,a.quick-access-card,a.pub-feature{transition:none}}
 /* Nama situs */
-:is(.unud-brand,.pub-brand) strong{display:block;font-weight:700;font-size:1.08rem;letter-spacing:-.02em;line-height:1.2}
-:is(.unud-brand,.pub-brand) small{display:block;font-weight:600;font-size:.76rem;color:#a06f0c}
+:is(.unud-brand,.pub-brand) strong{display:block;font-weight:700;font-size:1.08rem;letter-spacing: 0;line-height:1.2}
+:is(.unud-brand,.pub-brand) small{display:block;font-weight:600;font-size:.8rem;color:#a06f0c}
 :is(.sidebar,.auth-hero,.topbar .sidebar) .unud-brand small{color:#ffd36b}
-.pub-hero h1.site-name{max-width:none;font-size:clamp(2.25rem,6.5vw,4.5rem);font-weight:700;letter-spacing:-.035em}
+.pub-hero h1.site-name{max-width:none;font-size:clamp(2.25rem,6.5vw,4.5rem);font-weight:700;letter-spacing: 0}
 .site-name em{display:block;font-style:normal;color:#ffd36b;background:linear-gradient(90deg,#ffe7a8,#e0ad3a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 /* Navbar solid, teks kontras */
 .pub-nav{background:#0b2350;border-bottom:3px solid var(--gold);box-shadow:0 8px 24px -14px rgb(11 35 80/.6);backdrop-filter:none;-webkit-backdrop-filter:none}

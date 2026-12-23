@@ -1,0 +1,27 @@
+/* Aturan baca: jarak huruf normal, tinggi baris lega, ukuran minimum jelas. */
+body{font-family:var(--font-sans);letter-spacing:normal;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body :is(h1,h2,h3,h4){letter-spacing:normal;line-height:1.3;text-wrap:balance}
+body :is(p,li){line-height:1.7}
+.public main p{max-width:72ch;text-wrap:pretty}
+.public .pub-main :is(h3){margin-bottom:6px}
+.public .org-card strong{font-size:.875rem;line-height:1.35}
+.public .org-card small{font-size:.8rem;line-height:1.4;margin-top:2px}
+@media(min-width:901px) and (max-width:1280px){.public .pub-nav-in{flex-wrap:wrap;height:auto;padding-block:10px}}
+.org-note{background:#fff6da;border-radius:12px;padding:10px 16px}
+.org-toggle{margin-top:8px;font-size:.8rem;background:#fff;border:1px solid #cbd3e8;border-radius:99px;padding:2px 12px;cursor:pointer;position:relative;z-index:2}
+.tree ul[hidden]{display:none}
+.tool-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tool-tabs button,.choices button{background:#fff;color:#16213d;border:1px solid #d5dcec;border-radius:99px;padding:10px 20px;font-weight:600;cursor:pointer;transition:transform .2s,background .2s}
+.tool-tabs button[aria-pressed=true],.choices button[aria-pressed=true]{background:#0f2147;color:#fff}
+.tool{background:#fff;border-radius:24px;padding:clamp(20px,4vw,40px)}
+.tool h2{margin:0 0 8px;font-size:1.5rem;font-weight:800}.tool[hidden],.result[hidden]{display:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.choices button{border-radius:16px;text-align:left;padding:20px}.choices button:hover{transform:translateY(-3px)}
+.result{margin-top:20px;padding:24px;background:#fff6da;border-radius:16px;animation:pop .3s}
+.course{display:grid;grid-template-columns:1fr 80px 90px auto;gap:8px;margin:10px 0}
+@media(max-width:560px){.course{grid-template-columns:1fr 1fr 1fr}.course>:first-child{grid-column:1/-1}}
+.ip-score{font-size:1.2rem}.ip-score output{font-size:2rem;font-weight:800;color:#0f2147}
+.tool progress{width:min(420px,100%);height:12px;accent-color:#12a594}
+.checks{list-style:none;padding:0}.checks li{border-bottom:1px solid #e6eaf4}.checks label{display:flex;gap:12px;align-items:center;padding:14px 0;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#12a594}.checks label:has(:checked){color:#5f6c85;text-decoration:line-through}
+.public .k-section>p{margin-block:4px 12px}

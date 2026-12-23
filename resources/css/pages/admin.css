@@ -5,7 +5,7 @@
 .bar-pair i { display: block; width: 100%; max-width: 1.6rem; min-height: 4px; border-radius: 8px 8px 3px 3px; transition: height .4s var(--ease); }
 .k1 { background: linear-gradient(180deg, var(--brand-500), var(--brand-700)); }
 .k2 { background: linear-gradient(180deg, #ffbe4a, var(--amber)); }
-.bar span { font-size: .72rem; color: var(--text-3); }
+.bar span { font-size: .8rem; color: var(--text-3); }
 .split { display: flex; height: .55rem; border-radius: 999px; overflow: hidden; background: var(--neutral-bg); min-width: 6rem; }
 .split i { display: block; height: 100%; }
 .split .d { background: linear-gradient(90deg, #23a066, var(--success)); }
@@ -33,7 +33,7 @@
 .simple-list article,.cms-list article,.activity-list article { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .simple-list article:last-child,.cms-list article:last-child,.activity-list article:last-child { border-bottom: 0; }
 .simple-list strong,.simple-list span,.activity-list strong,.activity-list span { display: block; }
-.simple-list span,.activity-list span { color: var(--text-3); font-size: .78rem; }
+.simple-list span,.activity-list span { color: var(--text-3); font-size: .8rem; }
 .cms-section-grid { display: grid; grid-template-columns: minmax(320px,.8fr) 1.2fr; gap: 1rem; align-items: start; }
 .field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
 .field-grid label { display: grid; gap: .35rem; font-size: .84rem; font-weight: 700; }

@@ -7,7 +7,7 @@
 @font-face { font-family: "SF Pro Display"; src: local("SF Pro Display"), local("SFProDisplay-Regular"); font-display: swap; }
 
 @theme {
-    --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
 
     --color-blue-50: #eef1f8;
     --color-blue-100: #dbe4fb;

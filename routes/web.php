@@ -17,6 +17,7 @@ Route::get('/pengumuman/{announcement}', [DirectoratePublicController::class, 'a
 Route::get('/agenda', [DirectoratePublicController::class, 'agenda'])->name('public.agenda');
 Route::get('/layanan', [DirectoratePublicController::class, 'services'])->name('public.services');
 Route::get('/layanan/ekspor/{format}', [DirectoratePublicController::class, 'programExport'])->whereIn('format', ['csv', 'pdf'])->name('public.programs.export');
+Route::view('/ruang-mahasiswa', 'public.student')->name('public.student');
 Route::get('/sistem-informasi', [DirectoratePublicController::class, 'systems'])->name('public.systems');
 Route::get('/galeri', [DirectoratePublicController::class, 'gallery'])->name('public.gallery');
 Route::get('/dokumen', [DirectoratePublicController::class, 'documents'])->name('public.documents');

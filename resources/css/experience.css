@@ -237,7 +237,7 @@ body:not(.public) {
     background: rgb(255 255 255 / .1);
     color: #fff;
     font: inherit;
-    font-size: .78rem;
+    font-size: .8rem;
     font-weight: 700;
     cursor: pointer;
     transition: background .18s ease, color .18s ease, transform .18s ease;
@@ -258,7 +258,7 @@ body:not(.public) {
     border-radius: 999px;
     background: #ffda7c;
     color: #0b2350;
-    font-size: .7rem;
+    font-size: .8rem;
 }
 
 .reading-save {
@@ -309,7 +309,7 @@ body:not(.public) {
 
 .reading-list-panel > header span {
     color: #1d4fbf;
-    font-size: .7rem;
+    font-size: .8rem;
     font-weight: 800;
     letter-spacing: .12em;
     text-transform: uppercase;

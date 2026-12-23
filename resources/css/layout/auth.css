@@ -8,7 +8,7 @@
 .auth-hero::after { width: 16rem; height: 16rem; left: -5rem; top: -5rem; border: 2.4rem solid rgb(255 255 255 / .07); }
 .auth-hero-in { position: relative; max-width: 30rem; }
 .auth-hero .brand-mark { width: 3.1rem; height: 3.1rem; font-size: 1.1rem; margin-bottom: 1.6rem; border-radius: 16px; }
-.auth-hero h1 { font-size: 2.3rem; font-weight: 800; line-height: 1.12; letter-spacing: -.03em; }
+.auth-hero h1 { font-size: 2.3rem; font-weight: 800; line-height: 1.12; letter-spacing: 0; }
 .auth-hero p { margin: 1rem 0 1.8rem; color: #ffd9da; font-size: .98rem; }
 .auth-hero ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
 .auth-hero li { display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; border-radius: 16px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: .9rem; color: #fff1f1; }
@@ -18,7 +18,7 @@
 .glass { background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); }
 .auth-card-head { margin-bottom: 1.6rem; }
 .auth-mini { display: none; margin-bottom: 1rem; }
-.auth-card-head h2 { font-size: 1.6rem; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.auth-card-head h2 { font-size: 1.6rem; font-weight: 800; color: var(--ink); letter-spacing: 0; }
 .auth-card-head p { margin: .3rem 0 0; font-size: .86rem; color: var(--text-3); }
 .pw-wrap { position: relative; }
 .pw-toggle { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-3); cursor: pointer; }

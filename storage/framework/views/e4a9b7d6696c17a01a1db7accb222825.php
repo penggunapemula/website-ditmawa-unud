@@ -11,6 +11,7 @@
 <section id="organisasi" class="k-section">
     <h2>Struktur organisasi</h2>
     <p>Ketuk kartu untuk melihat rincian. Geser bagan untuk melihat seluruh unit.</p>
+    <?php if($isDummy): ?><p class="org-note">Nama di bagan ini masih contoh. Data asli tampil otomatis setelah operator mengisinya.</p><?php endif; ?>
     <div class="org-tools">
         <input class="input" type="search" placeholder="Cari nama atau jabatan" data-org-search aria-label="Cari nama atau jabatan">
         <button type="button" class="btn btn-secondary" data-org-zoom="-0.1" aria-label="Perkecil">−</button>

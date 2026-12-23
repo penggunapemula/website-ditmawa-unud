@@ -2,6 +2,14 @@
 @section('title', 'Beranda')
 @section('content')
 @php($banner = $banners->first())
+<section class="home-start">
+    <form action="{{ route('public.search') }}" role="search"><img src="{{ asset('images/rektorat.webp') }}" alt="Gedung Rektorat Universitas Udayana di Jimbaran" width="1290" height="1019" fetchpriority="high"><h1><label for="home-q">Apa yang Anda cari hari ini?</label></h1><div><input id="home-q" name="q" type="search" placeholder="Misalnya: beasiswa, PKM, jadwal" required><button>Cari</button></div></form>
+    <nav aria-label="Pintasan">
+        @foreach([['public.services', 'Program', 'PKM, PPKO, P2MW, Pilmapres'], ['public.student', 'Ruang Mahasiswa', 'Kalkulator IP dan persiapan'], ['public.agenda', 'Agenda', 'Jadwal kegiatan'], ['public.documents', 'Dokumen', 'Panduan dan formulir'], ['public.announcements', 'Pengumuman', 'Kabar resmi terbaru'], ['public.faq', 'Tanya jawab', 'Jawaban cepat']] as [$r, $name, $desc])
+            <a href="{{ route($r) }}"><strong>{{ $name }}</strong><span>{{ $desc }}</span></a>
+        @endforeach
+    </nav>
+</section>
 @include('public.landing')
 @include('public.partials.hub')
 @if($links->isNotEmpty())

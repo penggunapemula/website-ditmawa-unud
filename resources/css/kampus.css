@@ -1,6 +1,6 @@
 /* Tema publik sistem informasi kampus. Diimpor paling akhir. */
 body.public{--navy:#0f2147;--gold:#f2b632;--teal:#12a594;--rose:#e8467c;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#f4f6fb;color:#16213d}
-.public h1,.public h2,.public h3{font-family:inherit;letter-spacing:-.02em}
+.public h1,.public h2,.public h3{font-family:inherit;letter-spacing: 0}
 .public .pub-nav{background:var(--navy);border-bottom:3px solid var(--gold)}
 .public .pub-nav a,.public .pub-nav strong,.public .pub-nav small,.public .pub-menu-toggle{color:#fff}
 .public .pub-nav nav a{border-radius:99px;transition:background .2s}
@@ -55,7 +55,7 @@ body.public{--navy:#0f2147;--gold:#f2b632;--teal:#12a594;--rose:#e8467c;font-fam
 .org-face{width:86px;height:86px;border-radius:50%;padding:7px;background:linear-gradient(160deg,var(--a),var(--b));position:relative;z-index:1}
 .org-face img,.org-face svg{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}
 .org-card{display:block;width:100%;margin-top:-6px;padding:12px 8px 8px;border-radius:8px;background:var(--b);color:#fff}
-.org-card strong,.org-card small{display:block;color:#fff}.org-card small{font-size:.72rem}
+.org-card strong,.org-card small{display:block;color:#fff}.org-card small{font-size:.8rem}
 /* Footer menyatu dengan header */
 .public .pub-foot{background:var(--navy);color:#d5def2;border-top:3px solid var(--gold);margin-top:56px}
 .public .pub-foot h2,.public .pub-foot a,.public .pub-foot strong{color:#fff}

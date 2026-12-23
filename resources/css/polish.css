@@ -9,7 +9,7 @@ body { background-image: radial-gradient(60rem 30rem at 100% 0, rgb(29 70 184 / 
 }
 .stat { position: relative; overflow: hidden; }
 .stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--p-royal), var(--p-gold)); }
-.stat-value { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat-value { font-size: 2rem; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
     .stat:hover, .quick-access-card:hover, .action-card:hover, .public-content-card:hover { transform: translateY(-4px); border-color: rgb(242 194 0 / .7); box-shadow: 0 22px 40px -20px rgb(10 31 92 / .4); }
 }
