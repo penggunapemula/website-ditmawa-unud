@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#132a4f">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — Profil Direktorat Universitas Udayana</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
@@ -20,7 +20,7 @@
         <main class="content" id="content">
             @yield('breadcrumb')
             <x-alert />
-            @if(auth()->user()?->isAdmin())<p><a class="btn btn-primary" href="{{ route('live-chat.inbox') }}">Buka inbox live chat</a></p>@endif
+            @if(auth()->user()?->isAdmin())<div class="operator-shortcuts"><a class="btn btn-primary" href="{{ route('operator.reports.index') }}">Laporan &amp; analitik</a><a class="btn btn-secondary" href="{{ route('live-chat.inbox') }}">Inbox live chat</a></div>@endif
             @yield('content')
         </main>
         <footer class="app-foot"><span><strong>Profil Direktorat Universitas Udayana</strong></span><span>Copyright &copy; {{ now()->year }} All rights reserved.</span></footer>

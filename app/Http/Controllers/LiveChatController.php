@@ -42,6 +42,21 @@ class LiveChatController extends Controller
         return view('live-chat.inbox', ['chats' => $chats, 'active' => $active, 'messages' => $active ? $this->history($active->id) : []]);
     }
 
+    public function operatorMessages(Request $r, int $chat)
+    {
+        abort_unless($r->user()->isAdmin(), 403);
+        abort_unless(DB::table('live_chats')->where('id', $chat)->exists(), 404);
+
+        return ['messages' => $this->history($chat)];
+    }
+
+    public function operatorChats(Request $r)
+    {
+        abort_unless($r->user()->isAdmin(), 403);
+
+        return ['chats' => DB::table('live_chats')->orderByDesc('updated_at')->limit(50)->get()];
+    }
+
     public function reply(Request $r, int $chat)
     {
         abort_unless($r->user()->isAdmin(), 403);

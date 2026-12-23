@@ -12,11 +12,21 @@
     <article><span>Layanan</span><strong>{{ $counts['services'] }}</strong><small>{{ $counts['documents'] }} dokumen</small></article>
 </div>
 <div class="cms-action-grid">
+    <a class="cms-action" href="{{ route('operator.reports.index') }}">Lihat Analitik Program</a>
+    <a class="cms-action" href="{{ route('live-chat.inbox') }}">Buka Inbox Live Chat</a>
     <a class="cms-action" href="{{ route('operator.news.create') }}">+ Tambah Berita</a>
     <a class="cms-action" href="{{ route('admin.announcements.create') }}">+ Tambah Pengumuman</a>
     <a class="cms-action" href="{{ route('operator.cms.section','agenda') }}">+ Kelola Agenda</a>
     <a class="cms-action" href="{{ route('operator.cms.section','organisasi') }}">+ Kelola Struktur</a>
 </div>
+<section class="surface-card operator-overview">
+    <div>
+        <span class="operator-kicker">Ringkasan program</span>
+        <h2>Pantau dampak kegiatan mahasiswa</h2>
+        <p>Lihat tren prestasi, pengajuan PKM, P2MW, dan Pilmapres berdasarkan periode yang Anda pilih.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ route('operator.reports.index') }}">Buka laporan &amp; analitik</a>
+</section>
 <div class="cms-dashboard-grid">
     <section class="surface-card"><h2>Berita Terbaru</h2><div class="simple-list">@forelse($latestNews as $item)<article><div><strong>{{ $item->title }}</strong><span>{{ $item->status }}</span></div><a href="{{ route('operator.news.edit',$item) }}">Edit</a></article>@empty<p>Belum ada berita.</p>@endforelse</div></section>
     <section class="surface-card"><h2>Agenda Mendatang</h2><div class="simple-list">@forelse($upcomingAgendas as $item)<article><div><strong>{{ $item->title }}</strong><span>{{ $item->start_at->translatedFormat('d M Y H:i') }}</span></div></article>@empty<p>Belum ada agenda mendatang.</p>@endforelse</div></section>

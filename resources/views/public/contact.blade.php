@@ -13,4 +13,13 @@
     <button class="btn btn-primary">Buka email</button>
 </form>
 @endif
+<section class="operator-contact">
+    <div>
+        <span class="directorate-eyebrow dark">Ruang pengelola</span>
+        <h2>Operator website</h2>
+        <p>Kelola berita, pantau program kemahasiswaan, unduh laporan, dan tanggapi pertanyaan mahasiswa melalui live chat.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ route('operator.dashboard') }}">Buka portal operator</a>
+    <small>Akses khusus akun operator yang sudah terautentikasi.</small>
+</section>
 @endsection

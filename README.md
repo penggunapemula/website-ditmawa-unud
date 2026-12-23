@@ -10,6 +10,7 @@ kaca ala iOS, responsif hingga ponsel.
 | PKM | Tim, proposal, seleksi; dosen pembimbing disaring per skema dan fakultas |
 | Chat & Bimbingan | Bimbingan hanya mahasiswa ↔ dosen pembimbing, lampiran, jadwal & logbook |
 | Lintas modul | Dashboard per role, pusat dokumen, pengumuman, pencarian global, riwayat aktivitas, laporan + ekspor CSV, pengelolaan pengguna |
+| Website Direktorat | Berita dan konten CMS, laporan tren Prestasi/PKM/P2MW/Pilmapres dengan filter 1/6/12 bulan, ekspor PDF, serta inbox live chat operator |
 
 Role: **Admin, Dosen, Mahasiswa**.
 
@@ -37,3 +38,5 @@ php artisan migrate && php artisan db:seed && php artisan db:seed --class=Konten
 php artisan storage:link && php artisan serve
 ```
 Akun demo (kata sandi `password`): admin@unud.ac.id, mahasiswa1@student.unud.ac.id, dosen1@unud.ac.id. Ganti sebelum dipakai sungguhan.
+
+Operator dapat membuka **Kontak → Portal Operator** atau masuk melalui `/operator/dashboard`. Halaman **Laporan & Analitik** menyediakan filter program dan periode (1 bulan, 6 bulan, atau 1 tahun) serta unduhan PDF; akses laporan dan inbox live chat dibatasi untuk akun Admin.

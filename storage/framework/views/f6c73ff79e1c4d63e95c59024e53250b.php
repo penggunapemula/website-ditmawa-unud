@@ -3,7 +3,7 @@
 <section class="public-page-head"><span>Identitas Institusi</span><h1>Visi dan Misi</h1></section>
 <div class="vision-grid">
     <article><span>Visi</span><h2><?php echo e($settings['vision'] ?: 'Visi resmi dapat dikelola oleh Operator.'); ?></h2></article>
-    <article><span>Misi</span><div><?php echo nl2br(e($settings['mission'] ?: 'Informasi misi resmi belum dipublikasikan.')); ?></div></article>
+    <article><span>Misi</span><ul class="mission"><?php $__currentLoopData = array_filter(array_map('trim', preg_split('/\R/', $settings['mission'] ?: 'Informasi misi resmi belum dipublikasikan.'))); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $line): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><li><?php echo e($line); ?></li><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></ul></article>
 </div>
 <?php $__env->stopSection(); ?>
 

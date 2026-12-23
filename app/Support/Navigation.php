@@ -49,7 +49,7 @@ class Navigation
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
             ],
             UserRole::Admin => [
-                ['label' => 'Utama', 'items' => [$item('Dashboard', 'dashboard.admin', 'home', 'dashboard.*')]],
+                ['label' => 'Utama', 'items' => [$item('Dashboard', 'operator.dashboard', 'home', 'operator.dashboard')]],
                 ['label' => 'Verifikasi', 'items' => [
                     $competitions,
                     $item('Verifikasi Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),
@@ -64,7 +64,7 @@ class Navigation
                     $item('Pengumuman', 'admin.announcements.index', 'megaphone', 'admin.announcements.*'),
                     $item('Pengaturan Website', 'operator.settings', 'sliders', 'operator.settings'),
                     $item('Pengguna & Hak Akses', 'admin.users.index', 'users', 'admin.users.*'),
-                    $item('Laporan', 'reports.index', 'chart', 'reports.*'),
+                    $item('Laporan', 'operator.reports.index', 'chart', 'operator.reports.*'),
                 ]],
                 ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
             ],
@@ -94,10 +94,10 @@ class Navigation
                 $item('Chat & Bimbingan', 'Chat', 'chat.index', 'chat', 'chat.*|guidance.*') + array_filter(['badge' => $this->guidancePending($user)]),
             ],
             UserRole::Admin => [
-                $item('Dashboard', 'Beranda', 'dashboard.admin', 'home', 'dashboard.*'),
+                $item('Dashboard', 'Beranda', 'operator.dashboard', 'home', 'operator.dashboard'),
                 $item('Verifikasi Prestasi', 'Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),
                 $item('Verifikasi PKM', 'PKM', 'pkm.admin.index', 'flask', 'pkm.admin.*'),
-                $item('Laporan', 'Laporan', 'reports.index', 'chart', 'reports.*'),
+                $item('Laporan', 'Laporan', 'operator.reports.index', 'chart', 'operator.reports.*'),
             ],
         };
     }

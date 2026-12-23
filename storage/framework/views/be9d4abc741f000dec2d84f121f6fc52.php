@@ -12,6 +12,15 @@
     <button class="btn btn-primary">Buka email</button>
 </form>
 <?php endif; ?>
+<section class="operator-contact">
+    <div>
+        <span class="directorate-eyebrow dark">Ruang pengelola</span>
+        <h2>Operator website</h2>
+        <p>Kelola berita, pantau program kemahasiswaan, unduh laporan, dan tanggapi pertanyaan mahasiswa melalui live chat.</p>
+    </div>
+    <a class="btn btn-primary" href="<?php echo e(route('operator.dashboard')); ?>">Buka portal operator</a>
+    <small>Akses khusus akun operator yang sudah terautentikasi.</small>
+</section>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layouts.public', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH D:\DOKUMEN KULIAH\Tugas Kuliah\Project PKL\Direktorat Kemahasiswaan\website direktorat\resources\views/public/contact.blade.php ENDPATH**/ ?>

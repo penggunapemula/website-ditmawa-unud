@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -86,6 +87,10 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         // Dalam mode SIMAK, sesi utama ada di SIMAK-NG: kembali ke portal.
-        return config('simak.mode') === 'simak' ? redirect()->away(config('simak.portal_url')) : redirect()->route('login');
+        if (config('simak.mode') === 'simak') {
+            return redirect()->away(config('simak.portal_url'));
+        }
+
+        return Route::has('login') ? redirect()->route('login') : redirect()->route('home');
     }
 }

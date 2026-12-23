@@ -48,6 +48,9 @@
             <a href="<?php echo e(route('public.student')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.student')]); ?>">Ruang Mahasiswa</a>
             <a href="<?php echo e(route('public.systems')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.systems')]); ?>">Sistem Informasi</a>
             <a href="<?php echo e(route('public.contact')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.contact')]); ?>">Kontak</a>
+            <?php if(auth()->user()?->isAdmin()): ?>
+                <a href="<?php echo e(route('operator.dashboard')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('operator.*')]); ?>">Operator</a>
+            <?php endif; ?>
             <a href="<?php echo e(route('public.search')); ?>" class="pub-search" aria-label="Pencarian">Cari</a>
             <button type="button" class="reading-list-toggle" data-reading-list-open aria-haspopup="dialog">
                 Tersimpan <span class="reading-list-count" data-reading-list-count>0</span>

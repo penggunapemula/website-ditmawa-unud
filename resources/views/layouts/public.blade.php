@@ -29,6 +29,9 @@
             <a href="{{ route('public.student') }}" @class(['is-active' => request()->routeIs('public.student')])>Ruang Mahasiswa</a>
             <a href="{{ route('public.systems') }}" @class(['is-active' => request()->routeIs('public.systems')])>Sistem Informasi</a>
             <a href="{{ route('public.contact') }}" @class(['is-active' => request()->routeIs('public.contact')])>Kontak</a>
+            @if(auth()->user()?->isAdmin())
+                <a href="{{ route('operator.dashboard') }}" @class(['is-active' => request()->routeIs('operator.*')])>Operator</a>
+            @endif
             <a href="{{ route('public.search') }}" class="pub-search" aria-label="Pencarian">Cari</a>
             <button type="button" class="reading-list-toggle" data-reading-list-open aria-haspopup="dialog">
                 Tersimpan <span class="reading-list-count" data-reading-list-count>0</span>
