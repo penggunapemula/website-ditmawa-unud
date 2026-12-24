@@ -45,7 +45,6 @@
                 <div><?php $__currentLoopData = ['public.news.index' => 'Berita', 'public.announcements' => 'Pengumuman', 'public.agenda' => 'Agenda', 'public.gallery' => 'Galeri', 'public.documents' => 'Dokumen', 'public.faq' => 'Tanya jawab']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $r => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><a href="<?php echo e(route($r)); ?>"><?php echo e($label); ?></a><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
             </details>
             <a href="<?php echo e(route('public.services')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.services')]); ?>">Layanan</a>
-            <a href="<?php echo e(route('public.student')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.student')]); ?>">Ruang Mahasiswa</a>
             <a href="<?php echo e(route('public.systems')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.systems')]); ?>">Sistem Informasi</a>
             <a href="<?php echo e(route('public.contact')); ?>" class="<?php echo \Illuminate\Support\Arr::toCssClasses(['is-active' => request()->routeIs('public.contact')]); ?>">Kontak</a>
             <?php if(auth()->user()?->isAdmin()): ?>

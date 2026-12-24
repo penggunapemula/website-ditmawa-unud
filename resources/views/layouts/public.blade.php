@@ -26,7 +26,6 @@
                 <div>@foreach(['public.news.index' => 'Berita', 'public.announcements' => 'Pengumuman', 'public.agenda' => 'Agenda', 'public.gallery' => 'Galeri', 'public.documents' => 'Dokumen', 'public.faq' => 'Tanya jawab'] as $r => $label)<a href="{{ route($r) }}">{{ $label }}</a>@endforeach</div>
             </details>
             <a href="{{ route('public.services') }}" @class(['is-active' => request()->routeIs('public.services')])>Layanan</a>
-            <a href="{{ route('public.student') }}" @class(['is-active' => request()->routeIs('public.student')])>Ruang Mahasiswa</a>
             <a href="{{ route('public.systems') }}" @class(['is-active' => request()->routeIs('public.systems')])>Sistem Informasi</a>
             <a href="{{ route('public.contact') }}" @class(['is-active' => request()->routeIs('public.contact')])>Kontak</a>
             @if(auth()->user()?->isAdmin())

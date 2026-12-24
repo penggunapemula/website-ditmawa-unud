@@ -67,7 +67,7 @@
 @case('dokumen')
 <label>Judul*<input class="input" name="title" value="{{ $edit->title ?? '' }}" required></label>
 <label>Kategori<input class="input" name="category" value="{{ $edit->category ?? 'umum' }}"></label>
-<label class="full">File @if(!$edit)* wajib saat membuat@else boleh kosong saat mengubah@endif<input class="input" type="file" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" @if(!$edit) required @endif></label>
+<label class="full">File @if(!$edit)* wajib saat membuat @else boleh kosong saat mengubah @endif<input class="input" type="file" name="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" @if(!$edit) required @endif></label>
 <label class="full">Deskripsi<textarea class="input" name="description" rows="4">{{ $edit->description ?? '' }}</textarea></label>
 <label><input type="checkbox" name="is_public" value="1" @checked($edit?->is_public ?? true)> Dokumen publik</label>
 @break

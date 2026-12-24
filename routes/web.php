@@ -12,6 +12,13 @@ Route::prefix('direktorat')->name('directorate.')->group(function () {
     Route::get('/struktur-organisasi', fn () => redirect()->to(route('directorate.about').'#organisasi'))->name('organization');
     Route::get('/visi-misi', [DirectoratePublicController::class, 'vision'])->name('vision');
 });
+// Sesi masuk operator
+Route::middleware('guest')->group(function () {
+    Route::get('/operator/masuk', fn () => response()->view('auth.operator-login')
+        ->header('Cache-Control', 'no-store, private, max-age=0')
+        ->header('Pragma', 'no-cache'))->name('operator.login');
+    Route::post('/operator/masuk', [AuthController::class, 'login'])->name('operator.login.attempt');
+});
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/berita', [DirectoratePublicController::class, 'news'])->name('public.news.index');
 Route::get('/berita/{news}', [DirectoratePublicController::class, 'newsShow'])->name('public.news.show');
@@ -20,7 +27,7 @@ Route::get('/pengumuman/{announcement}', [DirectoratePublicController::class, 'a
 Route::get('/agenda', [DirectoratePublicController::class, 'agenda'])->name('public.agenda');
 Route::get('/layanan', [DirectoratePublicController::class, 'services'])->name('public.services');
 Route::get('/layanan/ekspor/{format}', [DirectoratePublicController::class, 'programExport'])->whereIn('format', ['csv', 'pdf'])->name('public.programs.export');
-Route::view('/ruang-mahasiswa', 'public.student')->name('public.student');
+Route::redirect('/ruang-mahasiswa', '/layanan');
 Route::get('/sistem-informasi', [DirectoratePublicController::class, 'systems'])->name('public.systems');
 Route::get('/galeri', [DirectoratePublicController::class, 'gallery'])->name('public.gallery');
 Route::get('/dokumen', [DirectoratePublicController::class, 'documents'])->name('public.documents');

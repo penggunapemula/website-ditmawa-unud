@@ -38,7 +38,9 @@ it('serves guest pages', function () {
     }
 });
 
-it('does not expose login or role dashboards', function () {
+it('exposes only the operator login', function () {
+    $this->get('/operator/masuk')->assertOk();
+    $this->get('/operator/dashboard')->assertRedirect('/operator/masuk');
     $this->get('/login')->assertNotFound();
     $this->get('/dashboard')->assertNotFound();
     $this->get('/dashboard/admin')->assertNotFound();

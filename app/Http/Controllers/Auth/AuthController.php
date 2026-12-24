@@ -22,7 +22,8 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        abort_if(config('simak.mode') === 'simak', 404); // login dikelola SIMAK-NG
+        // Dalam mode SIMAK, hanya login operator lokal yang dibuka.
+        abort_if(config('simak.mode') === 'simak' && ! $request->routeIs('operator.login.attempt'), 404);
 
         $credentials = $request->validate(['email' => ['required', 'string', 'max:255'], 'password' => ['required', 'string']]);
 
@@ -36,6 +37,7 @@ class AuthController extends Controller
         $user = User::query()
             ->where(array_key_first($identity), reset($identity))
             ->where('is_active', true)
+            ->when($request->routeIs('operator.login.attempt'), fn ($q) => $q->where('role', 'admin'))
             ->first();
 
         if (! $user || ! $this->verifyPassword($user, $credentials['password'])) {
@@ -91,6 +93,6 @@ class AuthController extends Controller
             return redirect()->away(config('simak.portal_url'));
         }
 
-        return Route::has('login') ? redirect()->route('login') : redirect()->route('home');
+        return redirect()->route('operator.login');
     }
 }

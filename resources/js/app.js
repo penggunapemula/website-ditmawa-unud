@@ -1,5 +1,6 @@
 import './bootstrap';
 import './ruang';
+import './operator';
 
 /**
  * Perilaku global kerangka aplikasi: sidebar, dropdown, toast, modal, konfirmasi, loading state.

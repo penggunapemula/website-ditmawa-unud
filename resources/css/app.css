@@ -44,6 +44,9 @@
 @import './reading.css';
 @import './design.css';
 @import './next-level.css';
+@import './liquid.css';
+@import './operator.css';
+@import './unud.css';
 
 /* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
 @source '../views/**/*.blade.php';

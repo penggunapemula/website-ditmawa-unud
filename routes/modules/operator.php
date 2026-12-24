@@ -25,6 +25,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/berita/{news}/ubah', [CmsController::class, 'newsEdit'])->name('news.edit');
         Route::put('/berita/{news}', [CmsController::class, 'newsUpdate'])->name('news.update');
         Route::delete('/berita/{news}', [CmsController::class, 'newsDestroy'])->name('news.destroy');
+        Route::controller(\App\Http\Controllers\Operator\ScheduleController::class)->prefix('jadwal')->name('schedule.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'save')->name('store');
+            Route::put('/{competition}', 'save')->name('update');
+            Route::delete('/{competition}', 'destroy')->name('destroy');
+        });
+        Route::post('/konten/{type}/massal', [\App\Http\Controllers\Operator\ContentController::class, 'bulk'])->whereIn('type', ['berita', 'pengumuman'])->name('content.bulk');
         Route::get('/cms/{section}', [CmsController::class, 'section'])->name('cms.section');
         Route::post('/cms/{section}', [CmsController::class, 'sectionStore'])->name('cms.store');
         Route::put('/cms/{section}/{id}', [CmsController::class, 'sectionUpdate'])->name('cms.update');

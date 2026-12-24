@@ -50,6 +50,13 @@ class Navigation
             ],
             UserRole::Admin => [
                 ['label' => 'Utama', 'items' => [$item('Dashboard', 'operator.dashboard', 'home', 'operator.dashboard')]],
+                ['label' => 'Konten website', 'items' => [
+                    $item('Jadwal Pendaftaran', 'operator.schedule.index', 'calendar', 'operator.schedule.*'),
+                    $item('Berita', 'operator.news.index', 'megaphone', 'operator.news.*'),
+                    $item('Pengumuman', 'admin.announcements.index', 'megaphone', 'admin.announcements.*'),
+                    $item('Laporan', 'operator.reports.index', 'chart', 'operator.reports.*'),
+                    $item('Live Chat', 'live-chat.inbox', 'chat'),
+                    $item('Pengaturan', 'operator.settings', 'layers')]],
                 ['label' => 'Verifikasi', 'items' => [
                     $competitions,
                     $item('Verifikasi Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),

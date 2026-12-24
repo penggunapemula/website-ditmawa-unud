@@ -104,7 +104,7 @@ class DirectoratePublicController extends Controller
 
     public function services()
     {
-        return view('public.services', ['services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get(), 'programs' => config('programs')]);
+        return view('public.services', ['services' => Service::query()->where('is_active', true)->orderBy('sort_order')->get(), 'programs' => config('programs'), 'schedule' => \App\Models\Competition::whereDate('close_at', '>=', today())->orderBy('close_at')->get()]);
     }
 
     public function programExport(Request $request, string $format)

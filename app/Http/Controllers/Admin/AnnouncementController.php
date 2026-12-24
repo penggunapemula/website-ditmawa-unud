@@ -14,14 +14,26 @@ class AnnouncementController extends Controller
 {
     private const CATEGORIES = ['layanan' => 'Layanan', 'pkm' => 'PKM', 'prestasi' => 'Prestasi', 'kompetisi' => 'Kompetisi', 'administrasi' => 'Administrasi', 'info' => 'Informasi'];
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.announcements.index', ['announcements' => Announcement::with('author')->latest('id')->paginate(12), 'categories' => self::CATEGORIES]);
+        $status = (string) $request->query('status');
+        $term = trim((string) $request->query('q'));
+
+        return view('admin.announcements.index', [
+            'announcements' => Announcement::with('author')
+                ->when($status === 'published', fn ($q) => $q->where('is_published', true))
+                ->when($status === 'draft', fn ($q) => $q->where('is_published', false))
+                ->when($term !== '', fn ($q) => $q->where('title', 'like', "%{$term}%"))
+                ->latest('id')->paginate(12)->withQueryString(),
+            'tabs' => ['' => ['Semua', Announcement::count()], 'published' => ['Tayang', Announcement::where('is_published', true)->count()], 'draft' => ['Draf', Announcement::where('is_published', false)->count()]],
+            'status' => $status,
+            'categories' => self::CATEGORIES,
+        ]);
     }
 
     public function create()
     {
-        return view('admin.announcements.form', ['announcement' => new Announcement(['is_published' => true, 'category' => 'info']), 'categories' => self::CATEGORIES]);
+        return view('admin.announcements.form', ['announcement' => new Announcement(['is_published' => true, 'category' => 'info', 'priority' => 'normal']), 'categories' => self::CATEGORIES]);
     }
 
     public function store(Request $request, ActivityLogger $log): RedirectResponse
@@ -40,7 +52,7 @@ class AnnouncementController extends Controller
     public function update(Request $request, Announcement $announcement): RedirectResponse
     {
         $oldAttachment = $announcement->attachment;
-        $data = $this->data($request);
+        $data = $this->data($request, $announcement);
         $announcement->update($data);
         if (($data['attachment'] ?? null) && $oldAttachment && $oldAttachment !== $data['attachment']) {
             Storage::disk('public')->delete($oldAttachment);
@@ -60,7 +72,7 @@ class AnnouncementController extends Controller
     }
 
     /** @return array<string,mixed> */
-    private function data(Request $request): array
+    private function data(Request $request, ?Announcement $current = null): array
     {
         $d = $request->validate([
             'title' => ['required', 'string', 'max:200'],
@@ -75,13 +87,17 @@ class AnnouncementController extends Controller
             'attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,webp', 'max:10240'],
         ]);
 
-        $d['slug'] = Str::slug($d['slug'] ?: $d['title']);
+        $base = Str::slug(($d['slug'] ?? '') ?: $d['title']) ?: 'pengumuman';
+        $d['slug'] = $base;
+        for ($i = 2; Announcement::where('slug', $d['slug'])->whereKeyNot($current?->id ?? 0)->exists(); $i++) {
+            $d['slug'] = "{$base}-{$i}";
+        }
         if ($request->hasFile('attachment')) {
             $d['attachment'] = $request->file('attachment')->store('announcements', 'public');
         } else {
             unset($d['attachment']);
         }
 
-        return $d + ['is_published' => $request->boolean('is_published'), 'published_at' => now()];
+        return $d + ['is_published' => $request->boolean('is_published'), 'published_at' => $current?->published_at ?? now()];
     }
 }

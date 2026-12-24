@@ -11,62 +11,6 @@ all('[data-org-toggle]').forEach((b) => b.addEventListener('click', () => {
 // Pencarian membuka kembali tim yang dilipat.
 one('[data-org-search]')?.addEventListener('input', () => all('[data-org-toggle][aria-expanded="false"]').forEach((b) => b.click()));
 
-all('[data-tool]').forEach((tab) => tab.addEventListener('click', () => {
-    all('[data-tool]').forEach((t) => t.setAttribute('aria-pressed', t === tab));
-    all('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab.dataset.tool; });
-}));
-
-all('[data-goal]').forEach((b) => b.addEventListener('click', () => {
-    all('[data-goal]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    const box = one('[data-goal-result]');
-    box.hidden = false;
-    box.querySelector('h3').textContent = `${b.dataset.goal} cocok untuk Anda`;
-    box.querySelector('p').textContent = b.dataset.title;
-    box.querySelector('a').href = b.dataset.url;
-}));
-
-const courses = one('[data-courses]');
-if (courses) {
-    const grades = { A: 4, 'B+': 3.5, B: 3, 'C+': 2.5, C: 2, 'D+': 1.5, D: 1, E: 0 };
-    let rows = store.get('ip-rows', [{ n: '', s: 3, g: 'A' }, { n: '', s: 3, g: 'B+' }, { n: '', s: 2, g: 'B' }]);
-    const total = () => {
-        const sks = rows.reduce((t, r) => t + r.s, 0);
-        one('[data-sks]').textContent = sks;
-        one('[data-ip]').textContent = (sks ? rows.reduce((t, r) => t + r.s * grades[r.g], 0) / sks : 0).toFixed(2);
-        store.set('ip-rows', rows);
-    };
-    const draw = () => {
-        courses.replaceChildren(...rows.map((r) => {
-            const row = document.createElement('div');
-            row.className = 'course';
-            row.innerHTML = `<input class="input" placeholder="Nama mata kuliah" aria-label="Nama mata kuliah"><input class="input" type="number" min="1" max="8" aria-label="SKS"><select class="input" aria-label="Nilai">${Object.keys(grades).map((g) => `<option>${g}</option>`).join('')}</select><button type="button" class="btn btn-secondary">Hapus</button>`;
-            const [name, sks, grade, del] = row.children;
-            name.value = r.n; sks.value = r.s; grade.value = r.g;
-            name.oninput = () => { r.n = name.value; total(); };
-            sks.oninput = () => { r.s = Math.max(0, Math.min(8, Number(sks.value) || 0)); total(); };
-            grade.onchange = () => { r.g = grade.value; total(); };
-            del.onclick = () => { rows = rows.filter((x) => x !== r); draw(); };
-            return row;
-        }));
-        total();
-    };
-    one('[data-add-course]').addEventListener('click', () => { rows.push({ n: '', s: 3, g: 'A' }); draw(); });
-    draw();
-}
-
-const checks = [...all('[data-check]')];
-if (checks.length) {
-    const done = store.get('checklist', []);
-    const update = () => {
-        const ids = checks.filter((c) => c.checked).map((c) => c.dataset.check);
-        store.set('checklist', ids);
-        one('[data-progress]').value = ids.length;
-        one('[data-progress-text]').textContent = `${ids.length} dari ${checks.length} selesai`;
-    };
-    checks.forEach((c) => { c.checked = done.includes(c.dataset.check); c.addEventListener('change', update); });
-    update();
-}
-
 // Simpan agenda sebagai berkas kalender (.ics).
 all('[data-ics]').forEach((b) => b.addEventListener('click', () => {
     const d = b.dataset;
@@ -103,3 +47,32 @@ one('[data-compose]')?.addEventListener('submit', (e) => {
     const f = new FormData(e.target);
     location.href = `mailto:${e.target.dataset.compose}?subject=${encodeURIComponent(`[${f.get('topik')}] dari ${f.get('nama')}`)}&body=${encodeURIComponent(f.get('pesan'))}`;
 });
+
+// Flowchart: pilih langkah untuk membaca rinciannya, atau putar simulasinya.
+const nodes = [...all('[data-node]')];
+if (nodes.length) {
+    let timer;
+    const select = (n) => {
+        nodes.forEach((x) => x.setAttribute('aria-pressed', x === n));
+        one('[data-node-title]').textContent = n.textContent.trim();
+        one('[data-node-text]').textContent = n.dataset.node;
+    };
+    const stop = () => { clearInterval(timer); timer = null; one('[data-flow-play]').textContent = 'Putar simulasi'; };
+    nodes.forEach((n) => n.addEventListener('click', () => { stop(); select(n); }));
+    one('[data-flow-play]').addEventListener('click', (e) => {
+        if (timer) return stop();
+        let i = 0;
+        e.target.textContent = 'Hentikan';
+        select(nodes[0]);
+        timer = setInterval(() => { i += 1; if (i < nodes.length) select(nodes[i]); else stop(); }, 1400);
+    });
+}
+
+// Kilau kaca mengikuti penunjuk.
+document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest?.('.glass, .home-start nav a, .schedule article, .news-grid article, .stat-grid article, .cms-action');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+}, { passive: true });

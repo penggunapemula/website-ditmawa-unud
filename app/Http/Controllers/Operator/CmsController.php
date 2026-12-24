@@ -90,11 +90,20 @@ class CmsController extends Controller
         return back()->with('success', 'Pengaturan website berhasil disimpan.');
     }
 
-    public function news()
+    public function news(Request $request)
     {
+        $status = (string) $request->query('status');
+        $term = trim((string) $request->query('q'));
+        $count = News::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+
         return view('operator.news.index', [
-            'news' => News::with('category')->latest()->paginate(12),
-            'categories' => NewsCategory::where('is_active', true)->orderBy('name')->get(),
+            'news' => News::with('category')
+                ->when($status === 'trash', fn ($q) => $q->onlyTrashed())
+                ->when(in_array($status, ['draft', 'published', 'archived'], true), fn ($q) => $q->where('status', $status))
+                ->when($term !== '', fn ($q) => $q->where('title', 'like', "%{$term}%"))
+                ->latest()->paginate(12)->withQueryString(),
+            'tabs' => ['' => ['Semua', $count->sum()], 'published' => ['Terbit', $count->get('published', 0)], 'draft' => ['Draf', $count->get('draft', 0)], 'archived' => ['Arsip', $count->get('archived', 0)], 'trash' => ['Sampah', News::onlyTrashed()->count()]],
+            'status' => $status,
         ]);
     }
 
@@ -122,10 +131,10 @@ class CmsController extends Controller
     {
         $oldThumbnail = $news->thumbnail;
         $oldFeatured = $news->featured_image;
-        $data = $this->newsData($request);
+        $data = $this->newsData($request, $news);
         $news->update($data);
-        if (($data['thumbnail'] ?? null) && $oldThumbnail && $oldThumbnail !== $data['thumbnail']) Storage::disk('public')->delete($oldThumbnail);
-        if (($data['featured_image'] ?? null) && $oldFeatured && $oldFeatured !== $data['featured_image']) Storage::disk('public')->delete($oldFeatured);
+        if (($data['thumbnail'] ?? null) && $oldThumbnail && ! in_array($oldThumbnail, [$news->thumbnail, $news->featured_image], true)) Storage::disk('public')->delete($oldThumbnail);
+        if (($data['featured_image'] ?? null) && $oldFeatured && ! in_array($oldFeatured, [$news->thumbnail, $news->featured_image], true)) Storage::disk('public')->delete($oldFeatured);
         $logger->log($request->user(), 'news.updated', 'Memperbarui berita: '.$news->title, $news);
 
         return redirect()->route('operator.news.index')->with('success', 'Berita berhasil diperbarui.');
@@ -133,16 +142,14 @@ class CmsController extends Controller
 
     public function newsDestroy(News $news, ActivityLogger $logger)
     {
-        if ($news->thumbnail) Storage::disk('public')->delete($news->thumbnail);
-        if ($news->featured_image) Storage::disk('public')->delete($news->featured_image);
         $title = $news->title;
         $news->delete();
         $logger->log(request()->user(), 'news.deleted', 'Menghapus berita: '.$title);
 
-        return back()->with('success', 'Berita berhasil dihapus.');
+        return back()->with('success', 'Berita dipindahkan ke Sampah. Bisa dipulihkan kapan saja.');
     }
 
-    private function newsData(Request $request): array
+    private function newsData(Request $request, ?News $current = null): array
     {
         $data = $request->validate([
             'title' => 'required|string|max:200',
@@ -162,13 +169,20 @@ class CmsController extends Controller
             'is_featured' => 'nullable|boolean',
             'published_at' => 'nullable|date',
         ]);
-        $data['slug'] = Str::slug($data['slug'] ?: $data['title']);
+        $base = Str::slug(($data['slug'] ?? '') ?: $data['title']) ?: 'berita';
+        $data['slug'] = $base;
+        for ($i = 2; News::withTrashed()->where('slug', $data['slug'])->whereKeyNot($current?->id ?? 0)->exists(); $i++) {
+            $data['slug'] = "{$base}-{$i}";
+        }
+        $data['excerpt'] = ($data['excerpt'] ?? null) ?: Str::limit(trim(html_entity_decode(strip_tags(str_replace('<', ' <', $data['content'])))), 160);
         $data['is_featured'] = $request->boolean('is_featured');
-        $data['published_at'] = $data['status'] === 'published' ? ($data['published_at'] ?: now()) : null;
+        $data['published_at'] = $data['status'] === 'published' ? (($data['published_at'] ?? null) ?: now()) : null;
         if ($request->hasFile('thumbnail')) $data['thumbnail'] = $request->file('thumbnail')->store('news', 'public');
         else unset($data['thumbnail']);
         if ($request->hasFile('featured_image')) $data['featured_image'] = $request->file('featured_image')->store('news', 'public');
         else unset($data['featured_image']);
+        // Satu gambar cukup: gambar utama dipakai juga sebagai gambar kartu.
+        if (isset($data['featured_image']) && ! isset($data['thumbnail'])) $data['thumbnail'] = $data['featured_image'];
 
         return $data;
     }

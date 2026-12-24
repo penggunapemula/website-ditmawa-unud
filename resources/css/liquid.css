@@ -1,0 +1,61 @@
+/* Liquid Glass: permukaan tembus, pantulan tepi, sudut besar. */
+:root{--glass:linear-gradient(135deg,#ffffffc7,#ffffff85);--rim:inset 0 1px 1px #fff,inset 0 -1px 1px #ffffff80,0 14px 40px -18px #0f214766;--frost:blur(24px) saturate(190%)}
+body.public,body:has(.shell),body.login-glass{background:radial-gradient(60% 45% at 0% 0%,#9fc4ff 0,transparent 70%),radial-gradient(45% 40% at 100% 15%,#ffd58a 0,transparent 70%),radial-gradient(55% 45% at 80% 85%,#f6a8c6 0,transparent 70%),radial-gradient(50% 45% at 5% 90%,#8fe3d3 0,transparent 70%),#eef2fb;background-attachment:fixed;color:#14213d}
+body .ambient{display:none}
+/* Navigasi melayang */
+.public .pub-nav{background:none;border:0;box-shadow:none;top:0;padding:10px 12px 0;backdrop-filter:none}
+.public .pub-nav-in{background:var(--glass);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);box-shadow:var(--rim);border-radius:32px;padding:8px 14px}
+.public .pub-nav :is(nav a,strong,small,summary,.pub-menu-toggle,.text-size button,.reading-list-toggle){color:#0f2147}
+.public .pub-nav nav a.is-active,.public .nav-more summary.is-active{background:#0f2147;color:#fff}
+.public .pub-nav .nav-login{border:1px solid #0f214733}
+@media(max-width:900px){.public .pub-nav nav.is-open{background:#fffffff2;border-radius:24px;box-shadow:var(--rim)}}
+/* Permukaan kaca */
+.glass,.public .home-start nav a,.public .deadline,.public .schedule article,.public :is(.news-grid,.announcement-board,.agenda-grid,.services-grid,.gallery-grid,.document-grid,.contact-grid,.vision-grid,.faq-list) :is(article,details),.public :is(.prog-list,.tool,.org-scroll,.compose,.public-filter),.shell :is(.surface-card,.stat-grid>article,.cms-action,.card,.table-wrap){background-color:transparent;background-image:radial-gradient(240px at var(--mx,-300px) var(--my,-300px),#ffffffcc,transparent 70%),var(--glass);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);border:1px solid #ffffffb3;border-radius:28px;box-shadow:var(--rim)}
+.public .btn,.shell .btn{border-radius:99px;box-shadow:inset 0 1px 1px #ffffff66;transition:transform .2s cubic-bezier(.3,1.7,.5,1)}
+.public .btn:active,.shell .btn:active{transform:scale(.95)}
+/* Beranda ringkas */
+.public .home-start form{border-radius:36px}
+.public .home-start nav{grid-template-columns:repeat(4,1fr);gap:12px;background:none;border:0;border-radius:0;overflow:visible;margin-top:12px}
+.public .home-start nav a:hover{transform:translateY(-3px);box-shadow:var(--rim)}
+@media(max-width:800px){.public .home-start nav{grid-template-columns:1fr 1fr}}
+.public .deadline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:16px 26px;border-radius:99px;margin-top:8px}
+.deadline span{background:#0b7a6e;color:#fff;border-radius:99px;padding:3px 14px;font-size:.85rem}.deadline em{margin-left:auto;font-style:normal;font-weight:700}
+.home-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px}
+.public .home-duo :is(.announcement-board,.agenda-grid){display:grid;grid-template-columns:1fr;gap:12px}
+/* Flowchart */
+.public .flowchart{padding:clamp(20px,4vw,36px);margin-block:24px;scroll-margin-top:100px}
+.flowchart header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.flowchart h2{margin:0;font-weight:800;font-size:1.6rem}.flowchart header p{margin:4px 0 0}
+.flow-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}
+@media(max-width:800px){.flow-cols{grid-template-columns:1fr}}
+.flow-cols h3{text-align:center;font-size:1rem;color:#4a5773}
+.flow-cols ol{list-style:none;padding:0;margin:0}
+.flow-cols li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.flow-cols li+li::before{content:'';width:2px;height:28px;background:#0f214780;margin-bottom:8px;clip-path:none;position:static}
+.flow-cols li+li::before{box-shadow:none}
+.flow-cols button{width:100%;min-height:64px;padding:12px 16px;font-weight:700;cursor:pointer;color:#14213d;background:#fff;border:2px solid #0f214726;border-radius:18px;position:relative;transition:transform .25s,background .25s}
+.flow-cols .is-start button,.flow-cols .is-end button{border-radius:99px;border-color:#0b7a6e}
+.flow-cols .is-ask button{background:#fff0c9;border-color:#d99a12;border-radius:0;border:0;min-height:84px;padding-inline:36px;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+.flow-cols button:hover{transform:scale(1.03)}
+.flow-cols button[aria-pressed=true]{background:#0f2147;color:#fff;transform:scale(1.05)}
+.flow-cols small{margin-top:8px;color:#9b2c52;border:1px dashed #9b2c5280;border-radius:14px;padding:4px 12px;font-size:.82rem}
+.flow-detail{margin-top:24px;padding:18px 22px;background:#ffffffb3;border-radius:20px}.flow-detail p{margin:4px 0 0}
+.schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.public .schedule article{padding:20px}.schedule h3{margin:10px 0 2px}.schedule p{margin:0}
+.pill{font-size:.8rem;border-radius:99px;padding:3px 12px;background:#e3e8f4}.pill.open{background:#0b7a6e;color:#fff}
+/* Operator */
+.shell .sidebar{background:linear-gradient(160deg,#0f2147f2,#1c3a73e6);backdrop-filter:var(--frost);border-radius:0 28px 28px 0}
+.shell .main{background:none}
+.shell .stat-grid>article,.shell .surface-card{padding:22px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}.form-grid label{display:grid;gap:6px;font-weight:600}.form-grid button{align-self:end}
+.row-actions{display:flex;gap:8px}
+body.login-glass{min-height:100vh;display:grid;place-items:center;padding:20px;font-family:var(--font-sans)}
+.login-glass form{width:min(400px,100%);display:grid;gap:14px;text-align:center;padding:36px;background:var(--glass);backdrop-filter:var(--frost);border-radius:36px;box-shadow:var(--rim)}
+.login-glass img{margin:auto}.login-glass h1{margin:0;font-size:1.7rem;font-weight:800}.login-glass p{margin:0}
+.login-glass label{display:grid;gap:6px;text-align:left;font-weight:600}
+.login-glass input:not([type=checkbox]){padding:12px 18px;border:1px solid #0f214733;border-radius:99px;background:#ffffffd9}
+.login-glass .remember{display:flex;gap:8px;font-weight:400}
+.login-glass button{padding:13px;border-radius:99px;background:#0f2147;color:#fff;font-weight:800;cursor:pointer}
+.login-error{color:#a11d1d;background:#ffe3e3;border-radius:14px;padding:10px}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#fff;--frost:none}}
+.shell a.cms-action{color:#0f2147!important;font-weight:700}

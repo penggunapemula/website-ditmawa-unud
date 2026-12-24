@@ -19,7 +19,7 @@
         <h2>Operator website</h2>
         <p>Kelola berita, pantau program kemahasiswaan, unduh laporan, dan tanggapi pertanyaan mahasiswa melalui live chat.</p>
     </div>
-    <a class="btn btn-primary" href="{{ route('operator.dashboard') }}">Buka portal operator</a>
-    <small>Akses khusus akun operator yang sudah terautentikasi.</small>
+    <a class="btn btn-primary" href="{{ route(auth()->user()?->isAdmin() ? 'operator.dashboard' : 'operator.login') }}">Portal Operator</a>
+    <small>Portal ini khusus untuk akun operator. Silakan hubungi Direktorat untuk memperoleh akses.</small>
 </section>
 @endsection
