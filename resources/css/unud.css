@@ -122,6 +122,31 @@ body.public {
     color: #fff;
     background: transparent;
 }
+.public .pub-nav nav {
+    height: 42px;
+    align-items: center;
+}
+.public .pub-nav nav > a:not(.btn),
+.public .pub-nav nav > details.nav-more > summary,
+.public .pub-nav nav > button {
+    box-sizing: border-box;
+    height: 40px;
+    min-height: 40px;
+    margin: 0;
+    padding-block: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.public .pub-nav nav > button.reading-list-toggle {
+    padding-inline: .9rem;
+}
+.public .pub-nav nav > a:not(.btn) {
+    padding-inline: .58rem;
+}
+.public .pub-nav nav > details.nav-more > summary {
+    padding-inline: .58rem;
+}
 .public .pub-menu-toggle { border-color: rgb(255 255 255 / .28); background: transparent; }
 .public .pub-nav nav > details > div { color: var(--text); background: #fff; }
 .public .pub-nav nav > details > div a:not(.btn) { color: var(--text-2); }
