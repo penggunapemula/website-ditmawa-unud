@@ -1,54 +1,25 @@
 /*
- * Entri gaya tunggal. Urutan impor = urutan kaskade.
- *
- *   base/        token desain & reset
- *   layout/      kerangka: shell (sidebar, header, bottom-nav), auth, halaman publik
- *   components/  komponen UI yang dipakai lintas halaman dan modul
- *   pages/       gaya khusus halaman lintas modul (dashboard, laporan, dst.)
- *   modul        gaya milik tiap modul berada di app/Modules/<Modul>/Resources/css
+ * Urutan lapisan: tema, dasar, tata letak, komponen, halaman.
+ * Utilitas Tailwind sengaja tidak diimpor: kelas semantik seperti .ring dan .table
+ * akan tertimpa utilitas bernama sama.
  */
-@import 'tailwindcss';
-
-@import './base/tokens.css';
-@import './base/reset.css';
-
-@import './layout/shell.css';
-@import './layout/auth.css';
-@import './layout/public.css';
-
-@import './components/buttons.css';
-@import './components/surfaces.css';
-@import './components/forms.css';
-@import './components/tables.css';
-@import './components/feedback.css';
-@import './components/overlays.css';
-@import './components/misc.css';
-
-@import './pages/dashboard.css';
-@import './pages/admin.css';
-@import './pages/account.css';
-@import './pages/public.css';
-
-@import '../../app/Modules/Prestasi/Resources/css/prestasi.css';
-@import '../../app/Modules/PKM/Resources/css/pkm.css';
-@import '../../app/Modules/Chat/Resources/css/chat.css';
-@import '../../app/Modules/Chat/Resources/css/guidance.css';
-@import './polish.css';
-@import './glass.css';
-@import './components/flow.css';
-@import './redesign.css';
-@import './layout/consistency.css';
-@import './modern.css';
-@import './kampus.css';
-@import './experience.css';
-@import './reading.css';
-@import './design.css';
-@import './next-level.css';
-@import './liquid.css';
-@import './operator.css';
-@import './unud.css';
-
-/* Tailwind v4 memindai Blade & PHP (kelas pada enum) agar utilitas yang dipakai tetap terbaca. */
-@source '../views/**/*.blade.php';
-@source '../../app/**/*.php';
-@source '../js/**/*.js';
+@layer theme, base, layout, components, pages;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@fontsource-variable/plus-jakarta-sans';
+@import './tokens.css';
+@import './base.css' layer(base);
+@import './layout.css' layer(layout);
+@import './components/glass.css' layer(components);
+@import './components/controls.css' layer(components);
+@import './components/content.css' layer(components);
+@import './components/navigation.css' layer(components);
+@import './components/overlays.css' layer(components);
+@import './components/data.css' layer(components);
+@import './components/flowchart.css' layer(components);
+@import './pages/home.css' layer(pages);
+@import './pages/public.css' layer(pages);
+@import './pages/auth.css' layer(pages);
+@import './pages/operator.css' layer(pages);
+@import './a11y.css';
+@import './print.css';

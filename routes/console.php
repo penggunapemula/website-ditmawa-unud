@@ -1,14 +1,14 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
+use App\Models\User;
+use App\Support\Trash;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
-
-// Membuat akun operator tanpa memakai akun demo: php artisan operator:buat
-\Illuminate\Support\Facades\Artisan::command('operator:buat', function () {
+Artisan::command('operator:buat', function () {
     $email = $this->ask('Email operator');
     $password = $this->secret('Kata sandi (minimal 10 karakter)');
     if (! filter_var($email, FILTER_VALIDATE_EMAIL) || strlen((string) $password) < 10) {
@@ -16,6 +16,38 @@ Artisan::command('inspire', function () {
 
         return 1;
     }
-    \App\Models\User::updateOrCreate(['email' => $email], ['name' => 'Operator', 'password' => $password, 'role' => \App\Enums\UserRole::Admin, 'is_active' => true]);
-    $this->info('Akun operator siap dipakai di /operator/masuk');
-})->purpose('Buat atau atur ulang akun operator');
+    User::updateOrCreate(['email' => $email], ['name' => 'Operator Direktorat', 'password' => $password, 'role' => 'admin', 'is_active' => true]);
+    $this->info('Akun operator siap.');
+})->purpose('Membuat atau memperbarui akun operator');
+
+Artisan::command('sampah:bersihkan', function () {
+    $this->info(Trash::purge(30).' data dihapus permanen.');
+})->purpose('Menghapus permanen isi Sampah yang berumur lebih dari 30 hari');
+
+Schedule::command('sampah:bersihkan')->daily();
+
+Artisan::command('cadangan:pulihkan {zip}', function (string $zip) {
+    $archive = new ZipArchive;
+    if ($archive->open($zip) !== true) {
+        $this->error('Berkas cadangan tidak dapat dibuka.');
+
+        return 1;
+    }
+    if (! $this->confirm('Isi tabel akan DIGANTI dengan isi cadangan. Lanjutkan?')) {
+        return 1;
+    }
+    Schema::disableForeignKeyConstraints();
+    for ($i = 0; $i < $archive->numFiles; $i++) {
+        $name = $archive->getNameIndex($i);
+        if (preg_match('~^database/(\w+)\.json$~', $name, $m) && Schema::hasTable($m[1])) {
+            DB::table($m[1])->delete();
+            foreach (array_chunk(json_decode($archive->getFromIndex($i), true), 100) as $rows) {
+                DB::table($m[1])->insert($rows);
+            }
+        } elseif (preg_match('~^berkas-(publik|privat)/(.+)$~', $name, $m) && ! str_contains($m[2], '..')) {
+            Storage::disk($m[1] === 'publik' ? 'public' : 'local')->put($m[2], $archive->getFromIndex($i));
+        }
+    }
+    Schema::enableForeignKeyConstraints();
+    $this->info('Pemulihan selesai.');
+})->purpose('Memulihkan data dari berkas cadangan');

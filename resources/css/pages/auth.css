@@ -1,0 +1,25 @@
+.auth { min-height: 100dvh; background: linear-gradient(120deg, rgb(6 20 61 / .92), rgb(39 73 139 / .75)), url('/images/rektorat.webp') center / cover fixed; }
+.auth-grid { display: grid; min-height: 100dvh; }
+.auth-side { position: relative; overflow: clip; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 24px; color: #fff; }
+.auth-side h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.auth-side p { color: #DFE7F8; margin-top: 8px; max-width: 40ch; }
+.auth-side .brand-text { color: #fff; }
+.auth-side > .orbit { position: absolute; z-index: -1; width: min(560px, 90%); left: -18%; top: 50%; margin-top: -280px; color: rgb(255 255 255 / .2); animation: spin 90s linear infinite; }
+.auth-side > div { display: none; }
+.auth-main { display: grid; place-items: center; padding: 16px; }
+.auth-card { display: flex; flex-direction: column; gap: 8px; width: min(420px, 100%); padding: clamp(20px, 4vw, 28px); }
+.auth-card.glass { background: rgb(255 255 255 / .86); }
+.auth-card h1 { font-size: 1.7rem; }
+.auth-card label { margin-top: 4px; }
+.auth-card .btn { margin-top: 8px; }
+.auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.auth-links a, .auth-back { display: inline-flex; align-items: center; min-height: 44px; }
+.auth-back { justify-content: center; }
+@media (min-width: 900px) {
+    /* Desktop memakai tombol kembali di panel identitas. */
+    .auth-card .auth-back { display: none; }
+    .auth-grid { grid-template-columns: 1.1fr 1fr; }
+    .auth-side { padding: 40px; }
+    .auth-side > div { display: block; }
+}
+@media (max-width: 899px) { .auth-side > .btn { display: none; } }

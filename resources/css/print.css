@@ -1,0 +1,19 @@
+@page { size: A4; margin: 14mm; }
+@media print {
+    .nav, .dock, .chat-fab, .foot, .feedback, .sidebar, .scrim, .topbar, .toolbar, .actions, .share, .flow-controls, .flow-lines, .toasts, .skip, .read-progress, .btn, dialog { display: none; }
+    body { background: #fff; font-size: 11pt; }
+    .shell, .charts, .split { display: block; }
+    .workspace { padding: 0; }
+    .page-head { background: none; color: #000; padding: 0 0 8mm; border-color: #000; }
+    .page-head h1, .page-head p { color: #000; }
+    .page-head .orbit { display: none; }
+    .article { padding: 0; width: 100%; }
+    .chart-card, .card, .panel, .node, tr { break-inside: avoid; }
+    .reveal.is-waiting { opacity: 1; transform: none; }
+    .flow-panel article[hidden] { display: block; }
+    .org { overflow: visible; }
+    .org-tree { transform: none; }
+}
+@media print {
+    .flow.is-pinned .flow-track, .flow.is-pinned .flow-pin, .flow.is-pinned .flow-map { height: auto; position: static; }
+}

@@ -1,123 +1,119 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#0f2147">
-    <meta name="description" content="@yield('meta_description', 'Informasi dan layanan kemahasiswaan Universitas Udayana')">
-    <title>@yield('title', 'Informasi') — Profil Direktorat Universitas Udayana</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @stack('head')
+    @include('layouts.head')
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 </head>
-<body class="public">
-<div class="ambient" aria-hidden="true"></div>
-<header class="pub-nav">
-    <div class="pub-nav-in">
-        <a href="{{ route('home') }}" class="pub-brand" aria-label="Beranda Direktorat Kemahasiswaan">
-            <x-brand />
-        </a>
-        <button class="pub-menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-public-menu>Menu</button>
-        <nav data-public-nav>
-            <a href="{{ route('home') }}" @class(['is-active' => request()->routeIs('home')])>Beranda</a>
-            <a href="{{ route('directorate.about') }}" @class(['is-active' => request()->routeIs('directorate.about')])>Tentang</a>
-            <details class="dd nav-more">
-                <summary @class(['is-active' => request()->routeIs('public.news.*', 'public.announcements*', 'public.agenda', 'public.gallery', 'public.documents', 'public.faq')])>Informasi</summary>
-                <div>@foreach(['public.news.index' => 'Berita', 'public.announcements' => 'Pengumuman', 'public.agenda' => 'Agenda', 'public.gallery' => 'Galeri', 'public.documents' => 'Dokumen', 'public.faq' => 'Tanya jawab'] as $r => $label)<a href="{{ route($r) }}">{{ $label }}</a>@endforeach</div>
-            </details>
-            <a href="{{ route('public.services') }}" @class(['is-active' => request()->routeIs('public.services')])>Layanan</a>
-            <a href="{{ route('public.systems') }}" @class(['is-active' => request()->routeIs('public.systems')])>Sistem Informasi</a>
-            <a href="{{ route('public.contact') }}" @class(['is-active' => request()->routeIs('public.contact')])>Kontak</a>
-            @if(auth()->user()?->isAdmin())
-                <a href="{{ route('operator.dashboard') }}" @class(['is-active' => request()->routeIs('operator.*')])>Operator</a>
+<body class="public" data-pwa>
+@php($menu = \App\Support\Menu::tree())
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="nav glass" data-nav>
+    <a href="{{ route('home') }}" class="nav-brand"><x-brand/></a>
+    <nav class="nav-links" aria-label="Menu utama">
+        @foreach($menu as $item)
+            @if($item['children'])
+                <div class="nav-drop" data-dropdown>
+                    <button type="button" aria-expanded="false" @class(['is-active' => $item['active']])>{{ $item['label'] }}<x-icon name="chevron-down"/></button>
+                    <div class="nav-panel glass">@foreach($item['children'] as $child)<a href="{{ $child['href'] }}" @if($child['active']) aria-current="page" @endif>{{ $child['label'] }}</a>@endforeach</div>
+                </div>
+            @else
+                <a href="{{ $item['href'] }}" @class(['is-active' => $item['active']])>{{ $item['label'] }}</a>
             @endif
-            <a href="{{ route('public.search') }}" class="pub-search" aria-label="Pencarian">Cari</a>
-            <button type="button" class="reading-list-toggle" data-reading-list-open aria-haspopup="dialog">
-                Tersimpan <span class="reading-list-count" data-reading-list-count>0</span>
-            </button>
-        </nav>
+        @endforeach
+    </nav>
+    <div class="nav-tools">
+        <a href="{{ route('public.search') }}" class="icon-btn" aria-label="Cari"><x-icon name="search"/></a>
+        <a href="{{ route('public.saved') }}" class="icon-btn" aria-label="Pengingat saya"><x-icon name="bookmark"/><span class="count" data-saved-count hidden>0</span></a>
+        <button type="button" class="icon-btn nav-burger" data-open="drawer" aria-label="Buka menu"><x-icon name="menu"/></button>
     </div>
 </header>
-<main class="pub-main">@yield('content')</main>
-<footer class="pub-foot">
-    @php($footerSettings = app(\App\Services\DirectorateWebsiteService::class)->settings())
-    @php($socialLinks = collect(preg_split('/[\r\n,]+/', trim($footerSettings['social_media'])))->map(fn ($url) => trim($url))->filter(fn ($url) => filter_var($url, FILTER_VALIDATE_URL) && in_array(parse_url($url, PHP_URL_SCHEME), ['http', 'https'], true))->values())
-    <div class="pub-foot-main">
-        <section class="pub-foot-column pub-foot-identity">
-            <p class="pub-foot-kicker">Direktorat Kemahasiswaan</p>
-            <h2>Universitas Udayana</h2>
-            <p>{{ $footerSettings['footer_description'] ?: $footerSettings['site_description'] }}</p>
-            <a class="pub-foot-action" href="{{ route('public.services') }}">Jelajahi layanan <x-icon name="arrow-right" /></a>
+<dialog class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer-head"><x-brand/><button type="button" class="icon-btn" data-close aria-label="Tutup menu"><x-icon name="x"/></button></div>
+    @foreach($menu as $item)
+        @if($item['children'])
+            <details @if($item['active']) open @endif><summary>{{ $item['label'] }}<x-icon name="chevron-down"/></summary>
+                @foreach($item['children'] as $child)<a href="{{ $child['href'] }}" @if($child['active']) aria-current="page" @endif>{{ $child['label'] }}</a>@endforeach
+            </details>
+        @else
+            <a href="{{ $item['href'] }}" @if($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
+        @endif
+    @endforeach
+</dialog>
+
+<main id="isi">@yield('content')</main>
+
+@unless(request()->routeIs('offline', 'home'))
+<div class="feedback wrap" data-feedback="{{ route('feedback.store') }}" data-path="/{{ request()->path() === '/' ? '' : request()->path() }}">
+    <span>Apakah informasi ini membantu?</span>
+    <button type="button" class="btn btn-ghost" data-helpful="1">Ya</button>
+    <button type="button" class="btn btn-ghost" data-helpful="0">Tidak</button>
+</div>
+@endunless
+
+<footer class="foot">
+    <x-orbit/>
+    <div class="wrap foot-grid">
+        <section>
+            <x-brand/>
+            <p>{{ $site->footer_description ?: $site->site_description }}</p>
+            <div class="foot-social">@foreach($site->social() as $s)<a href="{{ $s['url'] }}" target="_blank" rel="noopener">{{ $s['label'] }}</a>@endforeach</div>
         </section>
-        <section class="pub-foot-column">
-            <h2>Informasi Pilihan</h2>
-            <ul class="pub-foot-links">
-                <li><a href="{{ route('directorate.about') }}">Tentang Direktorat</a></li>
-                <li><a href="{{ route('public.news.index') }}">Berita</a></li>
-                <li><a href="{{ route('public.announcements') }}">Pengumuman</a></li>
-                <li><a href="{{ route('public.agenda') }}">Agenda</a></li>
-                <li><a href="{{ route('public.services') }}">Layanan</a></li>
-                <li><a href="{{ route('public.systems') }}">Sistem Informasi</a></li>
+        @if($site->address || $site->contact_phone || $site->contact_email || $site->service_hours || $site->map_url)
+        <section>
+            <h2>Hubungi kami</h2>
+            <ul>
+                @if($site->address)<li><x-icon name="pin"/>{{ $site->address }}</li>@endif
+                @if($site->contact_phone)<li><x-icon name="phone"/><a href="tel:{{ preg_replace('/[^0-9+]/', '', $site->contact_phone) }}">{{ $site->contact_phone }}</a></li>@endif
+                @if($site->contact_email)<li><x-icon name="mail"/><a href="mailto:{{ $site->contact_email }}">{{ $site->contact_email }}</a></li>@endif
+                @if($site->service_hours)<li><x-icon name="clock"/>{{ $site->service_hours }}</li>@endif
+                @if($site->map_url)<li><x-icon name="external"/><a href="{{ $site->map_url }}" target="_blank" rel="noopener">Lihat di peta</a></li>@endif
             </ul>
         </section>
-        <section class="pub-foot-column">
-            <h2>Media Sosial</h2>
-            @if($socialLinks->isNotEmpty())
-                <ul class="pub-foot-links pub-foot-social">
-                    @foreach($socialLinks as $socialUrl)
-                        <li>
-                            <a href="{{ $socialUrl }}" target="_blank" rel="noopener noreferrer">
-                                <x-icon name="arrow-right" />
-                                <span>{{ preg_replace('/^www\./i', '', parse_url($socialUrl, PHP_URL_HOST) ?? $socialUrl) }}</span>
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                <p class="pub-foot-muted">Informasi media sosial belum tersedia.</p>
-            @endif
+        @endif
+        <section>
+            <h2>Tautan penting</h2>
+            <ul>
+                @foreach(['directorate.profile' => 'Profil', 'directorate.organization' => 'Organisasi', 'scholarships.index' => 'Beasiswa', 'aspirations.create' => 'Aspirasi dan pengaduan', 'public.counseling' => 'Konseling dan kontak darurat', 'public.privacy' => 'Kebijakan privasi'] as $r => $label)<li><a href="{{ route($r) }}">{{ $label }}</a></li>@endforeach
+            </ul>
         </section>
-        <section class="pub-foot-column pub-foot-contact">
-            <h2>Hubungi Kami</h2>
-            <strong>{{ $footerSettings['site_name'] ?: 'Universitas Udayana' }}</strong>
-            <div class="pub-foot-details">
-                <div class="pub-foot-detail">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <p>{{ $footerSettings['address'] ?: 'Alamat belum dipublikasikan.' }}</p>
-                </div>
-            @if($footerSettings['contact_phone'])
-                <a class="pub-foot-detail" href="tel:{{ preg_replace('/[^0-9+]/', '', $footerSettings['contact_phone']) }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z"/></svg>
-                    <span>{{ $footerSettings['contact_phone'] }}</span>
-                </a>
-            @endif
-            @if($footerSettings['contact_email'])
-                <a class="pub-foot-detail" href="mailto:{{ $footerSettings['contact_email'] }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                    <span>{{ $footerSettings['contact_email'] }}</span>
-                </a>
-            @endif
-            </div>
+        <section>
+            <h2>Sistem informasi</h2>
+            <ul>
+                @foreach(['https://sinmawa.unud.ac.id' => 'SINMAWA', 'https://simak-ng.unud.ac.id' => 'SIMAK-NG', 'https://imissu.unud.ac.id' => 'IMISSU', 'https://www.unud.ac.id' => 'unud.ac.id'] as $u => $label)<li><a href="{{ $u }}" target="_blank" rel="noopener">{{ $label }}</a></li>@endforeach
+                <li><a href="{{ route('public.systems') }}">Semua sistem</a></li>
+            </ul>
         </section>
     </div>
-    <div class="pub-foot-bottom">
-        <button type="button" class="foot-top" onclick="scrollTo({top:0,behavior:'smooth'})">Kembali ke atas</button>
-        <span>{{ $footerSettings['copyright_text'] ?: 'Copyright' }} &copy; {{ now()->year }} {{ $footerSettings['site_name'] ?: 'Universitas Udayana' }}</span>
-        <a href="{{ route('home') }}">Direktorat Kemahasiswaan Universitas Udayana</a>
+    <div class="wrap foot-bottom">
+        <span>&copy; {{ now()->year }} {{ $site->copyright_text ?: 'Universitas Udayana' }}</span>
+        <div class="reading-tools">
+            <button type="button" data-a11y="text" aria-pressed="false"><x-icon name="type"/>Perbesar teks</button>
+            <button type="button" data-a11y="motion" aria-pressed="false">Kurangi animasi</button>
+            <button type="button" data-top><x-icon name="arrow-up"/>Ke atas</button>
+        </div>
     </div>
 </footer>
-<dialog class="reading-list-dialog" data-reading-list-dialog aria-labelledby="reading-list-title">
-    <div class="reading-list-panel">
-        <header>
-            <div><span>Untuk dibaca nanti</span><h2 id="reading-list-title">Daftar tersimpan</h2></div>
-            <button type="button" class="reading-list-close" data-reading-list-close aria-label="Tutup daftar tersimpan">×</button>
-        </header>
-        <p class="reading-list-status" data-reading-list-status aria-live="polite"></p>
-        <p class="reading-list-empty" data-reading-list-empty>Belum ada berita atau pengumuman yang disimpan.</p>
-        <ul data-reading-list-items></ul>
-        <form method="dialog"><button class="btn btn-primary">Selesai</button></form>
-    </div>
+
+<nav class="dock glass" aria-label="Pintasan">
+    @foreach([['home', 'home', 'Beranda'], ['public.services', 'layers', 'Layanan'], ['scholarships.index', 'graduation', 'Beasiswa'], ['public.calendar', 'calendar', 'Tenggat']] as [$r, $icon, $label])
+        <a href="{{ route($r) }}" @if(request()->routeIs($r)) aria-current="page" @endif><x-icon :name="$icon"/>{{ $label }}</a>
+    @endforeach
+    <button type="button" data-open="drawer"><x-icon name="menu"/>Menu</button>
+</nav>
+
+<button type="button" class="chat-fab" data-open="chat" aria-label="Buka live chat"><x-icon name="chat"/></button>
+<dialog class="chat" id="chat" data-chat data-url="{{ route('live-chat.send') }}" aria-labelledby="chat-title">
+    <header><div><h2 id="chat-title">Live chat</h2><small data-chat-status>{{ $site->isOpenNow() === false ? 'Di luar jam layanan. Pesan dibalas saat operator aktif.' : ($site->service_hours ?: 'Tinggalkan pesan untuk operator.') }}</small></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><x-icon name="x"/></button></header>
+    <div class="chat-log" data-chat-log aria-live="polite"><p class="muted">Tulis pertanyaan Anda. Jangan kirim data sensitif.</p></div>
+    <form data-chat-form>
+        <label class="sr-only" for="chat-mode">Tujuan</label>
+        <select id="chat-mode" name="mode"><option value="operator">Operator</option>@if(config('services.anthropic.key'))<option value="ai">Asisten AI</option>@endif</select>
+        <label class="sr-only" for="chat-body">Pesan</label>
+        <input id="chat-body" name="body" maxlength="1000" required autocomplete="off" placeholder="Tulis pesan">
+        <button class="btn btn-primary" aria-label="Kirim"><x-icon name="send"/></button>
+        <small data-chat-sent aria-live="polite"></small>
+    </form>
 </dialog>
-@include('live-chat.widget')
+<div class="toasts" aria-live="polite" data-toasts></div>
 </body>
 </html>

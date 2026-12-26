@@ -1,0 +1,76 @@
+.journey > .segmented { margin-bottom: 16px; }
+.flow-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+.flow-head h3 { margin-right: auto; }
+.flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px; }
+.flow-controls button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--color-brand-950); }
+.flow-controls button:hover { background: var(--color-brand-100); }
+.flow-controls select { width: auto; }
+.flow-controls .is-pause, .flow.is-playing .flow-controls .is-play { display: none; }
+.flow.is-playing .flow-controls .is-pause { display: block; }
+.flow-progress { height: 6px; border-radius: 99px; background: var(--color-brand-100); overflow: hidden; }
+.flow-progress b { display: block; height: 100%; background: var(--color-amber); transform-origin: left; transform: scaleX(0); transition: transform 400ms var(--ease); }
+.flow-stage { display: grid; gap: var(--gap); margin-top: 16px; align-items: start; }
+.flow-map { position: relative; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius); padding: 16px 12px; min-width: 0; }
+.flow-lanes { display: none; }
+.flow-canvas { position: relative; }
+.flow-map ol { position: relative; display: grid; gap: 36px; }
+.flow-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.flow-lines path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.flow-base { stroke: var(--color-brand-100); }
+.flow-done { stroke: var(--color-brand-700); }
+.flow-back { stroke: var(--color-brand-300); stroke-dasharray: 2 8; }
+.flow-dot { fill: var(--color-amber); stroke: #fff; stroke-width: 3; }
+.node { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.node button[data-node] { position: relative; width: min(100%, 290px); min-height: 76px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 12px 34px; border: 2px solid var(--color-brand-300); border-radius: 16px; background: #fff; color: var(--color-ink); font-weight: 700; text-align: center; cursor: pointer; transition: transform 250ms var(--spring), border-color var(--t), background-color var(--t); }
+.node small { color: var(--color-ink-2); font-weight: 600; font-size: .75rem; }
+/* Bentuk: mulai dan selesai berupa kapsul, proses kotak, keputusan bersudut potong. */
+.node-start button[data-node], .node-end button[data-node] { border-radius: 99px; background: var(--color-brand-950); border-color: var(--color-brand-950); color: #fff; }
+.node-start button[data-node] small, .node-end button[data-node] small { color: #C6D3F0; }
+.node-ask button[data-node] { border-color: transparent; background: var(--color-amber-soft); clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%); border-radius: 0; }
+.node.is-done button[data-node] { border-color: var(--color-brand-700); }
+.node.is-active button[data-node] { transform: scale(1.06); border-color: var(--color-amber); box-shadow: 0 0 0 6px rgb(242 194 0 / .28); animation: flow-pulse 1.8s ease-in-out infinite; }
+.node-ask.is-active button[data-node] { background: var(--color-amber); }
+@keyframes flow-pulse { 50% { box-shadow: 0 0 0 11px rgb(242 194 0 / .10); } }
+.node .tick { position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; fill: none; stroke: var(--color-ok); stroke-width: 3.5; }
+.node-start .tick, .node-end .tick { stroke: var(--color-amber); }
+.node .tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 350ms var(--ease); }
+.node.is-done .tick path { stroke-dashoffset: 0; }
+.ask-choice { position: relative; display: flex; gap: 8px; }
+.ask-choice button { min-height: 44px; min-width: 64px; border: 1px solid var(--color-line); border-radius: 99px; background: #fff; font-weight: 700; cursor: pointer; }
+.ask-choice button[aria-pressed='true'] { background: var(--color-brand-900); color: #fff; }
+.ask-no { position: relative; padding: 6px 12px; border-radius: 10px; background: var(--color-bad-soft); color: var(--color-bad); font-weight: 600; font-size: .88rem; text-align: center; }
+.flow-panel.glass { padding: 20px; background: rgb(255 255 255 / .9); }
+.flow-panel article { animation: rise 240ms var(--ease); }
+.flow-panel article > * + * { margin-top: 8px; }
+.flow-finish { position: relative; overflow: clip; margin-top: 16px; padding: 28px; text-align: center; border-radius: var(--radius); background: var(--color-brand-950); color: #fff; animation: rise 300ms var(--ease); }
+.flow-finish h4 { color: #fff; }
+.flow-finish p { margin: 8px auto 16px; }
+.flow-finish .orbit { position: absolute; width: 360px; left: 50%; top: 50%; margin: -180px; color: rgb(242 194 0 / .5); opacity: 0; animation: bloom 800ms var(--ease) forwards; }
+@keyframes bloom { from { opacity: 1; transform: scale(.2) rotate(-40deg); } to { opacity: .22; transform: scale(1.2) rotate(0); } }
+.flow-finish :is(h4, p, a) { position: relative; }
+
+.flow.is-pinned .flow-track { height: calc(100dvh + var(--steps) * 32vh); }
+.flow.is-pinned .flow-pin { position: sticky; top: 84px; height: calc(100dvh - 96px); display: flex; flex-direction: column; }
+.flow.is-pinned .flow-stage { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.flow.is-pinned .flow-map { height: 100%; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+@media (min-width: 640px) {
+    .flow-lanes { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-weight: 700; color: var(--color-ink-2); margin-bottom: 16px; }
+    .flow-map ol { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+    .node { grid-row: var(--row); }
+    .node.lane-mahasiswa { grid-column: 1; }
+    .node.lane-direktorat { grid-column: 2; }
+}
+@media (min-width: 1000px) {
+    .flow-stage { grid-template-columns: minmax(0, 1fr) 340px; }
+    .flow-panel { position: sticky; top: 100px; }
+    .flow.is-pinned .flow-stage { grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+    .flow.is-pinned .flow-panel { position: static; overflow-y: auto; min-height: 0; }
+}
+@media (max-width: 999px) {
+    /* Di ponsel panel menjadi lembar bawah di atas dok navigasi. */
+    .flow-panel.glass { position: sticky; bottom: 82px; z-index: 4; max-height: 40dvh; overflow-y: auto; border-radius: 24px 24px 16px 16px; }
+    .flow.is-pinned .flow-pin { height: calc(100dvh - 170px); }
+    .flow.is-pinned .flow-panel.glass { position: static; max-height: 28dvh; }
+    .flow.is-pinned .flow-head h3 { flex-basis: 100%; font-size: 1.05rem; }
+}

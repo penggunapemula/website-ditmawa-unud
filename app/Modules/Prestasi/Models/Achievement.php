@@ -2,20 +2,19 @@
 
 namespace App\Modules\Prestasi\Models;
 
-use App\Modules\Prestasi\Enums\AchievementStatus;
 use App\Models\AcademicYear;
 use App\Models\User;
-use Database\Factories\AchievementFactory;
+use App\Modules\Prestasi\Enums\AchievementStatus;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Achievement extends Model
 {
-    use HasFactory;
+    use SoftDeletes;
 
     protected $guarded = ['id'];
 
@@ -27,11 +26,6 @@ class Achievement extends Model
             'published_at' => 'datetime',
             'is_group' => 'boolean',
         ];
-    }
-
-    protected static function newFactory(): AchievementFactory
-    {
-        return AchievementFactory::new();
     }
 
     public function student(): BelongsTo
@@ -74,11 +68,6 @@ class Achievement extends Model
         return $this->hasMany(AchievementDocument::class);
     }
 
-    public function verifications(): HasMany
-    {
-        return $this->hasMany(AchievementVerification::class)->latest('id');
-    }
-
     public function histories(): HasMany
     {
         return $this->hasMany(AchievementStatusHistory::class)->latest('id');
@@ -87,19 +76,5 @@ class Achievement extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', AchievementStatus::Approved->value)->whereNotNull('published_at');
-    }
-
-    /** Prestasi milik/diikuti mahasiswa tertentu. */
-    public function scopeVisibleTo(Builder $query, User $user): Builder
-    {
-        return $query->where(fn (Builder $q) => $q
-            ->where('student_id', $user->id)
-            ->orWhereHas('members', fn (Builder $m) => $m->where('user_id', $user->id)));
-    }
-
-    public function involves(User $user): bool
-    {
-        return $this->student_id === $user->id
-            || $this->members()->where('user_id', $user->id)->exists();
     }
 }

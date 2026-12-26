@@ -1,8 +1,19 @@
 @extends('layouts.public')
-@section('title','Galeri')
+@section('title', 'Galeri')
 @section('content')
-<section class="public-page-head"><span>Dokumentasi</span><h1>Galeri Kegiatan</h1></section>
-<div class="gallery-grid" data-lightbox>@forelse($galleries as $gallery)<article>@if($gallery->cover_image)<img src="{{ asset('storage/'.$gallery->cover_image) }}" alt="{{ $gallery->title }}">@elseif($gallery->images->first())<img src="{{ asset('storage/'.$gallery->images->first()->image_path) }}" alt="{{ $gallery->title }}">@endif<h2>{{ $gallery->title }}</h2><span>{{ optional($gallery->event_date)->translatedFormat('d M Y') }}</span></article>@empty<p class="muted">Belum ada album yang dipublikasikan.</p>@endforelse</div>
-<div class="public-pagination">{{ $galleries->links() }}</div>
-<dialog class="lightbox" data-lightbox-dialog><img alt=""><p></p><form method="dialog"><button class="btn btn-primary">Tutup</button></form></dialog>
+<x-page-head title="Galeri" lead="Dokumentasi kegiatan kemahasiswaan.">
+    <form class="toolbar glass" data-autosubmit><label class="sr-only" for="tahun">Tahun</label><select id="tahun" name="tahun"><option value="">Semua tahun</option>@foreach($years as $y)<option @selected((int) request('tahun') === $y)>{{ $y }}</option>@endforeach</select><button class="btn btn-primary">Terapkan</button></form>
+</x-page-head>
+<div class="wrap section">
+    @if($galleries->isEmpty())<x-empty title="Belum ada album"/>@endif
+    @foreach($galleries as $g)
+        @php($cover = $g->cover_image ?: $g->images->first()?->image_path)
+        <section class="album">
+            <header>@if($cover)<img src="{{ Storage::url($cover) }}" alt="" width="160" height="110" loading="lazy">@endif<div><h2>{{ $g->title }}</h2><p class="muted">{{ $g->event_date?->translatedFormat('d F Y') }} · {{ $g->images->count() }} foto</p><p>{{ $g->description }}</p></div></header>
+            @if($g->images->isEmpty())<p class="muted">Album ini belum berisi foto.</p>@endif
+            <div class="photos">@foreach($g->images as $p)<a href="{{ Storage::url($p->image_path) }}" data-lightbox="g{{ $g->id }}" data-caption="{{ $p->caption ?: $g->title }}"><img src="{{ Storage::url($p->image_path) }}" alt="{{ $p->caption ?: $g->title }}" loading="lazy" width="300" height="220"></a>@endforeach</div>
+        </section>
+    @endforeach
+    {{ $galleries->links('pagination') }}
+</div>
 @endsection

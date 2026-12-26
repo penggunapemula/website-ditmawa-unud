@@ -1,4 +1,5 @@
 <?php
+
 // Daftar program. Cocokkan dengan pedoman tahun berjalan sebelum dipublikasikan.
 $make = fn (array $rows) => array_map(fn ($r) => array_combine(['code', 'name', 'description', 'participant'], $r), $rows);
 

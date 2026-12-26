@@ -1,7 +1,26 @@
 @extends('layouts.public')
-@section('title','Sistem Informasi')
+@section('title', 'Sistem Informasi')
 @section('content')
-<section class="public-page-head"><span>Portal</span><h1>Sistem Informasi Universitas Udayana</h1></section>
-<div class="quick-access-grid page">@forelse($links as $link)<a class="quick-access-card" href="{{ $link->url }}" target="{{ $link->target }}" rel="noopener"><span class="quick-access-icon">{{ mb_substr($link->name,0,1) }}</span><div><h3>{{ $link->name }}</h3><p>{{ $link->description }}</p></div><span>→</span></a>@empty<p class="muted">Belum ada tautan sistem yang dipublikasikan.</p>@endforelse</div>
-@include('public.partials.portals')
+<x-page-head title="Sistem Informasi" lead="Satu direktori untuk sistem kampus dan nasional. Semua tautan membuka situs lain."/>
+<div class="wrap section directory" data-directory>
+    <aside class="filters">
+        <label for="sys-q">Cari sistem</label><input id="sys-q" type="search" data-filter-text placeholder="Contoh: beasiswa">
+        <fieldset><legend>Kategori</legend><button type="button" data-filter="" aria-pressed="true">Semua</button>@foreach($groups->keys() as $k)<button type="button" data-filter="{{ $k }}" aria-pressed="false">{{ $k }}</button>@endforeach</fieldset>
+    </aside>
+    <div>
+        @foreach($groups as $category => $links)
+            <section data-group><h2>{{ $category }}</h2><ul class="dir-list">
+                @foreach($links as $l)
+                    <li data-item data-category="{{ $category }}" data-text="{{ Str::lower($l->name.' '.$l->description) }}">
+                        <a href="{{ $l->url }}" target="{{ $l->target }}" rel="noopener">
+                            @if($l->logo)<img src="{{ Storage::url($l->logo) }}" alt="" width="40" height="40" loading="lazy">@else<x-icon name="link"/>@endif
+                            <span><strong>{{ $l->name }}</strong><small>{{ $l->description }}</small><small class="host">{{ parse_url($l->url, PHP_URL_HOST) }}</small></span><x-icon name="external"/>
+                        </a>
+                    </li>
+                @endforeach
+            </ul></section>
+        @endforeach
+        <x-empty title="Sistem tidak ditemukan" data-filter-empty hidden/>
+    </div>
+</div>
 @endsection

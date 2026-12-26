@@ -1,25 +1,23 @@
 @extends('layouts.public')
-@section('title','Kontak')
+@section('title', 'Kontak')
 @section('content')
-<section class="public-page-head"><span>Hubungi Kami</span><h1>Kontak Direktorat</h1></section>
-<div class="contact-grid"><article><span>Alamat</span><p>{{ $settings['address'] ?: 'Alamat belum dipublikasikan.' }}</p></article><article><span>Email</span><p>@if($settings['contact_email'])<a href="mailto:{{ $settings['contact_email'] }}">{{ $settings['contact_email'] }}</a>@else Email belum dipublikasikan.@endif</p></article><article><span>Telepon</span><p>{{ $settings['contact_phone'] ?: 'Nomor telepon belum dipublikasikan.' }}</p></article></div>
-@if($settings['contact_email'])
-<form class="compose" data-no-loading data-compose="{{ $settings['contact_email'] }}">
-    <h2>Tulis pesan</h2>
-    <p>Pesan akan dibuka di aplikasi email Anda untuk dikirim.</p>
-    <label>Nama<input class="input" name="nama" required></label>
-    <label>Keperluan<select class="input" name="topik"><option>PKM</option><option>PPKO</option><option>P2MW</option><option>Pilmapres</option><option>Lainnya</option></select></label>
-    <label class="wide">Pesan<textarea class="input" name="pesan" rows="5" required></textarea></label>
-    <button class="btn btn-primary">Buka email</button>
-</form>
-@endif
-<section class="operator-contact">
-    <div>
-        <span class="directorate-eyebrow dark">Ruang pengelola</span>
-        <h2>Operator website</h2>
-        <p>Kelola berita, pantau program kemahasiswaan, unduh laporan, dan tanggapi pertanyaan mahasiswa melalui live chat.</p>
+<x-page-head title="Kontak" :lead="$site->isOpenNow() === null ? 'Hubungi Direktorat Kemahasiswaan.' : 'Layanan kantor saat ini: '.($site->isOpenNow() ? 'Buka' : 'Tutup').' (WITA).'"/>
+<div class="wrap section">
+    <ul class="contact-cards">
+        @foreach([['pin', 'Alamat', $site->address, $site->map_url, 'Buka peta'], ['mail', 'Email', $site->contact_email, $site->contact_email ? 'mailto:'.$site->contact_email : '', 'Tulis email'], ['phone', 'Telepon', $site->contact_phone, $site->contact_phone ? 'tel:'.preg_replace('/[^0-9+]/', '', $site->contact_phone) : '', 'Telepon'], ['clock', 'Jam layanan', $site->service_hours, '', '']] as [$icon, $label, $value, $href, $action])
+            @if($value)<li class="card"><x-icon :name="$icon"/><h2>{{ $label }}</h2><p>{{ $value }}</p><div class="actions"><button type="button" class="btn btn-ghost" data-copy="{{ $value }}">Salin</button>@if($href)<a class="btn btn-ghost" href="{{ $href }}">{{ $action }}</a>@endif</div></li>@endif
+        @endforeach
+        @unless($site->address || $site->contact_email || $site->contact_phone)<li class="card"><p>Alamat dan nomor kontak belum dipublikasikan. Gunakan formulir atau live chat.</p></li>@endunless
+    </ul>
+    <div class="split">
+        <section class="card"><h2>Kirim pesan</h2>@include('public.aspirations.form')</section>
+        <section>
+            <h2>Butuh jawaban cepat?</h2><button type="button" class="btn btn-primary" data-open="chat"><x-icon name="chat"/>Buka live chat</button>
+            @foreach($faqs as $f)<details class="accordion"><summary>{{ $f->question }}</summary><p>{{ $f->answer }}</p></details>@endforeach
+        </section>
     </div>
-    <a class="btn btn-primary" href="{{ route(auth()->user()?->isAdmin() ? 'operator.dashboard' : 'operator.login') }}">Portal Operator</a>
-    <small>Portal ini khusus untuk akun operator. Silakan hubungi Direktorat untuk memperoleh akses.</small>
-</section>
+    <div class="operator-card card"><x-icon name="lock"/><span><strong>Khusus operator</strong></span>
+        @auth<a class="btn btn-primary" href="{{ route('operator.dashboard') }}">Buka dashboard</a>@else<a class="btn btn-ghost" href="{{ route('operator.login') }}">Masuk</a>@endauth
+    </div>
+</div>
 @endsection

@@ -1,0 +1,5 @@
+@props(['url', 'title'])
+<div class="share">
+    <a class="btn btn-ghost" href="https://wa.me/?text={{ rawurlencode($title.' '.$url) }}" target="_blank" rel="noopener"><x-icon name="share"/>Bagikan ke WhatsApp</a>
+    <button type="button" class="btn btn-ghost" data-copy="{{ $url }}"><x-icon name="copy"/>Salin tautan</button>
+</div>

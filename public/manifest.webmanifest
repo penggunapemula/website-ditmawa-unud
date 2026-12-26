@@ -1,0 +1,15 @@
+{
+  "name": "Direktorat Kemahasiswaan Universitas Udayana",
+  "short_name": "Ditmawa Unud",
+  "description": "Layanan dan informasi kemahasiswaan Universitas Udayana.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#132A4F",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

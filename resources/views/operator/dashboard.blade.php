@@ -1,102 +1,19 @@
 @extends('layouts.app')
-@section('title','Dashboard CMS')
-@section('breadcrumb')
-<x-breadcrumb :items="[['label'=>'CMS Direktorat']]" />
-@endsection
+@section('title', 'Dashboard')
 @section('content')
-@php($metrics = [
-    ['label' => 'Berita terbit', 'value' => $counts['published_news'], 'note' => $counts['draft_news'].' draf menunggu', 'route' => route('operator.news.index'), 'tone' => 'blue'],
-    ['label' => 'Pengumuman aktif', 'value' => $counts['active_announcements'], 'note' => $counts['announcements'].' pengumuman tersimpan', 'route' => route('admin.announcements.index'), 'tone' => 'gold'],
-    ['label' => 'Agenda mendatang', 'value' => $counts['upcoming_agendas'], 'note' => $counts['agendas'].' agenda keseluruhan', 'route' => route('operator.cms.section', 'agenda'), 'tone' => 'blue'],
-    ['label' => 'Dokumen layanan', 'value' => $counts['documents'], 'note' => $counts['services'].' layanan tersedia', 'route' => route('operator.cms.section', 'dokumen'), 'tone' => 'gold'],
-])
-<section class="operator-welcome">
-    <div class="operator-welcome-copy">
-        <span class="operator-eyebrow">Direktorat Kemahasiswaan · Universitas Udayana</span>
-        <h1>Selamat datang, {{ auth()->user()->name }}</h1>
-        <p>Kelola informasi dan layanan kemahasiswaan dalam satu ruang kerja.</p>
-        <div class="operator-welcome-actions">
-            <a class="btn btn-primary" href="{{ route('operator.news.create') }}">Buat berita</a>
-            <a class="btn btn-light" href="{{ route('operator.reports.index') }}">Lihat analitik</a>
-        </div>
-    </div>
-    <div class="operator-welcome-aside" aria-label="Ringkasan publikasi">
-        <span class="operator-live-dot"></span>
-        <span class="operator-aside-label">Ruang pengelola aktif</span>
-        <strong>{{ $counts['published_news'] + $counts['active_announcements'] }}</strong>
-        <span>informasi dipublikasikan</span>
-        <a href="{{ route('home') }}">Lihat halaman publik <span aria-hidden="true">→</span></a>
-    </div>
+<section class="greet"><x-orbit/><div><h2>Halo, {{ Str::before(auth()->user()->name, ' ') }}</h2><p>{{ now('Asia/Makassar')->translatedFormat('l, d F Y') }} (WITA)</p></div>
+    <div class="actions"><a class="btn btn-amber" href="{{ route('operator.news.create') }}"><x-icon name="plus"/>Buat berita</a><a class="btn btn-glass" href="{{ route('home') }}">Lihat website</a></div></section>
+<section class="panel todo"><h2>Perlu ditindaklanjuti</h2>
+    @forelse($todo as [$label, $count, $url])<a href="{{ $url }}"><b>{{ $count }}</b><span>{{ $label }}</span><x-icon name="chevron-right"/></a>@empty<p class="muted">Tidak ada yang menunggu. Semua sudah ditangani.</p>@endforelse
 </section>
-
-<section class="operator-section" aria-labelledby="operator-overview-title">
-    <div class="operator-section-heading">
-        <div><span class="operator-eyebrow operator-eyebrow-dark">Ringkasan website</span><h2 id="operator-overview-title">Gambaran hari ini</h2></div>
-        <span class="operator-date">{{ now()->translatedFormat('l, d F Y') }}</span>
-    </div>
-    <div class="operator-metrics">
-        @foreach($metrics as $metric)
-            <a class="operator-metric operator-metric-{{ $metric['tone'] }}" href="{{ $metric['route'] }}">
-                <span>{{ $metric['label'] }}</span>
-                <strong>{{ number_format($metric['value']) }}</strong>
-                <small>{{ $metric['note'] }}</small>
-                <span class="operator-metric-arrow" aria-hidden="true">↗</span>
-            </a>
-        @endforeach
-    </div>
+<dl class="kpis">@foreach($figures as [$label, $value, $url])<a href="{{ $url }}" class="glass"><dt>{{ $label }}</dt><dd data-count="{{ $value }}">{{ $value }}</dd></a>@endforeach</dl>
+<section class="panel"><div class="section-head"><h2>Tren kemahasiswaan</h2><span class="chips">@foreach([1, 6, 12] as $m)<a href="?bulan={{ $m }}" @if($months === $m) aria-current="true" @endif>{{ $m }} bulan</a>@endforeach</span></div>
+    <div class="charts">@foreach($series as $name => $values)<x-chart :type="$months === 1 ? 'bar' : 'line'" :data="array_combine($labels, $values)" :title="$name"/>@endforeach</div>
 </section>
-
-<section class="operator-section" aria-labelledby="operator-shortcuts-title">
-    <div class="operator-section-heading">
-        <div><span class="operator-eyebrow operator-eyebrow-dark">Akses cepat</span><h2 id="operator-shortcuts-title">Apa yang ingin dikelola?</h2></div>
-    </div>
-    <div class="operator-shortcut-grid">
-        <a href="{{ route('operator.news.index') }}"><span class="operator-shortcut-mark">01</span><span><strong>Berita</strong><small>Tulis, sunting, dan terbitkan kabar terbaru</small></span><b aria-hidden="true">→</b></a>
-        <a href="{{ route('admin.announcements.index') }}"><span class="operator-shortcut-mark">02</span><span><strong>Pengumuman</strong><small>Atur informasi penting untuk mahasiswa</small></span><b aria-hidden="true">→</b></a>
-        <a href="{{ route('operator.schedule.index') }}"><span class="operator-shortcut-mark">03</span><span><strong>Jadwal program</strong><small>Kelola jadwal dan periode pendaftaran</small></span><b aria-hidden="true">→</b></a>
-        <a href="{{ route('live-chat.inbox') }}"><span class="operator-shortcut-mark">04</span><span><strong>Live chat</strong><small>Tanggapi pertanyaan dari pengunjung</small></span><b aria-hidden="true">→</b></a>
-    </div>
-</section>
-
-<div class="operator-dashboard-columns">
-    <section class="operator-panel">
-        <div class="operator-panel-heading"><div><span class="operator-eyebrow operator-eyebrow-dark">Konten terbaru</span><h2>Berita terbaru</h2></div><a href="{{ route('operator.news.index') }}">Semua berita <span aria-hidden="true">→</span></a></div>
-        <div class="operator-record-list">
-            @forelse($latestNews as $item)
-                <article>
-                    <span class="operator-record-mark" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                    <div><strong>{{ $item->title }}</strong><small>{{ $item->category?->name ?? 'Berita' }} · {{ $item->updated_at->translatedFormat('d M Y') }}</small></div>
-                    <span class="operator-status operator-status-{{ $item->status }}">{{ $item->status === 'published' ? 'Terbit' : ($item->status === 'draft' ? 'Draf' : 'Arsip') }}</span>
-                    <a class="operator-record-edit" href="{{ route('operator.news.edit', $item) }}">Sunting</a>
-                </article>
-            @empty
-                <p class="operator-empty">Belum ada berita. Mulai dengan membuat publikasi pertama.</p>
-            @endforelse
-        </div>
-    </section>
-    <section class="operator-panel">
-        <div class="operator-panel-heading"><div><span class="operator-eyebrow operator-eyebrow-dark">Selanjutnya</span><h2>Agenda mendatang</h2></div><a href="{{ route('operator.cms.section', 'agenda') }}">Kelola agenda <span aria-hidden="true">→</span></a></div>
-        <div class="operator-agenda-list">
-            @forelse($upcomingAgendas as $item)
-                <article>
-                    <time datetime="{{ $item->start_at->toDateString() }}"><strong>{{ $item->start_at->format('d') }}</strong><span>{{ $item->start_at->translatedFormat('M') }}</span></time>
-                    <div><strong>{{ $item->title }}</strong><small>{{ $item->start_at->translatedFormat('l, H:i') }} · {{ $item->location ?: 'Lokasi belum ditentukan' }}</small></div>
-                </article>
-            @empty
-                <p class="operator-empty">Belum ada agenda terjadwal.</p>
-            @endforelse
-        </div>
-    </section>
+<div class="split">
+    <section class="panel"><h2>Agenda terdekat</h2>@forelse($agendas as $a)<p class="row"><strong>{{ $a->title }}</strong><span>{{ $a->start_at->translatedFormat('d M H.i') }}</span></p>@empty<p class="muted">Belum ada agenda.</p>@endforelse</section>
+    <section class="panel"><h2>Berita terbaru</h2>@forelse($news as $n)<p class="row"><a href="{{ route('operator.news.edit', $n) }}">{{ $n->title }}</a><x-badge :tone="$n->status === 'published' ? 'success' : 'muted'">{{ $n->status === 'published' ? 'Terbit' : 'Draf' }}</x-badge></p>@empty<p class="muted">Belum ada berita.</p>@endforelse</section>
+    <section class="panel"><h2>Aktivitas terbaru</h2>@forelse($activities as $log)<p class="row"><span>{{ $log->description }}</span><small>{{ $log->created_at->diffForHumans() }}</small></p>@empty<p class="muted">Belum ada aktivitas.</p>@endforelse</section>
+    <section class="panel"><h2>Umpan balik halaman</h2>@forelse($feedback as $f)<p class="row"><span>{{ $f->path }}</span><span>{{ $f->yes }} dari {{ $f->total }} terbantu</span></p>@empty<p class="muted">Belum ada umpan balik.</p>@endforelse</section>
 </div>
-
-<section class="operator-panel operator-activity">
-    <div class="operator-panel-heading"><div><span class="operator-eyebrow operator-eyebrow-dark">Jejak kerja</span><h2>Aktivitas terbaru</h2></div></div>
-    <div class="operator-activity-list">
-        @forelse($activities as $activity)
-            <article><span class="operator-activity-dot" aria-hidden="true"></span><div><strong>{{ $activity->user?->name ?? 'Sistem' }}</strong><p>{{ $activity->description }}</p></div><time datetime="{{ $activity->created_at->toIso8601String() }}">{{ $activity->created_at->diffForHumans() }}</time></article>
-        @empty
-            <p class="operator-empty">Aktivitas akan muncul di sini saat konten mulai dikelola.</p>
-        @endforelse
-    </div>
-</section>
 @endsection

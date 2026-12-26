@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class WebsiteMenu extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = ['parent_id', 'label', 'url', 'route_name', 'sort_order', 'is_active', 'is_dropdown'];
 
     protected function casts(): array

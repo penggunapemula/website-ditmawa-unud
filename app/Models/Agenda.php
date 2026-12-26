@@ -5,9 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Agenda extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = ['title', 'slug', 'description', 'poster', 'location', 'start_at', 'end_at', 'registration_url', 'organizer', 'status', 'created_by'];
 
     protected function casts(): array

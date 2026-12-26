@@ -3,83 +3,40 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\StudentProfile;
 use App\Models\User;
+use App\Support\ActivityLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function show()
     {
-        return view(config('simak.mode') === 'simak' ? 'auth.simak-required' : 'auth.login');
+        return view('auth.operator-login');
     }
 
     public function login(Request $request)
     {
-        // Dalam mode SIMAK, hanya login operator lokal yang dibuka.
-        abort_if(config('simak.mode') === 'simak' && ! $request->routeIs('operator.login.attempt'), 404);
-
-        $credentials = $request->validate(['email' => ['required', 'string', 'max:255'], 'password' => ['required', 'string']]);
-
-        // Pembatasan percobaan masuk (per email + IP) untuk mencegah tebak kata sandi.
-        $throttleKey = Str::lower($credentials['email']).'|'.$request->ip();
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            throw ValidationException::withMessages(['email' => 'Terlalu banyak percobaan masuk. Coba lagi dalam '.RateLimiter::availableIn($throttleKey).' detik.']);
+        $data = $request->validate(['email' => ['required', 'email', 'max:255'], 'password' => ['required', 'string']]);
+        $key = 'masuk|'.Str::lower($data['email']).'|'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            throw ValidationException::withMessages(['email' => 'Terlalu banyak percobaan masuk. Coba lagi dalam '.RateLimiter::availableIn($key).' detik.']);
         }
-
-        $identity = $this->identity($credentials['email']);
-        $user = User::query()
-            ->where(array_key_first($identity), reset($identity))
-            ->where('is_active', true)
-            ->when($request->routeIs('operator.login.attempt'), fn ($q) => $q->where('role', 'admin'))
-            ->first();
-
-        if (! $user || ! $this->verifyPassword($user, $credentials['password'])) {
-            RateLimiter::hit($throttleKey, 60);
-            throw ValidationException::withMessages(['email' => 'NIM/email atau kata sandi salah, atau akun tidak aktif.']);
+        if (! Auth::attempt($data + ['role' => 'admin', 'is_active' => true], $request->boolean('remember'))) {
+            RateLimiter::hit($key, 60);
+            throw ValidationException::withMessages(['email' => 'Email atau kata sandi salah, atau akun tidak aktif.']);
         }
-        RateLimiter::clear($throttleKey);
-
-        Auth::login($user, $request->boolean('remember'));
+        RateLimiter::clear($key);
         $request->session()->regenerate();
+        $request->session()->put('last_seen', now()->timestamp);
+        ActivityLogger::log('auth.login', 'Masuk ke dashboard');
 
-        if (Auth::user()->isAdmin() && $request->routeIs('operator.login.attempt')) {
-            return redirect()->intended(route('operator.dashboard'));
-        }
-
-        return redirect()->intended(route(Auth::user()->role->dashboardRoute()));
-    }
-
-    /** Email dipakai apa adanya; selain itu dianggap NIM mahasiswa. Role tetap dibaca dari database. */
-    private function identity(string $value): array
-    {
-        if (str_contains($value, '@')) {
-            return ['email' => $value];
-        }
-
-        return ['id' => StudentProfile::where('nim', $value)->value('user_id') ?? 0];
-    }
-
-    private function verifyPassword(User $user, string $password): bool
-    {
-        $hash = $user->getAuthPassword();
-        $algorithm = password_get_info($hash)['algoName'] ?? 'unknown';
-
-        if (! in_array($algorithm, ['bcrypt', 'argon2i', 'argon2id'], true) || ! password_verify($password, $hash)) {
-            return false;
-        }
-
-        if (Hash::needsRehash($hash)) {
-            $user->forceFill(['password' => Hash::make($password)])->save();
-        }
-
-        return true;
+        return redirect()->intended(route('operator.dashboard'));
     }
 
     public function logout(Request $request)
@@ -88,11 +45,40 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        // Dalam mode SIMAK, sesi utama ada di SIMAK-NG: kembali ke portal.
-        if (config('simak.mode') === 'simak') {
-            return redirect()->away(config('simak.portal_url'));
+        return redirect()->route('operator.login')->with('status', 'Anda sudah keluar.');
+    }
+
+    public function forgot()
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function sendLink(Request $request)
+    {
+        $data = $request->validate(['email' => ['required', 'email']]);
+        if (User::where('email', $data['email'])->where('role', 'admin')->where('is_active', true)->exists()) {
+            Password::sendResetLink($data);
         }
 
-        return redirect()->route('operator.login');
+        // Jawaban sama agar keberadaan akun tidak bisa ditebak.
+        return back()->with('status', 'Bila email terdaftar sebagai operator, tautan atur ulang sudah dikirim dan berlaku 60 menit.');
+    }
+
+    public function reset(Request $request, string $token)
+    {
+        return view('auth.reset-password', ['token' => $token, 'email' => $request->query('email')]);
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $data = $request->validate(['token' => 'required', 'email' => 'required|email', 'password' => ['required', 'confirmed', PasswordRule::min(10)]]);
+        $status = Password::reset($data, function (User $user, string $password) {
+            $user->forceFill(['password' => $password, 'remember_token' => Str::random(60)])->save();
+        });
+        if ($status !== Password::PASSWORD_RESET) {
+            throw ValidationException::withMessages(['email' => 'Tautan tidak berlaku atau sudah kedaluwarsa. Minta tautan baru.']);
+        }
+
+        return redirect()->route('operator.login')->with('status', 'Kata sandi diperbarui. Silakan masuk.');
     }
 }

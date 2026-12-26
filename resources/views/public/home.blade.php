@@ -1,61 +1,126 @@
 @extends('layouts.public')
 @section('title', 'Beranda')
 @section('content')
-@php($banner = $banners->first())
-<section class="home-start">
-    <form action="{{ route('public.search') }}" role="search"><img src="{{ asset('images/rektorat.webp') }}" alt="Gedung Rektorat Universitas Udayana di Jimbaran" width="1290" height="1019" fetchpriority="high"><h1><label for="home-q">Apa yang Anda cari hari ini?</label></h1><div><input id="home-q" name="q" type="search" placeholder="Misalnya: beasiswa, PKM, jadwal" required><button>Cari</button></div></form>
-    <nav aria-label="Pintasan">
-        @foreach([['public.services', '#alur', 'Alur pendaftaran', 'Lihat tahapan dari awal'], ['public.services', '#program', 'Program', 'PKM, PPKO, P2MW, Pilmapres'], ['public.agenda', '', 'Agenda', 'Jadwal kegiatan'], ['public.documents', '', 'Dokumen', 'Panduan dan formulir']] as [$r, $hash, $name, $desc])
-            <a href="{{ route($r).$hash }}"><strong>{{ $name }}</strong><span>{{ $desc }}</span></a>
+<section class="hero" data-hero>
+    <img class="hero-photo" src="{{ asset('images/rektorat.webp') }}" srcset="{{ asset('images/rektorat-640.webp') }} 640w, {{ asset('images/rektorat-960.webp') }} 960w, {{ asset('images/rektorat.webp') }} 1290w" sizes="(max-width: 700px) 90vw, 100vw" alt="Gedung Rektorat Universitas Udayana" width="1290" height="1019" fetchpriority="high">
+    <div class="hero-orbit">
+        <x-orbit/>
+        @foreach([['scholarships.index', 'graduation', 'Beasiswa'], ['prestasi.public.index', 'trophy', 'Prestasi'], ['pkm.public.index', 'flask', 'PKM'], ['organizations.index', 'users', 'Ormawa']] as [$r, $icon, $label])
+            <a href="{{ route($r) }}" class="portal portal-{{ $loop->index }} glass-dark"><x-icon :name="$icon"/><span>{{ $label }}</span></a>
         @endforeach
-    </nav>
+    </div>
+    <div class="wrap hero-body">
+        <h1>Layanan kemahasiswaan Universitas Udayana</h1>
+        <p>{{ $site->site_description }}</p>
+        <form class="hero-search glass" action="{{ route('public.search') }}" role="search">
+            <x-icon name="search"/>
+            <label class="sr-only" for="hero-q">Cari informasi</label>
+            <input id="hero-q" name="q" placeholder="Cari beasiswa, pengumuman, dokumen" minlength="2" required>
+            <button class="btn btn-primary">Cari</button>
+        </form>
+        <p class="suggest">@foreach(['beasiswa', 'PKM', 'organisasi', 'akun'] as $word)<a href="{{ route('public.search', ['q' => $word]) }}">{{ $word }}</a>@endforeach</p>
+    </div>
 </section>
-@php($next = \App\Models\Competition::whereDate('open_at', '<=', today())->whereDate('close_at', '>=', today())->orderBy('close_at')->first())
-@if($next)
-<a class="deadline" href="{{ route('public.services') }}#program"><span>Pendaftaran dibuka</span><strong>{{ $next->name }} {{ $next->year }}</strong><em data-deadline="{{ $next->close_at->copy()->endOfDay()->toIso8601String() }}"></em></a>
+
+<nav class="quick wrap" aria-label="Pintasan layanan">
+    @foreach([['scholarships.index', 'graduation', 'Cari beasiswa', 'Jadwal, syarat, dan tenggat'], ['pkm.public.index', 'flask', 'Daftar PKM', 'Skema, periode, dan alur'], ['prestasi.public.index', 'trophy', 'Lihat prestasi', 'Capaian mahasiswa Udayana'], ['public.calendar', 'calendar', 'Lihat jadwal', 'Semua tenggat dan agenda']] as [$r, $icon, $title, $text])
+        <a href="{{ route($r) }}" class="glass" style="--i:{{ $loop->index }}"><x-icon :name="$icon"/><strong>{{ $title }}</strong><span>{{ $text }}</span></a>
+    @endforeach
+</nav>
+
+@if($banners->isNotEmpty())
+<section class="wrap banners" aria-label="Sorotan" data-scroller>
+    @foreach($banners as $banner)
+        <article @class(['banner', 'has-image' => $banner->image])>
+            @if($banner->image)<img src="{{ Storage::url($banner->image) }}" alt="" loading="lazy" width="1200" height="400">@endif
+            <div><h2>{{ $banner->title }}</h2>@if($banner->subtitle)<p>{{ $banner->subtitle }}</p>@endif
+            @if($banner->button_url)<a class="btn btn-amber" href="{{ $banner->button_url }}">{{ $banner->button_text ?: 'Buka informasi' }}</a>@endif</div>
+        </article>
+    @endforeach
+</section>
 @endif
-<section class="directorate-section">
-    <div class="directorate-section-head"><div><span>Kabar Terbaru</span><h2>Berita Kemahasiswaan</h2></div><a class="text-link" href="{{ route('public.news.index') }}">Semua Berita →</a></div>
-    @if($featuredNews || $news->isNotEmpty())
-        <div class="news-grid">
-            @foreach($featuredNews ? collect([$featuredNews])->merge($news)->take(3) : $news->take(3) as $item)
-                @php($itemUrl = route('public.news.show', $item))
-                <article class="@if($loop->first) news-featured @endif">
-                    @if($item->thumbnail)<img src="{{ asset('storage/'.$item->thumbnail) }}" alt="{{ $item->title }}">@endif
-                    <div><span>{{ $item->category?->name ?? 'Informasi' }} · {{ optional($item->published_at)->translatedFormat('d M Y') }}</span><h3><a href="{{ $itemUrl }}">{{ $item->title }}</a></h3><p>{{ $item->excerpt }}</p><button type="button" class="reading-save" data-reading-list-item="news-{{ $item->id }}" data-reading-list-title="{{ $item->title }}" data-reading-list-url="{{ $itemUrl }}" aria-pressed="false">Simpan untuk nanti</button></div>
-                </article>
-            @endforeach
+
+@if($open->isNotEmpty() || $openScholarships->isNotEmpty())
+<section class="wrap open-now" aria-labelledby="open-title">
+    <h2 id="open-title">Pendaftaran yang sedang dibuka</h2>
+    <ul>
+        @foreach($openScholarships as $s)
+            <li><a href="{{ route('scholarships.show', $s->slug) }}">{{ $s->name }}</a><span class="countdown" data-countdown="{{ $s->close_at->endOfDay()->toIso8601String() }}">Ditutup {{ $s->close_at->translatedFormat('d F Y') }}</span></li>
+        @endforeach
+        @foreach($open as $c)
+            <li><a href="{{ $c->registration_url ?: route('public.services').'#jadwal' }}">{{ $c->name }} {{ $c->year }}</a><span class="countdown" data-countdown="{{ $c->close_at->endOfDay()->toIso8601String() }}">Ditutup {{ $c->close_at->translatedFormat('d F Y') }}</span></li>
+        @endforeach
+    </ul>
+</section>
+@endif
+
+<section class="wrap intro reveal">
+    <h2>Tentang Direktorat</h2>
+    <div><p class="lead">{{ $site->profile_description }}</p><a href="{{ route('directorate.profile') }}">Baca profil Direktorat</a></div>
+</section>
+
+<section class="wrap editorial reveal" aria-labelledby="news-title">
+    <div class="section-head"><h2 id="news-title">Berita</h2><a href="{{ route('public.news.index') }}">Semua berita</a></div>
+    @if($featured)
+        <div class="editorial-grid">
+            @include('public.news.lead', ['item' => $featured])
+            <ul class="news-list">@foreach($news as $item)<li>@include('public.news.row', ['item' => $item])</li>@endforeach</ul>
         </div>
     @else
-        <x-empty-state title="Belum ada berita" message="Berita yang dipublikasikan Operator akan tampil di sini." />
+        <x-empty title="Belum ada berita" text="Berita yang diterbitkan operator tampil di sini."/>
     @endif
 </section>
 
-<div class="home-duo">
-<section class="directorate-section">
-    <div class="directorate-section-head"><div><span>Pengumuman</span><h2>Papan Informasi</h2></div><a class="text-link" href="{{ route('public.announcements') }}">Semua Pengumuman →</a></div>
-    <div class="announcement-board">
-        @forelse($announcements->take(3) as $announcement)
-            @php($announcementUrl = route('public.announcements.show', $announcement))
-            <article class="@if($announcement->priority === 'urgent') is-important @endif">
-                <time>{{ optional($announcement->published_at)->translatedFormat('d M') }}</time>
-                <div><span>{{ $announcement->category }}</span><h3><a href="{{ $announcementUrl }}">{{ $announcement->title }}</a></h3><p>{{ \Illuminate\Support\Str::limit($announcement->excerpt ?: strip_tags($announcement->body), 130) }}</p><a class="text-link" href="{{ $announcementUrl }}">Baca pengumuman →</a><br><button type="button" class="reading-save" data-reading-list-item="announcement-{{ $announcement->id }}" data-reading-list-title="{{ $announcement->title }}" data-reading-list-url="{{ $announcementUrl }}" aria-pressed="false">Simpan untuk nanti</button></div>
-            </article>
-        @empty
-            <p class="muted">Belum ada pengumuman aktif.</p>
-        @endforelse
+<section class="wrap split reveal">
+    <div>
+        <div class="section-head"><h2>Pengumuman</h2><a href="{{ route('public.announcements') }}">Semua pengumuman</a></div>
+        <ul class="notice-list">
+            @forelse($announcements as $a)
+                <li @class(['is-important' => $a->priority === 'penting'])><time>{{ $a->published_at?->translatedFormat('d M Y') }}</time><a href="{{ route('public.announcements.show', $a) }}">{{ $a->title }}</a></li>
+            @empty<li class="muted">Belum ada pengumuman aktif.</li>@endforelse
+        </ul>
+    </div>
+    <div>
+        <div class="section-head"><h2>Agenda terdekat</h2><a href="{{ route('public.agenda') }}">Semua agenda</a></div>
+        <ol class="timeline">
+            @forelse($agendas as $a)
+                <li><time datetime="{{ $a->start_at->toIso8601String() }}">{{ $a->start_at->translatedFormat('d M, H.i') }} WITA</time><strong>{{ $a->title }}</strong><span>{{ $a->location }}</span></li>
+            @empty<li class="muted">Belum ada agenda mendatang.</li>@endforelse
+        </ol>
     </div>
 </section>
 
-<section class="directorate-section">
-    <div class="directorate-section-head"><div><span>Agenda</span><h2>Kegiatan Mendatang</h2></div><a class="text-link" href="{{ route('public.agenda') }}">Semua Agenda →</a></div>
-    <div class="agenda-grid">
-        @forelse($agendas->take(3) as $agenda)
-            <article><time><strong>{{ $agenda->start_at->format('d') }}</strong><span>{{ $agenda->start_at->translatedFormat('M Y') }}</span></time><div><h3>{{ $agenda->title }}</h3><p>{{ $agenda->location ?: 'Lokasi belum ditentukan' }}</p></div></article>
-        @empty
-            <p class="muted">Belum ada agenda mendatang.</p>
-        @endforelse
+<section class="numbers reveal" aria-labelledby="stats-title">
+    <x-orbit/>
+    <div class="wrap">
+        <div class="section-head"><h2 id="stats-title">Angka kemahasiswaan</h2><a href="{{ route('statistics') }}">Buka statistik</a></div>
+        <dl>
+            @foreach($stats as $metric)
+                <div class="glass-dark"><dt>{{ $metric['label'] }}</dt><dd data-count="{{ $metric['total'] }}">{{ $metric['total'] }}</dd>@if($metric['sample'])<x-sample/>@else<small>Sumber: database website, {{ now()->translatedFormat('d M Y') }}</small>@endif</div>
+            @endforeach
+        </dl>
     </div>
 </section>
-</div>
+
+@if($achievements->isNotEmpty())
+<section class="wrap reveal">
+    <div class="section-head"><h2>Prestasi terbaru</h2><a href="{{ route('prestasi.public.index') }}">Semua prestasi</a></div>
+    <div class="mosaic">@foreach($achievements as $item)@include('public.achievements.tile', ['item' => $item])@endforeach</div>
+</section>
+@endif
+
+@php($photos = $galleries->flatMap->images->take(12))
+@if($photos->isNotEmpty())
+<section class="reveal">
+    <div class="wrap section-head"><h2>Galeri kegiatan</h2><a href="{{ route('public.gallery') }}">Semua album</a></div>
+    <div class="strip" data-drag-scroll tabindex="0" aria-label="Geser untuk melihat foto">
+        @foreach($photos as $photo)<a href="{{ Storage::url($photo->image_path) }}" data-lightbox="home" data-caption="{{ $photo->caption }}"><img src="{{ Storage::url($photo->image_path) }}" alt="{{ $photo->caption ?: 'Foto kegiatan' }}" loading="lazy" width="320" height="220"></a>@endforeach
+    </div>
+</section>
+@endif
+
+<section class="wrap systems-mini reveal">
+    <div class="section-head"><h2>Sistem informasi utama</h2><a href="{{ route('public.systems') }}">Semua sistem</a></div>
+    <ul>@foreach($links as $link)<li><a href="{{ $link->url }}" target="_blank" rel="noopener"><strong>{{ $link->name }}</strong><span>{{ $link->description }}</span><x-icon name="external"/></a></li>@endforeach</ul>
+</section>
 @endsection

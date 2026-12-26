@@ -3,27 +3,18 @@
 namespace App\Modules\PKM\Models;
 
 use App\Models\AcademicYear;
-use Database\Factories\PkmPeriodFactory;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PkmPeriod extends Model
 {
-    use HasFactory;
-
     protected $fillable = ['academic_year_id', 'name', 'open_at', 'close_at', 'is_active'];
 
     protected function casts(): array
     {
         return ['open_at' => 'datetime', 'close_at' => 'datetime', 'is_active' => 'boolean'];
-    }
-
-    protected static function newFactory(): PkmPeriodFactory
-    {
-        return PkmPeriodFactory::new();
     }
 
     public function academicYear(): BelongsTo

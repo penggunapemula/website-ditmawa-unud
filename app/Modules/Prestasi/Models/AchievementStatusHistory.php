@@ -2,8 +2,8 @@
 
 namespace App\Modules\Prestasi\Models;
 
-use App\Modules\Prestasi\Enums\AchievementStatus;
 use App\Models\User;
+use App\Modules\Prestasi\Enums\AchievementStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 

@@ -2,118 +2,66 @@
 
 namespace App\Support;
 
-use App\Enums\UserRole;
-use App\Models\User;
-use App\Modules\Chat\Models\GuidanceSession;
+use App\Models\Aspiration;
+use Illuminate\Support\Facades\DB;
 
-/** Menu sidebar per role. Satu sumber agar tampilan dan hak akses konsisten. */
+/** Satu-satunya sumber menu operator (sidebar dan navigasi bawah). Setiap tujuan hanya muncul sekali. */
 class Navigation
 {
-    /**
-     * @return array<int,array{label:string,items:array<int,array{label:string,route:string,icon:string,match:string,badge?:int}>}>
-     */
-    public function for(User $user): array
+    public static function url(string $key): string
     {
-        $item = fn (string $label, string $route, string $icon, ?string $match = null, ?int $badge = null) => array_filter([
-            'label' => $label, 'route' => $route, 'icon' => $icon, 'match' => $match ?? $route, 'badge' => $badge,
-        ], fn ($v) => $v !== null);
-
-        $competitions = $item('Kompetisi', 'competitions.index', 'trophy', 'competitions.*');
-        $chat = $item('Chat & Bimbingan', 'chat.index', 'chat', 'chat.*');
-        $activity = $item('Riwayat Aktivitas', 'activity.index', 'clock');
-
-        return match ($user->role) {
-            UserRole::Mahasiswa => [
-                ['label' => 'Utama', 'items' => [$item('Dashboard', 'dashboard.mahasiswa', 'home', 'dashboard.*')]],
-                ['label' => 'Layanan', 'items' => [
-                    $competitions,
-                    $item('Prestasi Saya', 'prestasi.mahasiswa.index', 'trophy', 'prestasi.mahasiswa.*'),
-                    $item('PKM Saya', 'pkm.mahasiswa.index', 'flask', 'pkm.mahasiswa.*'),
-                    $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
-                ]],
-                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*'), $item('Pusat Dokumen', 'documents.index', 'folder'), $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
-                ['label' => 'Informasi Publik', 'items' => [
-                    $item('Galeri Prestasi', 'prestasi.public.index', 'image'),
-                    $item('Informasi PKM', 'pkm.public.index', 'megaphone'),
-                ]],
-            ],
-            UserRole::Dosen => [
-                ['label' => 'Utama', 'items' => [$item('Dashboard', 'dashboard.dosen', 'home', 'dashboard.*')]],
-                ['label' => 'Persetujuan', 'items' => [
-                    $item('Verifikasi Prestasi', 'prestasi.dosen.index', 'trophy', 'prestasi.dosen.*'),
-                    $item('Bimbingan PKM', 'pkm.dosen.supervision', 'flask', 'pkm.dosen.*'),
-                    $item('Review Proposal PKM', 'pkm.dosen.reviewer.index', 'badge-check', 'pkm.dosen.reviewer.*'),
-                    $item('Review Kompetisi', 'competitions.reviews', 'badge-check', 'competitions.*'),
-                    $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
-                ]],
-                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $item('Jadwal Bimbingan', 'guidance.index', 'calendar', 'guidance.*', $this->guidancePending($user)), $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
-            ],
-            UserRole::Admin => [
-                ['label' => 'Utama', 'items' => [$item('Dashboard', 'operator.dashboard', 'home', 'operator.dashboard')]],
-                ['label' => 'Konten website', 'items' => [
-                    $item('Jadwal Pendaftaran', 'operator.schedule.index', 'calendar', 'operator.schedule.*'),
-                    $item('Berita', 'operator.news.index', 'megaphone', 'operator.news.*'),
-                    $item('Pengumuman', 'admin.announcements.index', 'megaphone', 'admin.announcements.*'),
-                    $item('Laporan', 'operator.reports.index', 'chart', 'operator.reports.*'),
-                    $item('Live Chat', 'live-chat.inbox', 'chat'),
-                    $item('Pengaturan', 'operator.settings', 'layers')]],
-                ['label' => 'Verifikasi', 'items' => [
-                    $competitions,
-                    $item('Verifikasi Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),
-                    $item('Verifikasi PKM', 'pkm.admin.index', 'flask', 'pkm.admin.index|pkm.admin.show'),
-                    $item('Pembinaan & Monev PKM', 'pkm.monitoring.index', 'chart', 'pkm.monitoring.*'),
-                    $item('Skema PKM', 'pkm.admin.scheme.index', 'layers', 'pkm.admin.scheme.*'),
-                    $item('Periode PKM', 'pkm.admin.period.index', 'calendar', 'pkm.admin.period.*'),
-                ]],
-                ['label' => 'Pengelolaan', 'items' => [
-                    $item('CMS Direktorat', 'operator.dashboard', 'layout', 'operator.*'),
-                    $item('Berita Publik', 'operator.news.index', 'newspaper', 'operator.news.*'),
-                    $item('Pengumuman', 'admin.announcements.index', 'megaphone', 'admin.announcements.*'),
-                    $item('Pengaturan Website', 'operator.settings', 'sliders', 'operator.settings'),
-                    $item('Pengguna & Hak Akses', 'admin.users.index', 'users', 'admin.users.*'),
-                    $item('Laporan', 'operator.reports.index', 'chart', 'operator.reports.*'),
-                ]],
-                ['label' => 'Komunikasi & Arsip', 'items' => [$chat, $activity, $item('Tentang & Organisasi', 'directorate.about', 'users')]],
-            ],
+        return match ($key) {
+            'berita' => route('operator.news.index'),
+            'pengumuman' => route('admin.announcements.index'),
+            'jadwal' => route('operator.schedule.index'),
+            'prestasi' => route('prestasi.admin.index'),
+            'pkm-skema' => route('pkm.admin.scheme.index'),
+            'pkm-periode' => route('pkm.admin.period.index'),
+            default => route('operator.cms.section', $key),
         };
     }
 
-    /**
-     * Empat tujuan utama untuk bilah navigasi bawah (mobile).
-     *
-     * @return array<int,array<string,mixed>>
-     */
-    public function primary(User $user): array
+    /** @return array<string,array<int,array{label:string,url:string,icon:string,badge:int}>> */
+    public static function groups(): array
     {
-        $item = fn (string $label, string $short, string $route, string $icon, string $match) => compact('label', 'short', 'route', 'icon', 'match');
+        $item = fn (string $label, string $url, string $icon, int $badge = 0) => compact('label', 'url', 'icon', 'badge');
+        $cms = fn (string $label, string $key, string $icon) => $item($label, self::url($key), $icon);
 
-        return match ($user->role) {
-            UserRole::Mahasiswa => [
-                $item('Dashboard', 'Beranda', 'dashboard.mahasiswa', 'home', 'dashboard.*'),
-                $item('Prestasi Saya', 'Prestasi', 'prestasi.mahasiswa.index', 'trophy', 'prestasi.mahasiswa.*'),
-                $item('PKM Saya', 'PKM', 'pkm.mahasiswa.index', 'flask', 'pkm.mahasiswa.*'),
-                $item('Chat & Bimbingan', 'Chat', 'chat.index', 'chat', 'chat.*|guidance.*'),
+        return [
+            'Ringkasan' => [$item('Dashboard', route('operator.dashboard'), 'home')],
+            'Publikasi' => [
+                $cms('Berita', 'berita', 'newspaper'), $cms('Pengumuman', 'pengumuman', 'megaphone'), $cms('Agenda', 'agenda', 'calendar'),
+                $cms('Galeri', 'galeri', 'image'), $cms('Dokumen', 'dokumen', 'folder'), $cms('Tanya Jawab', 'faq', 'help'),
+                $cms('Banner', 'banner', 'layout'), $cms('Cerita Mahasiswa', 'cerita', 'star'), $cms('Panduan Mahasiswa Baru', 'panduan', 'compass'),
             ],
-            UserRole::Dosen => [
-                $item('Dashboard', 'Beranda', 'dashboard.dosen', 'home', 'dashboard.*'),
-                $item('Verifikasi Prestasi', 'Prestasi', 'prestasi.dosen.index', 'trophy', 'prestasi.dosen.*'),
-                $item('Bimbingan PKM', 'PKM', 'pkm.dosen.supervision', 'flask', 'pkm.dosen.*'),
-                $item('Chat & Bimbingan', 'Chat', 'chat.index', 'chat', 'chat.*|guidance.*') + array_filter(['badge' => $this->guidancePending($user)]),
+            'Layanan' => [
+                $cms('Katalog Layanan', 'layanan', 'layers'), $cms('Beasiswa', 'beasiswa', 'graduation'), $cms('Ormawa dan UKM', 'ormawa', 'users'),
+                $cms('Alur Pendaftaran', 'alur', 'flow'), $cms('Sistem Informasi', 'tautan', 'link'), $cms('Jadwal Pendaftaran', 'jadwal', 'clock'),
             ],
-            UserRole::Admin => [
-                $item('Dashboard', 'Beranda', 'operator.dashboard', 'home', 'operator.dashboard'),
-                $item('Verifikasi Prestasi', 'Prestasi', 'prestasi.admin.index', 'trophy', 'prestasi.admin.*'),
-                $item('Verifikasi PKM', 'PKM', 'pkm.admin.index', 'flask', 'pkm.admin.*'),
-                $item('Laporan', 'Laporan', 'operator.reports.index', 'chart', 'operator.reports.*'),
+            'Kemahasiswaan' => [
+                $cms('Data Prestasi', 'prestasi', 'trophy'),
+                $item('Proposal PKM', route('pkm.admin.index'), 'flask'),
+                $item('Monev PKM', route('pkm.monitoring.index'), 'check-circle'),
+                $cms('Skema PKM', 'pkm-skema', 'filter'), $cms('Periode PKM', 'pkm-periode', 'calendar'),
             ],
-        };
+            'Laporan' => [$item('Statistik dan Cetak Laporan', route('operator.reports.index'), 'chart')],
+            'Komunikasi' => [
+                $item('Live Chat', route('live-chat.inbox'), 'chat', self::waitingChats()),
+                $item('Aspirasi dan Pengaduan', route('operator.aspirations.index'), 'inbox', Aspiration::where('status', 'Baru')->count()),
+            ],
+            'Website' => [
+                $item('Profil Direktorat', route('operator.profile-direktorat'), 'shield'), $cms('Struktur Organisasi', 'organisasi', 'users'),
+                $cms('Menu Website', 'menu', 'menu'), $item('Pustaka Media', route('operator.media.index'), 'image'),
+                $item('Log Aktivitas', route('operator.logs'), 'clock'), $item('Sampah', route('operator.trash.index'), 'trash'),
+                $item('Cadangan Data', route('operator.backup.index'), 'download'), $item('Pengaturan', route('operator.settings'), 'sliders'),
+            ],
+            'Akun' => [$item('Profil Saya', route('operator.account'), 'user'), $item('Lihat Website', route('home'), 'eye')],
+        ];
     }
 
-    /** Permintaan bimbingan yang menunggu keputusan dosen. */
-    private function guidancePending(User $user): ?int
+    public static function waitingChats(): int
     {
-        $n = GuidanceSession::where('lecturer_id', $user->id)->where('status', 'requested')->count();
-
-        return $n > 0 ? $n : null;
+        return DB::table('live_chats as c')->where('mode', 'operator')
+            ->whereRaw("(select sender from live_chat_messages m where m.live_chat_id = c.id order by m.id desc limit 1) = 'user'")->count();
     }
 }

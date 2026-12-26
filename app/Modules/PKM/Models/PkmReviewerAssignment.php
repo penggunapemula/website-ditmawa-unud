@@ -10,11 +10,17 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class PkmReviewerAssignment extends Model
 {
     public const STATUS_PENDING_CONFLICT = 'pending_conflict';
+
     public const STATUS_ASSIGNED = 'assigned';
+
     public const STATUS_CONFLICTED = 'conflicted';
+
     public const STATUS_COMPLETED = 'completed';
+
     public const CONFLICT_UNDECLARED = 'undeclared';
+
     public const CONFLICT_NONE = 'none';
+
     public const CONFLICT_PRESENT = 'conflict';
 
     protected $fillable = [

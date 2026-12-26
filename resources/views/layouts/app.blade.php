@@ -1,33 +1,46 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#132a4f">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — Profil Direktorat Universitas Udayana</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @stack('head')
-</head>
-<body data-page="@yield('page', '')" @class(['is-embedded' => config('simak.embedded.enabled')])>
-<div class="ambient" aria-hidden="true"></div>
-<div class="shell" id="shell">
-    <x-sidebar />
-    <div class="sidebar-scrim" data-nav-close></div>
-    <div class="main">
-        <x-topbar />
-        <main class="content" id="content">
-            @yield('breadcrumb')
-            <x-alert />
-            @if(auth()->user()?->isAdmin())<div class="operator-shortcuts"><a class="btn btn-primary" href="{{ route('operator.reports.index') }}">Laporan &amp; analitik</a><a class="btn btn-secondary" href="{{ route('live-chat.inbox') }}">Inbox live chat</a></div>@endif
+<head>@include('layouts.head')<meta name="robots" content="noindex"></head>
+<body class="operator">
+@php($groups = \App\Support\Navigation::groups())
+@php($current = url()->current())
+{{-- Item aktif adalah URL menu terpanjang yang menjadi awalan alamat saat ini, sehingga hanya satu. --}}
+@php($activeUrl = collect($groups)->flatten(1)->pluck('url')->reject(fn ($u) => rtrim($u, '/') === url('/'))->filter(fn ($u) => $current === $u || str_starts_with($current, $u.'/'))->sortByDesc(fn ($u) => strlen($u))->first())
+<a class="skip" href="#isi">Langsung ke isi</a>
+<div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu operator">
+        <div class="sidebar-head"><x-brand/><button type="button" class="icon-btn" data-sidebar-compact aria-label="Ringkas atau lebarkan menu"><x-icon name="chevron-left"/></button></div>
+        <label class="sr-only" for="menu-q">Cari menu</label><input id="menu-q" type="search" placeholder="Cari menu" data-menu-search>
+        <nav>
+            @foreach($groups as $group => $items)
+                <details data-group="{{ $group }}" open><summary>{{ $group }}<x-icon name="chevron-down"/></summary>
+                    @foreach($items as $item)
+                        <a href="{{ $item['url'] }}" title="{{ $item['label'] }}" data-menu-item @if($item['url'] === $activeUrl) aria-current="page" @endif><x-icon :name="$item['icon']"/><span>{{ $item['label'] }}</span>@if($item['badge'])<b class="count">{{ $item['badge'] }}</b>@endif</a>
+                    @endforeach
+                    @if($group === 'Akun')<form method="post" action="{{ route('logout') }}">@csrf<button title="Keluar"><x-icon name="logout"/><span>Keluar</span></button></form>@endif
+                </details>
+            @endforeach
+        </nav>
+    </aside>
+    <div class="scrim" data-sidebar-close></div>
+    <div class="workspace">
+        <header class="topbar glass"><button type="button" class="icon-btn" data-sidebar-open aria-label="Buka menu"><x-icon name="menu"/></button><h1>@yield('title')</h1><span class="muted">{{ auth()->user()->name }}</span></header>
+        <main id="isi">
+            @if($errors->any())<div class="note note-error" role="alert"><strong>Periksa isian berikut.</strong> {{ $errors->first() }}</div>@endif
             @yield('content')
         </main>
-        <footer class="app-foot"><span><strong>Profil Direktorat Universitas Udayana</strong></span><span>Copyright &copy; {{ now()->year }} All rights reserved.</span></footer>
     </div>
-    <x-bottom-nav />
+    <nav class="dock glass" aria-label="Pintasan">
+        @foreach([$groups['Ringkasan'][0], $groups['Publikasi'][0], $groups['Komunikasi'][0], $groups['Komunikasi'][1]] as $item)
+            <a href="{{ $item['url'] }}" @if($item['url'] === $activeUrl) aria-current="page" @endif><x-icon :name="$item['icon']"/>{{ Str::before($item['label'], ' dan ') }}</a>
+        @endforeach
+        <button type="button" data-sidebar-open><x-icon name="menu"/>Menu</button>
+    </nav>
 </div>
-@stack('scripts')
-@include('live-chat.widget')
+<dialog class="modal" id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">Konfirmasi</h2><p data-confirm-text></p><div class="actions"><button type="button" class="btn btn-ghost" data-close>Batal</button><button type="button" class="btn btn-danger" data-confirm-yes>Ya, lanjutkan</button></div></dialog>
+<div class="toasts" aria-live="polite" data-toasts>
+    @if(session('success'))<p class="toast">{{ session('success') }}</p>@endif
+    @if(session('error'))<p class="toast is-error">{{ session('error') }}</p>@endif
+</div>
 </body>
 </html>

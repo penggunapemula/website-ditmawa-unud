@@ -2,48 +2,105 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\LiveChatController;
-use App\Http\Controllers\Public\DirectoratePublicController;
+use App\Http\Controllers\Operator\BackupController;
+use App\Http\Controllers\Operator\DashboardController;
+use App\Http\Controllers\Operator\ImportController;
+use App\Http\Controllers\Operator\ReportController;
+use App\Http\Controllers\Operator\ResourceController;
+use App\Http\Controllers\Operator\SettingsController;
+use App\Http\Controllers\Operator\ToolsController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DirectoratePublicController::class, 'home'])->name('home');
-Route::prefix('direktorat')->name('directorate.')->group(function () {
-    Route::get('/tentang', [DirectoratePublicController::class, 'about'])->name('about');
-    Route::get('/profil', fn () => redirect()->route('directorate.about'))->name('profile');
-    Route::get('/struktur-organisasi', fn () => redirect()->to(route('directorate.about').'#organisasi'))->name('organization');
-    Route::get('/visi-misi', [DirectoratePublicController::class, 'vision'])->name('vision');
-});
-// Sesi masuk operator
-Route::middleware('guest')->group(function () {
-    Route::get('/operator/masuk', fn () => response()->view('auth.operator-login')
-        ->header('Cache-Control', 'no-store, private, max-age=0')
-        ->header('Pragma', 'no-cache'))->name('operator.login');
-    Route::post('/operator/masuk', [AuthController::class, 'login'])->name('operator.login.attempt');
-});
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::get('/berita', [DirectoratePublicController::class, 'news'])->name('public.news.index');
-Route::get('/berita/{news}', [DirectoratePublicController::class, 'newsShow'])->name('public.news.show');
-Route::get('/pengumuman', [DirectoratePublicController::class, 'announcements'])->name('public.announcements');
-Route::get('/pengumuman/{announcement}', [DirectoratePublicController::class, 'announcementShow'])->name('public.announcements.show');
-Route::get('/agenda', [DirectoratePublicController::class, 'agenda'])->name('public.agenda');
-Route::get('/layanan', [DirectoratePublicController::class, 'services'])->name('public.services');
-Route::get('/layanan/ekspor/{format}', [DirectoratePublicController::class, 'programExport'])->whereIn('format', ['csv', 'pdf'])->name('public.programs.export');
-Route::redirect('/ruang-mahasiswa', '/layanan');
-Route::get('/sistem-informasi', [DirectoratePublicController::class, 'systems'])->name('public.systems');
-Route::get('/galeri', [DirectoratePublicController::class, 'gallery'])->name('public.gallery');
-Route::get('/dokumen', [DirectoratePublicController::class, 'documents'])->name('public.documents');
-Route::get('/dokumen/{document}/unduh', [DirectoratePublicController::class, 'documentDownload'])->name('public.documents.download');
-Route::get('/faq', [DirectoratePublicController::class, 'faq'])->name('public.faq');
-Route::get('/kontak', [DirectoratePublicController::class, 'contact'])->name('public.contact');
-Route::get('/pencarian', [DirectoratePublicController::class, 'search'])->name('public.search');
+require __DIR__.'/public.php';
 
-// Live chat (AI dan operator)
-Route::controller(LiveChatController::class)->prefix('live-chat')->name('live-chat.')->group(function () {
-    Route::get('/pesan', 'messages')->middleware('throttle:60,1,lc-poll')->name('messages');
-    Route::post('/pesan', 'send')->middleware('throttle:10,1,lc-send')->name('send');
-    Route::get('/operator', 'inbox')->middleware('auth')->name('inbox');
-    Route::get('/operator/percakapan', 'operatorChats')->middleware('auth')->name('operator.chats');
-    Route::get('/operator/{chat}/pesan', 'operatorMessages')->middleware('auth')->whereNumber('chat')->name('operator.messages');
-    Route::post('/operator/{chat}', 'reply')->middleware('auth')->whereNumber('chat')->name('reply');
+Route::post('live-chat/pesan', [LiveChatController::class, 'send'])->middleware('throttle:20,1')->name('live-chat.send');
+Route::get('live-chat/pesan', [LiveChatController::class, 'messages'])->name('live-chat.messages');
+
+Route::middleware('guest')->controller(AuthController::class)->group(function () {
+    Route::get('operator/masuk', 'show')->name('operator.login');
+    Route::post('operator/masuk', 'login')->name('operator.login.attempt');
+    Route::get('operator/lupa-sandi', 'forgot')->name('password.request');
+    Route::post('operator/lupa-sandi', 'sendLink')->middleware('throttle:5,10')->name('password.email');
+    Route::get('operator/atur-ulang/{token}', 'reset')->name('password.reset');
+    Route::post('operator/atur-ulang', 'updatePassword')->middleware('throttle:5,10')->name('password.update');
 });
 
-require __DIR__.'/modules/operator.php';
+Route::post('logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'operator', 'idle'])->group(function () {
+    Route::get('live-chat/operator', [LiveChatController::class, 'inbox'])->name('live-chat.inbox');
+    Route::get('live-chat/operator/percakapan', [LiveChatController::class, 'operatorChats'])->name('live-chat.operator.chats');
+    Route::get('live-chat/operator/{chat}/pesan', [LiveChatController::class, 'operatorMessages'])->whereNumber('chat')->name('live-chat.operator.messages');
+    Route::post('live-chat/operator/{chat}', [LiveChatController::class, 'reply'])->whereNumber('chat')->name('live-chat.reply');
+
+    // Berita dan pengumuman mempertahankan nama rute lama.
+    foreach ([
+        ['operator/berita', 'operator.news', 'berita', 'news', 'tambah', 'ubah'],
+        ['admin/pengumuman', 'admin.announcements', 'pengumuman', 'announcement', 'create', 'edit'],
+    ] as [$uri, $name, $resource, $param, $create, $edit]) {
+        Route::controller(ResourceController::class)->prefix($uri)->name("$name.")->group(function () use ($resource, $param, $create, $edit) {
+            Route::get('/', 'index')->name('index')->defaults('resource', $resource);
+            Route::get($create, 'create')->name('create')->defaults('resource', $resource);
+            Route::post('/', 'store')->name('store')->defaults('resource', $resource);
+            Route::get("{{$param}}/$edit", 'edit')->name('edit')->whereNumber($param)->defaults('resource', $resource);
+            Route::put("{{$param}}", 'update')->name('update')->whereNumber($param)->defaults('resource', $resource);
+            Route::delete("{{$param}}", 'destroy')->name('destroy')->whereNumber($param)->defaults('resource', $resource);
+        });
+    }
+
+    Route::prefix('operator')->name('operator.')->group(function () {
+        Route::get('dashboard', DashboardController::class)->name('dashboard');
+
+        Route::controller(ResourceController::class)->group(function () {
+            Route::get('jadwal', 'index')->name('schedule.index')->defaults('resource', 'jadwal');
+            Route::post('jadwal', 'store')->name('schedule.store')->defaults('resource', 'jadwal');
+            Route::put('jadwal/{competition}', 'update')->name('schedule.update')->defaults('resource', 'jadwal');
+            Route::delete('jadwal/{competition}', 'destroy')->name('schedule.destroy')->defaults('resource', 'jadwal');
+
+            Route::post('konten/{section}/massal', 'bulk')->name('content.bulk');
+            Route::get('cms/{section}', 'index')->name('cms.section');
+            Route::get('cms/{section}/tambah', 'create')->name('cms.create');
+            Route::post('cms/{section}', 'store')->name('cms.store');
+            Route::post('cms/{section}/urutan', 'reorder')->name('cms.reorder');
+            Route::post('cms/{section}/susun', 'arrange')->name('cms.arrange');
+            Route::post('cms/{section}/pratinjau', 'preview')->name('cms.preview');
+            Route::get('cms/{section}/{id}/ubah', 'edit')->name('cms.edit')->whereNumber('id');
+            Route::post('cms/{section}/{id}/gandakan', 'duplicate')->name('cms.duplicate')->whereNumber('id');
+            Route::put('cms/{section}/{id}', 'update')->name('cms.update')->whereNumber('id');
+            Route::delete('cms/{section}/{id}', 'destroy')->name('cms.destroy')->whereNumber('id');
+        });
+
+        Route::controller(ImportController::class)->prefix('impor/{section}')->name('import.')->group(function () {
+            Route::get('/', 'form')->name('form');
+            Route::get('templat', 'template')->name('template');
+            Route::post('pratinjau', 'preview')->name('preview');
+            Route::post('/', 'store')->name('store');
+        });
+
+        Route::get('pengaturan', [SettingsController::class, 'edit'])->name('settings')->defaults('group', 'site');
+        Route::get('profil-direktorat', [SettingsController::class, 'edit'])->name('profile-direktorat')->defaults('group', 'profile');
+        Route::put('pengaturan', [SettingsController::class, 'update'])->name('settings.update');
+
+        Route::get('laporan', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('laporan/pdf', [ReportController::class, 'export'])->name('reports.export');
+
+        Route::controller(ToolsController::class)->group(function () {
+            Route::get('media', 'media')->name('media.index');
+            Route::post('media', 'mediaStore')->name('media.store');
+            Route::delete('media/{media}', 'mediaDestroy')->name('media.destroy');
+            Route::get('log', 'logs')->name('logs');
+            Route::get('sampah', 'trash')->name('trash.index');
+            Route::post('sampah/{section}/{id}', 'restore')->name('trash.restore')->whereNumber('id');
+            Route::get('aspirasi', 'aspirations')->name('aspirations.index');
+            Route::get('aspirasi/{aspiration}', 'aspiration')->name('aspirations.show');
+            Route::put('aspirasi/{aspiration}', 'aspirationUpdate')->name('aspirations.update');
+            Route::get('aspirasi/{aspiration}/lampiran', 'attachment')->name('aspirations.attachment');
+            Route::get('profil', 'account')->name('account');
+            Route::put('profil', 'accountUpdate')->name('account.update');
+            Route::post('tautan/{link}/uji', 'testLink')->name('links.test');
+        });
+
+        Route::get('cadangan', [BackupController::class, 'index'])->name('backup.index');
+        Route::post('cadangan', [BackupController::class, 'download'])->name('backup.download');
+    });
+});

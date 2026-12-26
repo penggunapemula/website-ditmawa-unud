@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Banner extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = ['title', 'subtitle', 'image', 'button_text', 'button_url', 'sort_order', 'is_active', 'starts_at', 'ends_at'];
 
     protected function casts(): array

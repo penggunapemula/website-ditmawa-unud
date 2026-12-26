@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class PkmTeam extends Model
 {
-    protected $fillable = ['period_id', 'scheme_id', 'leader_id', 'name'];
+    protected $fillable = ['period_id', 'scheme_id', 'leader_id', 'name', 'leader_name', 'leader_nim', 'faculty', 'member_names', 'supervisor_name'];
 
     public function period(): BelongsTo
     {
