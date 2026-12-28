@@ -3,7 +3,7 @@
 @section('content')
 <x-page-head title="Agenda Kegiatan" lead="Waktu ditampilkan dalam WITA.">
     <form class="toolbar glass">
-        <label class="sr-only" for="bulan">Bulan</label><input id="bulan" type="month" name="bulan" value="{{ request('bulan') }}">
+        <label class="sr-only" for="bulan">Bulan</label><select id="bulan" name="bulan"><option value="">Semua bulan</option>@foreach($months as $m)<option value="{{ $m }}" @selected(request('bulan') === $m)>{{ \Illuminate\Support\Carbon::createFromFormat('!Y-m', $m)->translatedFormat('F Y') }}</option>@endforeach</select>
         <label class="sr-only" for="status">Status</label>
         <select id="status" name="status"><option value="">Semua status</option>@foreach(['mendatang', 'berlangsung', 'selesai'] as $s)<option value="{{ $s }}" @selected($state === $s)>{{ ucfirst($s) }}</option>@endforeach</select>
         <button class="btn btn-primary">Terapkan</button>
@@ -23,6 +23,10 @@
                 <li id="agenda-{{ $a->id }}">
                     <time datetime="{{ $a->start_at->toIso8601String() }}">{{ $a->start_at->translatedFormat('l, d F Y · H.i') }}@if($a->end_at) sampai {{ $a->end_at->translatedFormat($a->end_at->isSameDay($a->start_at) ? 'H.i' : 'd F H.i') }}@endif WITA</time>
                     <strong>{{ $a->title }}</strong>
+                    @if($stateOf($a) === 'mendatang')
+                        @php($left = (int) today()->diffInDays($a->start_at->copy()->startOfDay()))
+                        <div class="ring ring-s" style="--p:{{ max(4, 100 - min(100, round($left / 60 * 100))) }}"><b>{{ $left }}</b><small>hari lagi</small></div>
+                    @endif
                     <x-badge :tone="$stateOf($a) === 'berlangsung' ? 'success' : ($stateOf($a) === 'selesai' ? 'muted' : 'info')">{{ ucfirst($stateOf($a)) }}</x-badge>
                     <span>{{ collect([$a->location, $a->organizer])->filter()->join(' · ') }}</span>
                     @if($a->description || $a->poster)<details><summary>Rincian</summary>@if($a->poster)<img src="{{ Storage::url($a->poster) }}" alt="Poster {{ $a->title }}" loading="lazy" width="360" height="480">@endif<p>{{ $a->description }}</p></details>@endif

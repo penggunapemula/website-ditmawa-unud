@@ -9,7 +9,7 @@
 <figure {{ $attributes->merge(['class' => 'chart chart-'.$type]) }} data-chart>
     <figcaption>{{ $title }}</figcaption>
     @if($data->sum() === 0)
-        <p class="muted">Belum ada data untuk filter ini.</p>
+        <x-empty title="Belum ada data" text="Tidak ada angka untuk filter ini."/>
     @elseif($type === 'donut')
         <div class="donut">
             <svg viewBox="0 0 42 42" role="img" aria-label="{{ $title }}">

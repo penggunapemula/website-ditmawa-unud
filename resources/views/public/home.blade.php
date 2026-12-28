@@ -3,13 +3,8 @@
 @section('content')
 <section class="hero" data-hero>
     <img class="hero-photo" src="{{ asset('images/rektorat.webp') }}" srcset="{{ asset('images/rektorat-640.webp') }} 640w, {{ asset('images/rektorat-960.webp') }} 960w, {{ asset('images/rektorat.webp') }} 1290w" sizes="(max-width: 700px) 90vw, 100vw" alt="Gedung Rektorat Universitas Udayana" width="1290" height="1019" fetchpriority="high">
-    <div class="hero-orbit">
-        <x-orbit/>
-        @foreach([['scholarships.index', 'graduation', 'Beasiswa'], ['prestasi.public.index', 'trophy', 'Prestasi'], ['pkm.public.index', 'flask', 'PKM'], ['organizations.index', 'users', 'Ormawa']] as [$r, $icon, $label])
-            <a href="{{ route($r) }}" class="portal portal-{{ $loop->index }} glass-dark"><x-icon :name="$icon"/><span>{{ $label }}</span></a>
-        @endforeach
-    </div>
-    <div class="wrap hero-body">
+    <div class="wrap hero-grid">
+    <div class="hero-body">
         <h1>Layanan kemahasiswaan Universitas Udayana</h1>
         <p>{{ $site->site_description }}</p>
         <form class="hero-search glass" action="{{ route('public.search') }}" role="search">
@@ -20,8 +15,17 @@
         </form>
         <p class="suggest">@foreach(['beasiswa', 'PKM', 'organisasi', 'akun'] as $word)<a href="{{ route('public.search', ['q' => $word]) }}">{{ $word }}</a>@endforeach</p>
     </div>
+    <div class="hero-stage" data-constellation>
+        <canvas aria-hidden="true"></canvas>
+        <x-orbit/>
+        @foreach([['scholarships.index', 'graduation', 'Beasiswa'], ['prestasi.public.index', 'trophy', 'Prestasi'], ['pkm.public.index', 'flask', 'PKM'], ['organizations.index', 'users', 'Ormawa']] as [$r, $icon, $label])
+            <a href="{{ route($r) }}" class="portal portal-{{ $loop->index }} glass-dark"><x-icon :name="$icon"/><span>{{ $label }}</span></a>
+        @endforeach
+    </div>
+    </div>
 </section>
 
+<div class="lembar">
 <nav class="quick wrap" aria-label="Pintasan layanan">
     @foreach([['scholarships.index', 'graduation', 'Cari beasiswa', 'Jadwal, syarat, dan tenggat'], ['pkm.public.index', 'flask', 'Daftar PKM', 'Skema, periode, dan alur'], ['prestasi.public.index', 'trophy', 'Lihat prestasi', 'Capaian mahasiswa Udayana'], ['public.calendar', 'calendar', 'Lihat jadwal', 'Semua tenggat dan agenda']] as [$r, $icon, $title, $text])
         <a href="{{ route($r) }}" class="glass" style="--i:{{ $loop->index }}"><x-icon :name="$icon"/><strong>{{ $title }}</strong><span>{{ $text }}</span></a>
@@ -54,6 +58,38 @@
 </section>
 @endif
 
+@php($tour = [
+    ['graduation', 'Beasiswa', 'Lihat tenggat terdekat, syarat, dan berkas sebelum mendaftar.', 'scholarships.index', 'Cari beasiswa', $openScholarships->map(fn ($x) => [$x->name, 'Ditutup '.$x->close_at->translatedFormat('d M Y')])],
+    ['flask', 'PKM', 'Dari gagasan sampai proposal: skema, periode, dan alur pendaftaran.', 'pkm.public.index', 'Buka informasi PKM', $open->map(fn ($x) => [$x->name, 'Ditutup '.$x->close_at->translatedFormat('d M Y')])],
+    ['trophy', 'Prestasi', 'Capaian mahasiswa yang sudah diverifikasi dan diterbitkan Direktorat.', 'prestasi.public.index', 'Lihat prestasi', $achievements->take(3)->map(fn ($x) => [$x->title, $x->level?->name.' · '.$x->event_date->year])],
+    ['users', 'Ormawa', 'Temukan unit kegiatan dan himpunan yang sesuai minatmu.', 'organizations.index', 'Jelajahi Ormawa', $organizations->map(fn ($x) => [$x->name, $x->interest ?: $x->type])],
+])
+<section class="tour" data-tour aria-labelledby="tour-title">
+    <div class="tour-pin">
+        <div class="wrap">
+            <div class="section-head"><h2 id="tour-title">Tur layanan</h2>
+                <div class="tour-steps" hidden>@foreach($tour as $t)<button type="button" data-tour-go="{{ $loop->index }}">{{ $t[1] }}</button>@endforeach</div>
+            </div>
+            <div class="tour-panels">
+                @foreach($tour as [$icon, $name, $text, $r, $cta, $rows])
+                    <article class="tour-panel" data-tour-panel>
+                        <div class="tour-copy">
+                            <h3>{{ $name }}</h3>
+                            <p class="lead">{{ $text }}</p>
+                            <a class="btn btn-amber" href="{{ route($r) }}">{{ $cta }}</a>
+                        </div>
+                        <div class="tour-art">
+                            <x-orbit/>
+                            <span class="tour-icon glass-dark"><x-icon :name="$icon"/></span>
+                            @if($rows->isNotEmpty())<ul>@foreach($rows as [$title, $meta])<li class="glass" style="--i:{{ $loop->index }}"><strong>{{ $title }}</strong><span>{{ $meta }}</span></li>@endforeach</ul>@endif
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="wrap intro reveal">
     <h2>Tentang Direktorat</h2>
     <div><p class="lead">{{ $site->profile_description }}</p><a href="{{ route('directorate.profile') }}">Baca profil Direktorat</a></div>
@@ -77,7 +113,7 @@
         <ul class="notice-list">
             @forelse($announcements as $a)
                 <li @class(['is-important' => $a->priority === 'penting'])><time>{{ $a->published_at?->translatedFormat('d M Y') }}</time><a href="{{ route('public.announcements.show', $a) }}">{{ $a->title }}</a></li>
-            @empty<li class="muted">Belum ada pengumuman aktif.</li>@endforelse
+            @empty<li class="is-empty"><x-empty title="Belum ada pengumuman" text="Pengumuman aktif tampil di sini."/></li>@endforelse
         </ul>
     </div>
     <div>
@@ -85,7 +121,7 @@
         <ol class="timeline">
             @forelse($agendas as $a)
                 <li><time datetime="{{ $a->start_at->toIso8601String() }}">{{ $a->start_at->translatedFormat('d M, H.i') }} WITA</time><strong>{{ $a->title }}</strong><span>{{ $a->location }}</span></li>
-            @empty<li class="muted">Belum ada agenda mendatang.</li>@endforelse
+            @empty<li class="is-empty"><x-empty title="Belum ada agenda" text="Kegiatan mendatang tampil di sini."/></li>@endforelse
         </ol>
     </div>
 </section>
@@ -96,7 +132,7 @@
         <div class="section-head"><h2 id="stats-title">Angka kemahasiswaan</h2><a href="{{ route('statistics') }}">Buka statistik</a></div>
         <dl>
             @foreach($stats as $metric)
-                <div class="glass-dark"><dt>{{ $metric['label'] }}</dt><dd data-count="{{ $metric['total'] }}">{{ $metric['total'] }}</dd>@if($metric['sample'])<x-sample/>@else<small>Sumber: database website, {{ now()->translatedFormat('d M Y') }}</small>@endif</div>
+                <div class="glass-dark"><dt>{{ $metric['label'] }}</dt><dd data-count="{{ $metric['total'] }}">{{ $metric['total'] }}</dd><dd class="sumber">@if($metric['sample'])<x-sample/>@else<small>Sumber: database website, {{ now()->translatedFormat('d M Y') }}</small>@endif</dd></div>
             @endforeach
         </dl>
     </div>
@@ -123,4 +159,5 @@
     <div class="section-head"><h2>Sistem informasi utama</h2><a href="{{ route('public.systems') }}">Semua sistem</a></div>
     <ul>@foreach($links as $link)<li><a href="{{ $link->url }}" target="_blank" rel="noopener"><strong>{{ $link->name }}</strong><span>{{ $link->description }}</span><x-icon name="external"/></a></li>@endforeach</ul>
 </section>
+</div>
 @endsection

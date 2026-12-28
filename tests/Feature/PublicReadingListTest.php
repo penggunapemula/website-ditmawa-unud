@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Announcement;
 use Database\Seeders\DatabaseSeeder;
 
 beforeEach(function () {
@@ -7,17 +8,13 @@ beforeEach(function () {
     $this->seed(DatabaseSeeder::class);
 });
 
-it('provides a saved reading list without the program tile strip in the footer', function () {
-    $this->get(route('home'))
-        ->assertOk()
-        ->assertSee('data-reading-list-open', false)
-        ->assertSee('data-reading-list-dialog', false)
-        ->assertDontSee('foot-programs');
+it('menyediakan halaman pengingat tersimpan dari navigasi publik', function () {
+    $this->get(route('home'))->assertOk()->assertSee(route('public.saved'))->assertSee('data-saved-count', false);
+    $this->get(route('public.saved'))->assertOk();
 });
 
-it('offers saving public announcements for later', function () {
-    $this->get(route('public.announcements'))
-        ->assertOk()
-        ->assertSee('data-reading-list-item="announcement-', false)
-        ->assertSee('Simpan untuk nanti');
+it('menyediakan tombol simpan pada detail pengumuman', function () {
+    $item = Announcement::create(['title' => 'Info uji', 'slug' => 'info-uji', 'body' => 'Isi', 'category' => 'umum', 'priority' => 'biasa', 'is_published' => true, 'published_at' => now()->subDay()]);
+
+    $this->get(route('public.announcements.show', $item))->assertOk()->assertSee('data-save=', false);
 });

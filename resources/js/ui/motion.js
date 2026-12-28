@@ -1,15 +1,27 @@
 import { $, $$, on, reducedMotion } from '../lib';
 
+/* Odometer: tiap angka bergulir ke nilainya. Pembaca layar mendapat angka utuh. */
 function countUp(element) {
     const total = Number(element.dataset.count);
-    if (!Number.isFinite(total) || reducedMotion()) return;
-    const started = performance.now();
-    const tick = (now) => {
-        const progress = Math.min(1, (now - started) / 800);
-        element.textContent = Math.round(total * (1 - (1 - progress) ** 3)).toLocaleString('id-ID');
-        if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    if (!Number.isFinite(total) || reducedMotion() || element.dataset.rolled) return;
+    element.dataset.rolled = '1';
+    const text = total.toLocaleString('id-ID');
+    element.setAttribute('aria-label', text);
+    element.replaceChildren(...[...text].map((char, i) => {
+        const column = document.createElement('span');
+        column.className = 'odo';
+        column.setAttribute('aria-hidden', 'true');
+        if (!/\d/.test(char)) {
+            column.textContent = char;
+            return column;
+        }
+        const strip = document.createElement('i');
+        strip.style.setProperty('--i', i);
+        strip.append(...Array.from({ length: 10 }, (_, n) => Object.assign(document.createElement('i'), { textContent: n })));
+        column.append(strip);
+        requestAnimationFrame(() => requestAnimationFrame(() => { strip.style.transform = `translateY(${-Number(char) * 10}%)`; }));
+        return column;
+    }));
 }
 
 /* Efek masuk hanya dipasang pada elemen di bawah layar, jadi konten tetap terlihat tanpa JavaScript. */
@@ -42,18 +54,6 @@ export default function motion() {
         button.style.setProperty('--x', `${event.clientX - box.left}px`);
         button.style.setProperty('--y', `${event.clientY - box.top}px`);
     });
-
-    const hero = $('[data-hero]');
-    const ring = hero && $('.hero-orbit', hero);
-    if (ring && !reducedMotion()) {
-        let pointer = 0;
-        const turn = () => ring.style.setProperty('--turn', (pointer + Math.min(scrollY, 600) / 30).toFixed(1));
-        hero.addEventListener('pointermove', (event) => {
-            pointer = (event.clientX / innerWidth - 0.5) * 24;
-            turn();
-        }, { passive: true });
-        addEventListener('scroll', turn, { passive: true });
-    }
 
     const bar = $('[data-read-progress]');
     const article = $('[data-article]');

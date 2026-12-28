@@ -10,7 +10,7 @@
         @php($cover = $g->cover_image ?: $g->images->first()?->image_path)
         <section class="album">
             <header>@if($cover)<img src="{{ Storage::url($cover) }}" alt="" width="160" height="110" loading="lazy">@endif<div><h2>{{ $g->title }}</h2><p class="muted">{{ $g->event_date?->translatedFormat('d F Y') }} · {{ $g->images->count() }} foto</p><p>{{ $g->description }}</p></div></header>
-            @if($g->images->isEmpty())<p class="muted">Album ini belum berisi foto.</p>@endif
+            @if($g->images->isEmpty())<x-empty title="Album ini belum berisi foto"/>@endif
             <div class="photos">@foreach($g->images as $p)<a href="{{ Storage::url($p->image_path) }}" data-lightbox="g{{ $g->id }}" data-caption="{{ $p->caption ?: $g->title }}"><img src="{{ Storage::url($p->image_path) }}" alt="{{ $p->caption ?: $g->title }}" loading="lazy" width="300" height="220"></a>@endforeach</div>
         </section>
     @endforeach

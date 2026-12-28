@@ -50,6 +50,6 @@
     <h2>Jadwal pendaftaran</h2>
     @forelse($schedule as $c)
         <p class="row"><strong>{{ $c->name }} {{ $c->year }}</strong><span>{{ $c->open_at->translatedFormat('d M') }} sampai {{ $c->close_at->translatedFormat('d M Y') }}</span><x-badge :tone="$c->state() === 'dibuka' ? 'success' : 'info'">{{ ucfirst($c->state()) }}</x-badge></p>
-    @empty<p class="muted">Belum ada jadwal yang dibuka.</p>@endforelse
+    @empty<x-empty title="Belum ada jadwal dibuka" text="Jadwal baru tampil di sini."/>@endforelse
 </section>
 @endsection

@@ -45,6 +45,7 @@ class ContentController extends Controller
             'achievements' => Achievement::published()->with('level')->latest('event_date')->take(4)->get(),
             'galleries' => Gallery::where('is_published', true)->with('images')->latest('event_date')->take(8)->get(),
             'links' => ExternalLink::where('is_active', true)->orderBy('sort_order')->take(6)->get(),
+            'organizations' => Organization::where('is_active', true)->orderBy('name')->take(3)->get(),
         ]);
     }
 
@@ -98,6 +99,7 @@ class ContentController extends Controller
 
         return view('public.agenda', [
             'month' => $month,
+            'months' => $all->toBase()->map(fn ($a) => $a->start_at->format('Y-m'))->push($month->format('Y-m'))->unique()->sort()->values(),
             'state' => $state,
             'all' => $all,
             'list' => $all->filter(fn ($a) => $request->query('bulan') ? $a->start_at->isSameMonth($month) : ($state ? true : $stateOf($a) !== 'selesai'))

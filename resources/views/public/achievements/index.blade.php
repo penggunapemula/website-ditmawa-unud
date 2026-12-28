@@ -12,7 +12,7 @@
         <button type="button" class="btn btn-ghost" data-layout-toggle="#prestasi-list" aria-pressed="false">Tampilan daftar</button>
     </form>
     @if($items->isEmpty())<x-empty title="Belum ada prestasi yang cocok" text="Longgarkan filter untuk melihat hasil lain."><a class="btn btn-ghost" href="{{ route('prestasi.public.index') }}">Hapus filter</a></x-empty>@endif
-    <div class="mosaic" id="prestasi-list">@foreach($items as $item)@include('public.achievements.tile', ['item' => $item])@endforeach</div>
+    <div class="mosaic" id="prestasi-list">@foreach($items as $item)@include('public.achievements.tile', ['item' => $item, 'eager' => $loop->index < 2])@endforeach</div>
     {{ $items->links('pagination') }}
 </div>
 @endsection

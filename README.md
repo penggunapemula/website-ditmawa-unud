@@ -38,6 +38,19 @@ npm run build
 php artisan serve
 ```
 
+## Data contoh
+
+```bash
+php artisan contoh:isi     # berita, agenda, beasiswa, ormawa, prestasi, galeri, dan lain-lain, bertanda "(contoh)"
+php artisan contoh:hapus   # hapus semuanya
+```
+
+`contoh:hapus` juga menghapus statistik contoh dan alur pendaftaran yang masih bercentang "data contoh", termasuk alur bawaan dari `migrate --seed`. Catatan yang judulnya sudah Anda ubah (tanda "(contoh)" dihilangkan) tidak dihapus. Jalankan `contoh:hapus` sebelum situs online.
+
+## Desain "Lingkar Udayana"
+
+Cincin titik bersimetri empat, navy dan emas, kaca pada lapisan mengambang. Gerak diatur di `resources/css/lingkar.css`, `resources/js/features/lingkar.js`, dan `konstelasi.js`. Semua gerak berhenti bila pengunjung memilih kurangi animasi, dan konten tetap tampil tanpa JavaScript.
+
 Website: `http://localhost:8000`. Operator: `http://localhost:8000/operator/masuk`.
 
 Untuk MySQL, aktifkan baris `DB_*` di `.env` sebelum migrasi. **Database lama:** buat cadangan dulu, lalu jalankan `php artisan migrate --seed`. Migrasi baru hanya menambah; akun demo lama dinonaktifkan, tidak dihapus. Jika Menu Website lama tidak menunjuk ke halaman bawaan, isinya dipindahkan ke Sampah dan diganti susunan baru.
@@ -100,11 +113,11 @@ Perintah lain: `php artisan sampah:bersihkan`.
 ```
 app/Operator/          definisi 20 jenis konten operator (kolom, isian, aksi)
 app/Http/Controllers/  Public/, Operator/, Auth/
-app/Modules/           Prestasi, PKM, Chat (model dan migrasi)
+app/Modules/           Prestasi, PKM, Chat (hanya migrasi lama)
 app/Support/           menu, pengaturan, statistik, PDF, media, Sampah
 config/ditmawa.php     menu bawaan, daftar halaman, kategori
 resources/views/       layouts, components, public, operator, auth, pdf, emails
-resources/css/         tokens, base, layout, components/, pages/, a11y, print
+resources/css/         tokens, base, layout, components/, pages/, lingkar, a11y, print
 resources/js/          lib, ui/, features/
 ```
 

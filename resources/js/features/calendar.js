@@ -51,6 +51,9 @@ export default function calendars() {
             year = next.getFullYear();
             month = next.getMonth();
             render();
+            grid.classList.remove('from-left', 'from-right');
+            void grid.offsetWidth;
+            grid.classList.add(Number(button.dataset.cal) > 0 ? 'from-right' : 'from-left');
         }));
         render();
     });

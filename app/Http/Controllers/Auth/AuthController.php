@@ -36,7 +36,10 @@ class AuthController extends Controller
         $request->session()->put('last_seen', now()->timestamp);
         ActivityLogger::log('auth.login', 'Masuk ke dashboard');
 
-        return redirect()->intended(route('operator.dashboard'));
+        $redirect = redirect()->intended(route('operator.dashboard'));
+
+        // Formulir masuk memakai fetch agar centang sukses sempat tampil; tanpa JavaScript tetap redirect biasa.
+        return $request->expectsJson() ? response()->json(['redirect' => $redirect->getTargetUrl()]) : $redirect;
     }
 
     public function logout(Request $request)

@@ -14,7 +14,7 @@ class SecurityHeaders
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         if ($request->is('operator*', 'admin*', 'pkm/admin*', 'prestasi/admin*', 'live-chat/operator*')) {
-            $response->headers->set('Cache-Control', 'no-store, private');
+            $response->headers->set('Cache-Control', 'no-store, private, max-age=0');
         }
 
         return $response;

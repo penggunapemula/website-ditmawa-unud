@@ -13,7 +13,7 @@
         <label class="sr-only" for="menu-q">Cari menu</label><input id="menu-q" type="search" placeholder="Cari menu" data-menu-search>
         <nav>
             @foreach($groups as $group => $items)
-                <details data-group="{{ $group }}" open><summary>{{ $group }}<x-icon name="chevron-down"/></summary>
+                <details data-group="{{ $group }}" @if(collect($items)->contains(fn ($i) => $i['url'] === $activeUrl) || (! $activeUrl && $loop->first)) open @endif><summary>{{ $group }}<x-icon name="chevron-down"/></summary>
                     @foreach($items as $item)
                         <a href="{{ $item['url'] }}" title="{{ $item['label'] }}" data-menu-item @if($item['url'] === $activeUrl) aria-current="page" @endif><x-icon :name="$item['icon']"/><span>{{ $item['label'] }}</span>@if($item['badge'])<b class="count">{{ $item['badge'] }}</b>@endif</a>
                     @endforeach

@@ -11,5 +11,7 @@ import chat from './features/chat';
 import journeys from './features/flowchart';
 import operator from './features/operator';
 import trees from './features/tree';
+import konstelasi from './features/konstelasi';
+import lingkar from './features/lingkar';
 
-[...ui, filters, charts, calendars, organization, gallery, saved, guides, chat, journeys, operator, trees].forEach((start) => start());
+[...ui, filters, charts, calendars, organization, gallery, saved, guides, chat, journeys, operator, trees, konstelasi, lingkar].forEach((start) => start());

@@ -16,7 +16,7 @@
     <h2>Syarat dan panduan</h2>
     <p>Ketentuan resmi mengikuti pedoman PKM tahun berjalan. <a href="{{ route('public.documents', ['q' => 'PKM']) }}">Unduh panduan</a></p>
     <h2>Data agregat</h2>
-    @if($byScheme->isEmpty())<p class="muted">Belum ada proposal yang tercatat.</p>@else<x-chart :data="$byScheme" title="Proposal per skema"/><p>{{ $funded }} proposal berstatus lolos pendanaan. Sumber: database website, {{ now()->translatedFormat('d F Y') }}.</p>@endif
+    @if($byScheme->isEmpty())<x-empty title="Belum ada proposal tercatat"/>@else<x-chart :data="$byScheme" title="Proposal per skema"/><p>{{ $funded }} proposal berstatus lolos pendanaan. Sumber: database website, {{ now()->translatedFormat('d F Y') }}.</p>@endif
     @if($flow)<h2>Alur</h2><x-flowchart :flows="collect([$flow])"/>@endif
 </div>
 @endsection

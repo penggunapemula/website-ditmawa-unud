@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Support\SampleContent;
 use App\Support\Trash;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -51,3 +52,18 @@ Artisan::command('cadangan:pulihkan {zip}', function (string $zip) {
     Schema::enableForeignKeyConstraints();
     $this->info('Pemulihan selesai.');
 })->purpose('Memulihkan data dari berkas cadangan');
+
+Artisan::command('contoh:isi', function () {
+    try {
+        $count = SampleContent::install();
+    } catch (RuntimeException $e) {
+        $this->error($e->getMessage());
+
+        return 1;
+    }
+    $this->info($count ? "Data contoh dipasang ({$count} catatan)." : 'Data contoh sudah terpasang.');
+})->purpose('Mengisi data contoh berlabel "(contoh)"');
+
+Artisan::command('contoh:hapus', function () {
+    $this->info(SampleContent::remove().' data contoh dihapus. Data operator tidak disentuh.');
+})->purpose('Menghapus seluruh data contoh, termasuk statistik dan alur bertanda contoh');

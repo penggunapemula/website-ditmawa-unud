@@ -65,6 +65,6 @@ class Settings
 
     public function logo(): string
     {
-        return $this->get('site_logo') ? Storage::url($this->get('site_logo')) : asset('images/unud-logo-112.png');
+        return $this->get('site_logo') ? Storage::url($this->get('site_logo')) : asset('images/unud-logo-88.webp');
     }
 }

@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Routing\Route as LaravelRoute;
 use Illuminate\Support\Facades\Route;
@@ -33,7 +32,7 @@ it('opens every public parameterless GET page without server errors', function (
 });
 
 it('serves guest pages', function () {
-    foreach (['/', '/direktorat/tentang', '/direktorat/visi-misi', '/berita', '/pengumuman', '/agenda', '/layanan', '/kontak'] as $uri) {
+    foreach (['/', '/direktorat/profil', '/direktorat/struktur-organisasi', '/berita', '/pengumuman', '/agenda', '/layanan', '/kontak'] as $uri) {
         $this->get($uri)->assertOk();
     }
 });

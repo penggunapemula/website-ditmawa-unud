@@ -24,6 +24,7 @@
     <div class="nav-tools">
         <a href="{{ route('public.search') }}" class="icon-btn" aria-label="Cari"><x-icon name="search"/></a>
         <a href="{{ route('public.saved') }}" class="icon-btn" aria-label="Pengingat saya"><x-icon name="bookmark"/><span class="count" data-saved-count hidden>0</span></a>
+        <button type="button" class="icon-btn chat-open" data-open="chat" aria-label="Buka live chat"><x-icon name="chat"/></button>
         <button type="button" class="icon-btn nav-burger" data-open="drawer" aria-label="Buka menu"><x-icon name="menu"/></button>
     </div>
 </header>
@@ -45,8 +46,7 @@
 @unless(request()->routeIs('offline', 'home'))
 <div class="feedback wrap" data-feedback="{{ route('feedback.store') }}" data-path="/{{ request()->path() === '/' ? '' : request()->path() }}">
     <span>Apakah informasi ini membantu?</span>
-    <button type="button" class="btn btn-ghost" data-helpful="1">Ya</button>
-    <button type="button" class="btn btn-ghost" data-helpful="0">Tidak</button>
+    <span class="feedback-choices"><button type="button" class="btn btn-ghost" data-helpful="1">Ya</button><button type="button" class="btn btn-ghost" data-helpful="0">Tidak</button></span>
 </div>
 @endunless
 
@@ -86,11 +86,6 @@
     </div>
     <div class="wrap foot-bottom">
         <span>&copy; {{ now()->year }} {{ $site->copyright_text ?: 'Universitas Udayana' }}</span>
-        <div class="reading-tools">
-            <button type="button" data-a11y="text" aria-pressed="false"><x-icon name="type"/>Perbesar teks</button>
-            <button type="button" data-a11y="motion" aria-pressed="false">Kurangi animasi</button>
-            <button type="button" data-top><x-icon name="arrow-up"/>Ke atas</button>
-        </div>
     </div>
 </footer>
 
@@ -101,7 +96,6 @@
     <button type="button" data-open="drawer"><x-icon name="menu"/>Menu</button>
 </nav>
 
-<button type="button" class="chat-fab" data-open="chat" aria-label="Buka live chat"><x-icon name="chat"/></button>
 <dialog class="chat" id="chat" data-chat data-url="{{ route('live-chat.send') }}" aria-labelledby="chat-title">
     <header><div><h2 id="chat-title">Live chat</h2><small data-chat-status>{{ $site->isOpenNow() === false ? 'Di luar jam layanan. Pesan dibalas saat operator aktif.' : ($site->service_hours ?: 'Tinggalkan pesan untuk operator.') }}</small></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><x-icon name="x"/></button></header>
     <div class="chat-log" data-chat-log aria-live="polite"><p class="muted">Tulis pertanyaan Anda. Jangan kirim data sensitif.</p></div>

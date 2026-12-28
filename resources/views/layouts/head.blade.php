@@ -10,4 +10,5 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="{{ asset('images/icon-192.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('images/icon-192.png') }}">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') }}">
 @vite(['resources/css/app.css', 'resources/js/app.js'])

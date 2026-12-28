@@ -1,4 +1,4 @@
-import { $$, on, postJson, store, toast, dismissLater } from '../lib';
+import { $$, on, postJson, toast, dismissLater } from '../lib';
 
 async function copy(text) {
     try {
@@ -33,23 +33,7 @@ function countdowns() {
     setInterval(tick, 1000);
 }
 
-function preferences() {
-    const classes = { text: 'text-large', motion: 'motion-off' };
-    const apply = () => Object.entries(classes).forEach(([key, name]) => {
-        const active = store.get(`a11y-${key}`, false);
-        document.documentElement.classList.toggle(name, active);
-        $$(`[data-a11y="${key}"]`).forEach((button) => button.setAttribute('aria-pressed', String(active)));
-    });
-    on('click', '[data-a11y]', (_, button) => {
-        const key = `a11y-${button.dataset.a11y}`;
-        store.set(key, !store.get(key, false));
-        apply();
-    });
-    apply();
-}
-
 export default function helpers() {
-    preferences();
     countdowns();
     $$('[data-toasts] .toast').forEach(dismissLater);
 
@@ -58,7 +42,6 @@ export default function helpers() {
         toast('Disalin.');
     });
     on('click', '[data-print]', () => print());
-    on('click', '[data-top]', () => scrollTo({ top: 0 }));
 
     on('click', '[data-helpful]', async (_, button) => {
         const box = button.closest('[data-feedback]');

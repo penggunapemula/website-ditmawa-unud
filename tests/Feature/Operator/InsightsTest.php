@@ -1,68 +1,37 @@
 <?php
 
-use App\Models\Competition;
-use App\Models\CompetitionRegistration;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 it('restricts operator reports to admins', function () {
-    $this->get(route('operator.reports.index'))->assertRedirect('/');
-    $this->actingAs(User::factory()->mahasiswa()->create())
+    $this->get(route('operator.reports.index'))->assertRedirect(route('operator.login'));
+    $this->actingAs(User::factory()->create(['role' => 'mahasiswa']))
         ->get(route('operator.reports.index'))
         ->assertForbidden();
 });
 
-it('filters operator reports by program and exports a PDF', function () {
-    $admin = User::factory()->admin()->create();
-    $student = User::factory()->mahasiswa()->create();
-    $p2mw = Competition::create([
-        'name' => 'P2MW',
-        'year' => now()->year,
-        'level' => 'Nasional',
-        'mode' => 'tim',
-        'open_at' => today()->subMonth(),
-        'close_at' => today()->addMonth(),
-        'target' => 10,
-    ]);
-    Competition::create([
-        'name' => 'Pilmapres',
-        'year' => now()->year,
-        'level' => 'Nasional',
-        'mode' => 'individu',
-        'open_at' => today()->subMonth(),
-        'close_at' => today()->addMonth(),
-        'target' => 10,
-    ]);
-    CompetitionRegistration::create([
-        'competition_id' => $p2mw->id,
-        'user_id' => $student->id,
-        'title' => 'Inovasi mahasiswa',
-        'file_path' => 'proposals/p2mw.pdf',
-        'history' => [],
-    ]);
-
-    $this->actingAs($admin)
-        ->get(route('operator.reports.index', ['period' => 6, 'category' => 'p2mw']))
+it('filters operator reports by type and exports a PDF', function () {
+    $this->actingAs(User::factory()->create())
+        ->get(route('operator.reports.index', ['jenis' => 'p2mw', 'tahun' => now()->year]))
         ->assertOk()
-        ->assertSee('Pendaftaran P2MW')
-        ->assertSee('6 bulan terakhir', false)
-        ->assertDontSee('Pendaftaran Pilmapres');
+        ->assertSee('Peserta P2MW')
+        ->assertViewHas('period', 'Tahun '.now()->year)
+        ->assertViewHas('only', 'p2mw');
 
-    $response = $this->get(route('operator.reports.export', ['period' => 6, 'category' => 'p2mw']));
+    $response = $this->get(route('operator.reports.export', ['jenis' => 'p2mw']));
     $response->assertOk()->assertHeader('content-type', 'application/pdf');
-    expect(substr($response->streamedContent(), 0, 5))->toBe('%PDF-');
+    expect(substr($response->getContent(), 0, 5))->toBe('%PDF-');
 });
 
 it('renders the operator dashboard and live-chat inbox for admins', function () {
-    $this->actingAs(User::factory()->admin()->create())
+    $this->actingAs(User::factory()->create())
         ->get(route('operator.dashboard'))
         ->assertOk()
-        ->assertSee('Dashboard CMS')
+        ->assertSee('Perlu ditindaklanjuti')
         ->assertSee(route('operator.reports.index'));
 
     $this->get(route('live-chat.inbox'))
         ->assertOk()
-        ->assertSee('Percakapan terbaru')
         ->assertSee('Belum ada percakapan');
 });
 
@@ -81,12 +50,12 @@ it('refreshes operator messages and permits admin replies', function () {
         'updated_at' => now(),
     ]);
 
-    $this->actingAs(User::factory()->mahasiswa()->create())
+    $this->actingAs(User::factory()->create(['role' => 'mahasiswa']))
         ->get(route('live-chat.operator.messages', $chat))
         ->assertForbidden();
     $this->get(route('live-chat.operator.chats'))->assertForbidden();
 
-    $this->actingAs(User::factory()->admin()->create());
+    $this->actingAs(User::factory()->create());
     $this->get(route('live-chat.operator.chats'))
         ->assertOk()
         ->assertJsonPath('chats.0.name', 'Mahasiswa');
@@ -102,7 +71,7 @@ it('refreshes operator messages and permits admin replies', function () {
 });
 
 it('rejects unsupported report filters', function () {
-    $this->actingAs(User::factory()->admin()->create())
-        ->get(route('operator.reports.index', ['period' => 3, 'category' => 'lainnya']))
-        ->assertSessionHasErrors(['period', 'category']);
+    $this->actingAs(User::factory()->create())
+        ->get(route('operator.reports.index', ['tahun' => 1, 'jenis' => 'lainnya']))
+        ->assertSessionHasErrors(['tahun', 'jenis']);
 });

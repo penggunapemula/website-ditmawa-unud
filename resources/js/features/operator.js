@@ -1,4 +1,4 @@
-import { $, $$, on, postJson, store, toast } from '../lib';
+import { $, $$, on, postJson, reducedMotion, store, toast } from '../lib';
 
 function sidebar() {
     const side = $('#sidebar');
@@ -10,21 +10,17 @@ function sidebar() {
     });
     on('click', '[data-sidebar-close]', () => side.classList.remove('is-open'));
     document.addEventListener('keydown', (event) => event.key === 'Escape' && side.classList.remove('is-open'));
+    /* Hanya kelompok berisi halaman aktif yang terbuka; mode ringkas butuh semua ikon. */
+    const groups = $$('details[data-group]', side);
+    const initial = groups.map((group) => group.open);
+    const openActive = () => groups.forEach((group, i) => { group.open = shell.classList.contains('is-compact') || initial[i]; });
     shell.classList.toggle('is-compact', store.get('sidebar-compact', false));
+    openActive();
     on('click', '[data-sidebar-compact]', () => {
         store.set('sidebar-compact', shell.classList.toggle('is-compact'));
-        $$('details', side).forEach((group) => { group.open = true; });
+        openActive();
     });
 
-    const closed = new Set(store.get('closed-groups', []));
-    $$('details[data-group]', side).forEach((group) => {
-        /* Grup berisi halaman aktif selalu terbuka. */
-        group.open = !closed.has(group.dataset.group) || !!$('[aria-current]', group) || shell.classList.contains('is-compact');
-        $('summary', group).addEventListener('click', () => setTimeout(() => {
-            group.open ? closed.delete(group.dataset.group) : closed.add(group.dataset.group);
-            store.set('closed-groups', [...closed]);
-        }));
-    });
     $('[data-menu-search]', side).addEventListener('input', (event) => {
         const term = event.target.value.trim().toLowerCase();
         $$('details[data-group]', side).forEach((group) => {
@@ -32,6 +28,7 @@ function sidebar() {
             group.hidden = term !== '' && !$('[data-menu-item]:not([hidden])', group);
             if (term) group.open = true;
         });
+        if (!term) openActive();
     });
 }
 
@@ -54,6 +51,17 @@ function confirmations() {
     });
 }
 
+/* Butir meluncur ke posisi baru, bukan melompat. */
+function slide(parent, move) {
+    const before = new Map([...parent.children].map((child) => [child, child.getBoundingClientRect().top]));
+    move();
+    if (reducedMotion()) return;
+    before.forEach((top, child) => {
+        const delta = top - child.getBoundingClientRect().top;
+        if (delta) child.animate([{ transform: `translateY(${delta}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
+    });
+}
+
 function dragList(container, itemSelector, onDrop) {
     let dragged;
     container.addEventListener('dragstart', (event) => {
@@ -66,7 +74,7 @@ function dragList(container, itemSelector, onDrop) {
         if (!dragged || !over || over === dragged || over.parentElement !== dragged.parentElement) return;
         event.preventDefault();
         const box = over.getBoundingClientRect();
-        over[event.clientY < box.top + box.height / 2 ? 'before' : 'after'](dragged);
+        slide(over.parentElement, () => over[event.clientY < box.top + box.height / 2 ? 'before' : 'after'](dragged));
     });
     container.addEventListener('dragend', () => {
         if (!dragged) return;
@@ -82,7 +90,7 @@ function dragList(container, itemSelector, onDrop) {
         const focused = document.activeElement;
         const other = event.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling;
         if (!other?.matches(itemSelector)) return;
-        other[event.key === 'ArrowUp' ? 'before' : 'after'](item);
+        slide(item.parentElement, () => other[event.key === 'ArrowUp' ? 'before' : 'after'](item));
         focused.focus();
         onDrop();
     });
