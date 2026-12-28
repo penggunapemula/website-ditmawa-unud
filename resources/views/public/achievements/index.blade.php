@@ -3,7 +3,7 @@
 @section('content')
 <x-page-head title="Prestasi Mahasiswa" lead="Capaian yang sudah diverifikasi dan diterbitkan Direktorat."/>
 <div class="wrap section">
-    <form class="toolbar glass is-sticky" data-autosubmit>
+    <form class="toolbar glass" data-autosubmit>
         <label class="sr-only" for="q">Cari</label><input id="q" name="q" value="{{ request('q') }}" placeholder="Cari prestasi atau nama">
         @foreach(['tingkat' => ['Semua tingkat', $levels->pluck('name', 'id')], 'kategori' => ['Semua kategori', $categories->pluck('name', 'id')], 'fakultas' => ['Semua fakultas', collect(config('ditmawa.faculties'))->mapWithKeys(fn ($f) => [$f => $f])], 'tahun' => ['Semua tahun', $years->mapWithKeys(fn ($y) => [$y => $y])], 'urut' => ['Terbaru', collect(['lama' => 'Terlama', 'nama' => 'Nama A-Z'])]] as $name => [$all, $options])
             <label class="sr-only" for="f-{{ $name }}">{{ $name }}</label><select id="f-{{ $name }}" name="{{ $name }}"><option value="">{{ $all }}</option>@foreach($options as $v => $l)<option value="{{ $v }}" @selected((string) request($name) === (string) $v)>{{ $l }}</option>@endforeach</select>

@@ -9,6 +9,11 @@
         @endforeach
         @unless($site->address || $site->contact_email || $site->contact_phone)<li class="card"><p>Alamat dan nomor kontak belum dipublikasikan. Gunakan formulir atau live chat.</p></li>@endunless
     </ul>
+    @php($place = $site->address ?: 'Rektorat Universitas Udayana, Jimbaran')
+    <section class="card contact-map" aria-labelledby="map-title">
+        <header><h2 id="map-title">Peta lokasi</h2><a class="btn btn-ghost" href="{{ $site->map_url ?: 'https://www.google.com/maps/search/?api=1&query='.urlencode($place) }}" target="_blank" rel="noopener"><x-icon name="external"/>Buka di Google Maps</a></header>
+        <iframe src="https://www.google.com/maps?q={{ urlencode($place) }}&output=embed" title="Peta lokasi {{ $place }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </section>
     <div class="split">
         <section class="card"><h2>Kirim pesan</h2>@include('public.aspirations.form')</section>
         <section class="contact-faq-section">

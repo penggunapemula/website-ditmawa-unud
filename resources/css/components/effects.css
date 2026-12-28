@@ -1,0 +1,37 @@
+/* Efek penghias: semuanya mati saat pengguna memilih gerak minimal. */
+.card, .tile > span, .stories a, .contact-cards li, .kpis .glass, .chart-card {
+    background-image: radial-gradient(280px circle at var(--mx, -600px) var(--my, -600px), rgb(113 149 217 / .16), transparent 70%);
+}
+.quick a.glass { background-image: radial-gradient(220px circle at var(--mx, -600px) var(--my, -600px), rgb(242 194 0 / .26), transparent 70%); }
+.tile > span { background-image: radial-gradient(240px circle at var(--mx, -600px) var(--my, -600px), rgb(242 194 0 / .22), transparent 70%), linear-gradient(transparent, rgb(6 20 61 / .94) 45%); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    [data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 180ms var(--ease), translate var(--t) var(--ease), box-shadow var(--t); }
+    [data-tilt]:hover { box-shadow: 0 22px 44px rgb(12 28 56 / .18); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        body.public::before { content: ''; position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--color-amber), #FFE27A); transform-origin: left; animation: grow-x linear both; animation-timeline: scroll(root); }
+        body.public:has([data-read-progress])::before { display: none; }
+    }
+    .page-head .wrap > * { animation: rise 600ms var(--ease) backwards; }
+    .page-head .wrap > :nth-child(2) { animation-delay: 90ms; }
+    .page-head .wrap > :nth-child(n+3) { animation-delay: 180ms; }
+    .page-head::after { content: ''; position: absolute; left: 0; bottom: 0; width: 30%; height: 2px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: sweep 4.5s var(--ease) infinite; }
+    .hero-photo { animation: settle 7s var(--ease) both; }
+    @supports (animation-timeline: scroll()) {
+        .hero-photo { animation: settle 7s var(--ease) both, parallax linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100vh; }
+    }
+    .hero-orbit .orbit-ring:nth-child(1) { animation: turn 90s linear infinite; }
+    .hero-orbit .orbit-ring:nth-child(2) { animation: turn 70s linear infinite reverse; }
+    .hero-orbit .orbit-ring:nth-child(3) { animation: turn 45s linear infinite; }
+    .page-head > .orbit { animation-duration: 60s; }
+    .chat-fab { animation: halo 3s ease-out infinite; }
+}
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sweep { from { translate: -100% 0; } 60%, to { translate: 440% 0; } }
+@keyframes settle { from { scale: 1.12; } to { scale: 1; } }
+@keyframes parallax { to { translate: 0 90px; } }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgb(242 194 0 / .55); } 70%, 100% { box-shadow: 0 0 0 16px rgb(242 194 0 / 0); } }

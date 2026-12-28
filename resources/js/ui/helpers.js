@@ -1,4 +1,4 @@
-import { $$, on, postJson, toast, dismissLater } from '../lib';
+import { $$, on, toast, dismissLater } from '../lib';
 
 async function copy(text) {
     try {
@@ -42,19 +42,6 @@ export default function helpers() {
         toast('Disalin.');
     });
     on('click', '[data-print]', () => print());
-
-    on('click', '[data-helpful]', async (_, button) => {
-        const box = button.closest('[data-feedback]');
-        $$('button', box).forEach((other) => { other.disabled = true; });
-        try {
-            const response = await postJson(box.dataset.feedback, { path: box.dataset.path, helpful: button.dataset.helpful === '1' });
-            if (!response.ok) throw new Error();
-            box.textContent = 'Terima kasih atas masukannya.';
-        } catch {
-            $$('button', box).forEach((other) => { other.disabled = false; });
-            toast('Masukan belum terkirim. Coba lagi.', true);
-        }
-    });
 
     if (document.body.hasAttribute('data-pwa') && 'serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(() => {});

@@ -1,6 +1,6 @@
 @page { size: A4; margin: 14mm; }
 @media print {
-    .nav, .dock, .chat-fab, .foot, .feedback, .sidebar, .scrim, .topbar, .toolbar, .actions, .share, .flow-controls, .flow-lines, .toasts, .skip, .read-progress, .btn, dialog { display: none; }
+    .nav, .dock, .chat-fab, .foot, .sidebar, .scrim, .topbar, .toolbar, .actions, .share, .flow-controls, .flow-lines, .toasts, .skip, .read-progress, .btn, dialog { display: none; }
     body { background: #fff; font-size: 11pt; }
     .shell, .charts, .split { display: block; }
     .workspace { padding: 0; }

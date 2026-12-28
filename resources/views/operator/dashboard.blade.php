@@ -14,6 +14,5 @@
     <section class="panel"><h2>Agenda terdekat</h2>@forelse($agendas as $a)<p class="row"><strong>{{ $a->title }}</strong><span>{{ $a->start_at->translatedFormat('d M H.i') }}</span></p>@empty<x-empty title="Belum ada agenda"/>@endforelse</section>
     <section class="panel"><h2>Berita terbaru</h2>@forelse($news as $n)<p class="row"><a href="{{ route('operator.news.edit', $n) }}">{{ $n->title }}</a><x-badge :tone="$n->status === 'published' ? 'success' : 'muted'">{{ $n->status === 'published' ? 'Terbit' : 'Draf' }}</x-badge></p>@empty<x-empty title="Belum ada berita"/>@endforelse</section>
     <section class="panel"><h2>Aktivitas terbaru</h2>@forelse($activities as $log)<p class="row"><span>{{ $log->description }}</span><small>{{ $log->created_at->diffForHumans() }}</small></p>@empty<x-empty title="Belum ada aktivitas"/>@endforelse</section>
-    <section class="panel"><h2>Umpan balik halaman</h2>@forelse($feedback as $f)<p class="row"><span>{{ $f->path }}</span><span>{{ $f->yes }} dari {{ $f->total }} terbantu</span></p>@empty<x-empty title="Belum ada umpan balik"/>@endforelse</section>
 </div>
 @endsection

@@ -8,7 +8,7 @@ return [
     // Susunan menu bawaan; setelah di-seed, sumbernya adalah Menu Website di operator.
     'menu' => [
         'Beranda' => 'home',
-        'Tentang' => ['directorate.profile', 'directorate.organization'],
+        'Tentang' => 'directorate.profile',
         'Layanan' => ['public.services', 'scholarships.index', 'pkm.public.index', 'organizations.index', 'public.flow', 'public.counseling'],
         'Informasi' => ['public.news.index', 'public.announcements', 'public.agenda', 'public.calendar', 'public.guide', 'public.gallery', 'public.documents', 'public.faq'],
         'Prestasi' => ['prestasi.public.index', 'stories.index'],

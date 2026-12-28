@@ -214,13 +214,6 @@
 
 <main id="isi"><?php echo $__env->yieldContent('content'); ?></main>
 
-<?php if (! (request()->routeIs('offline', 'home'))): ?>
-<div class="feedback wrap" data-feedback="<?php echo e(route('feedback.store')); ?>" data-path="/<?php echo e(request()->path() === '/' ? '' : request()->path()); ?>">
-    <span>Apakah informasi ini membantu?</span>
-    <span class="feedback-choices"><button type="button" class="btn btn-ghost" data-helpful="1">Ya</button><button type="button" class="btn btn-ghost" data-helpful="0">Tidak</button></span>
-</div>
-<?php endif; ?>
-
 <footer class="foot">
     <?php if (isset($component)) { $__componentOriginalfd394ede1573c0e834be4f6445d0f437 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalfd394ede1573c0e834be4f6445d0f437 = $attributes; } ?>

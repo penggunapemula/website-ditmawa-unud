@@ -2,12 +2,10 @@
 @section('title', 'Profil Direktorat')
 @section('content')
 <x-page-head title="Profil Direktorat" :lead="$site->motto"/>
-<div class="wrap section side-layout">
-    <nav class="sticky-nav" aria-label="Isi halaman" data-spy>
-        <a href="#deskripsi">Deskripsi</a><a href="#tugas">Tugas dan fungsi</a><a href="#visi-misi">Visi dan misi</a><a href="#dokumen">Dokumen</a><a href="#kontak">Kontak</a><a href="{{ route('directorate.organization') }}">Struktur organisasi</a>
-    </nav>
+@include('public.partials.about-nav')
+<div class="wrap section about-page">
     <div class="narrative">
-        <section id="deskripsi"><h2>Deskripsi</h2><p class="lead">{{ $site->profile_description ?: 'Deskripsi belum diisi.' }}</p></section>
+        <section id="deskripsi" class="about-lead"><h2>Deskripsi</h2><p class="lead">{{ $site->profile_description ?: 'Deskripsi belum diisi.' }}</p><p class="scroll-hint" aria-hidden="true">Gulir untuk melihat selengkapnya<x-icon name="chevron-down"/></p></section>
         <section id="tugas" class="reveal"><h2>Tugas dan fungsi</h2>@if($site->lines('duties'))<ul>@foreach($site->lines('duties') as $line)<li>{{ $line }}</li>@endforeach</ul>@else<x-empty title="Belum dipublikasikan"/>@endif</section>
         <section id="visi-misi" class="vision reveal">
             <h2>Visi</h2><blockquote>{{ $site->vision ?: 'Visi belum dipublikasikan.' }}</blockquote>

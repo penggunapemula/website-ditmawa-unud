@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Aspiration;
 use App\Models\Faq;
-use App\Models\PageFeedback;
 use App\Support\Calendar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -60,14 +59,6 @@ class VisitorController extends Controller
         }
 
         return view('public.aspirations.track', ['item' => $item]);
-    }
-
-    public function feedback(Request $request)
-    {
-        $data = $request->validate(['path' => 'required|string|max:200|starts_with:/', 'helpful' => 'required|boolean']);
-        PageFeedback::create($data);
-
-        return response()->json(['ok' => true]);
     }
 
     public function saved()

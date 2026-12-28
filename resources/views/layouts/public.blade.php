@@ -43,13 +43,6 @@
 
 <main id="isi">@yield('content')</main>
 
-@unless(request()->routeIs('offline', 'home'))
-<div class="feedback wrap" data-feedback="{{ route('feedback.store') }}" data-path="/{{ request()->path() === '/' ? '' : request()->path() }}">
-    <span>Apakah informasi ini membantu?</span>
-    <span class="feedback-choices"><button type="button" class="btn btn-ghost" data-helpful="1">Ya</button><button type="button" class="btn btn-ghost" data-helpful="0">Tidak</button></span>
-</div>
-@endunless
-
 <footer class="foot">
     <x-orbit/>
     <div class="wrap foot-grid">

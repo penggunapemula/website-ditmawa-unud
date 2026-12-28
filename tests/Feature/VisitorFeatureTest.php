@@ -46,8 +46,3 @@ it('menyimpan percakapan live chat dan balasan operator', function () {
     $this->actingAs(operator())->post(route('live-chat.reply', $chat), ['body' => 'Halo juga'])->assertRedirect();
     $this->getJson(route('live-chat.operator.messages', $chat))->assertJsonPath('messages.1.body', 'Halo juga');
 });
-
-it('mencatat umpan balik halaman', function () {
-    $this->postJson('/umpan-balik', ['path' => '/faq', 'helpful' => true])->assertOk();
-    $this->assertDatabaseHas('page_feedback', ['path' => '/faq']);
-});

@@ -32,7 +32,7 @@ class Menu
             return [
                 'label' => $item['label'],
                 'href' => $route ? route($route) : ($item['url'] ?: null),
-                'active' => ($route && request()->routeIs($route, preg_replace('/\.index$/', '.*', $route))) || collect($children)->contains('active', true),
+                'active' => ($route && request()->routeIs($route, preg_replace(['/\.index$/', '/^directorate\.profile$/'], ['.*', 'directorate.*'], $route))) || collect($children)->contains('active', true),
                 'children' => $children,
             ];
         };

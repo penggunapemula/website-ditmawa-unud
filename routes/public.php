@@ -59,7 +59,6 @@ Route::controller(VisitorController::class)->group(function () {
     Route::post('aspirasi', 'store')->middleware('throttle:4,10')->name('aspirations.store');
     Route::get('aspirasi/lacak', 'track')->name('aspirations.track');
     Route::post('aspirasi/lacak', 'lookup')->middleware('throttle:8,1')->name('aspirations.lookup');
-    Route::post('umpan-balik', 'feedback')->middleware('throttle:10,1')->name('feedback.store');
     Route::get('pengingat', 'saved')->name('public.saved');
     Route::get('kebijakan-privasi', 'privacy')->name('public.privacy');
     Route::get('luring', 'offline')->name('offline');

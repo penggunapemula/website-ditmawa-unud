@@ -1,6 +1,6 @@
 .nav { position: fixed; z-index: 30; top: 12px; left: 50%; translate: -50% 0; width: min(1240px, 100% - 24px); display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; transition: top var(--t), padding var(--t); }
 .nav::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; }
-.nav.is-compact { top: 6px; padding-block: 4px; }
+.nav.is-compact { padding-block: 4px; }
 .nav.is-compact::before { background: rgb(255 255 255 / .82); }
 .nav-brand { text-decoration: none; margin-right: auto; min-width: 0; }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }

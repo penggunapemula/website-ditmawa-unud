@@ -12,7 +12,6 @@ use App\Models\CompetitionRegistration;
 use App\Models\DirectorateDocument;
 use App\Models\ExternalLink;
 use App\Models\News;
-use App\Models\PageFeedback;
 use App\Models\Scholarship;
 use App\Models\Service;
 use App\Modules\PKM\Models\PkmSubmission;
@@ -68,7 +67,6 @@ class DashboardController extends Controller
             'agendas' => Agenda::published()->where('start_at', '>=', now())->orderBy('start_at')->take(4)->get(),
             'news' => News::latest()->take(4)->get(),
             'activities' => ActivityLog::with('user')->latest('id')->take(8)->get(),
-            'feedback' => PageFeedback::selectRaw('path, sum(helpful) as yes, count(*) as total')->groupBy('path')->orderByDesc('total')->take(5)->get(),
         ]);
     }
 }

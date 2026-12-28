@@ -2,6 +2,7 @@
 @section('title', 'Struktur Organisasi')
 @section('content')
 <x-page-head title="Struktur Organisasi" lead="Susunan jabatan di Direktorat Kemahasiswaan."/>
+@include('public.partials.about-nav')
 <div class="wrap section" data-org>
     @if($positions->isEmpty())
         <x-empty title="Struktur belum dipublikasikan" text="Operator sedang melengkapi data pejabat."/>

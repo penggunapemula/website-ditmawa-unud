@@ -1,4 +1,4 @@
-<form class="toolbar glass is-sticky" action="{{ route($route) }}" data-ajax-filter="[data-stats]">
+<form class="toolbar glass" action="{{ route($route) }}" data-ajax-filter="[data-stats]">
     <label class="sr-only" for="tahun">Tahun</label><select id="tahun" name="tahun"><option value="">Semua tahun</option>@foreach($years as $y)<option @selected($year === $y)>{{ $y }}</option>@endforeach</select>
     <label class="sr-only" for="fakultas">Fakultas</label><select id="fakultas" name="fakultas"><option value="">Semua fakultas</option>@foreach(config('ditmawa.faculties') as $f)<option @selected($faculty === $f)>{{ $f }}</option>@endforeach</select>
     <label class="sr-only" for="jenis">Jenis</label><select id="jenis" name="jenis"><option value="">Semua data</option>@foreach(\App\Support\Stats::METRICS as $k => $l)<option value="{{ $k }}" @selected($only === $k)>{{ $l }}</option>@endforeach</select>
