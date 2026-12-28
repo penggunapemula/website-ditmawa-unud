@@ -20,3 +20,14 @@ it('menyesuaikan menu Tentang lama tanpa menghapus subitemnya', function () {
 
     expect($parent->fresh()->route_name)->toBe('directorate.profile')->and($child->fresh()->is_active)->toBeFalsy();
 });
+
+it('tetap menyembunyikan dropdown Tentang meski data lama belum dimigrasi', function () {
+    $parent = WebsiteMenu::create(['label' => 'Tentang', 'sort_order' => 1, 'is_active' => true, 'is_dropdown' => true]);
+    WebsiteMenu::create(['parent_id' => $parent->id, 'label' => 'Profil', 'route_name' => 'directorate.profile', 'sort_order' => 2, 'is_active' => true]);
+    WebsiteMenu::create(['parent_id' => $parent->id, 'label' => 'Organisasi', 'route_name' => 'directorate.organization', 'sort_order' => 3, 'is_active' => true]);
+
+    $about = collect(Menu::tree())->firstWhere('label', 'Tentang');
+
+    expect($about['href'])->toBe(route('directorate.profile'))
+        ->and($about['children'])->toBe([]);
+});

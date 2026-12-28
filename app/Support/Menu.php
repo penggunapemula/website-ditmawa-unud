@@ -26,6 +26,15 @@ class Menu
         $build = fn ($row) => ['label' => $row->label, 'route' => $row->route_name, 'url' => $row->url, 'children' => []];
         $items = $rows->isEmpty() ? self::defaults() : $rows->whereNull('parent_id')->map(fn ($p) => array_merge($build($p), ['children' => $rows->where('parent_id', $p->id)->map($build)->values()->all()]))->values()->all();
         $resolve = function (array $item) use (&$resolve) {
+            if ($item['label'] === 'Tentang') {
+                return [
+                    'label' => 'Tentang',
+                    'href' => route('directorate.profile'),
+                    'active' => request()->routeIs('directorate.profile', 'directorate.organization'),
+                    'children' => [],
+                ];
+            }
+
             $route = $item['route'] && Route::has($item['route']) ? $item['route'] : null;
             $children = array_values(array_filter(array_map($resolve, $item['children']), fn ($c) => $c['href']));
 
