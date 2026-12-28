@@ -11,9 +11,11 @@
     </ul>
     <div class="split">
         <section class="card"><h2>Kirim pesan</h2>@include('public.aspirations.form')</section>
-        <section>
+        <section class="contact-faq-section">
             <h2>Butuh jawaban cepat?</h2><button type="button" class="btn btn-primary" data-open="chat"><x-icon name="chat"/>Buka live chat</button>
-            @foreach($faqs as $f)<details class="accordion"><summary>{{ $f->question }}</summary><p>{{ $f->answer }}</p></details>@endforeach
+            <div class="contact-faq-list">
+                @foreach($faqs as $f)<details class="accordion"><summary>{{ $f->question }}</summary><p>{{ $f->answer }}</p></details>@endforeach
+            </div>
         </section>
     </div>
     <div class="operator-card card"><x-icon name="lock"/><span><strong>Khusus operator</strong></span>

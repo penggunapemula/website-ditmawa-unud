@@ -22,6 +22,17 @@ CREATE TABLE `users` (
     KEY `users_role_index` (`role`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+INSERT INTO `users` (`name`, `email`, `password`, `role`, `is_active`, `created_at`, `updated_at`)
+VALUES (
+    'Operator Direktorat',
+    'operator_direktorat@unud.ac.id',
+    '$2y$10$HMqBx9BIwvMndcK79mxCtO1VsSe4IE6ZK6L7eTIDY5kl9lLdRJUi6',
+    'admin',
+    1,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
 CREATE TABLE `password_reset_tokens` (
     `email` VARCHAR(255) NOT NULL,
     `token` VARCHAR(255) NOT NULL,

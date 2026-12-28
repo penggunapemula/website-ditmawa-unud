@@ -153,6 +153,9 @@ li.is-closed > ul { display: none; }
 .contact-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .contact-cards li { overflow-wrap: anywhere; }
 .contact-cards .icon { width: 1.8rem; height: 1.8rem; color: var(--color-brand-700); }
+.contact-faq-section { padding-block: 12px; }
+.contact-faq-section h2 { margin-bottom: 12px; }
+.contact-faq-list { margin-top: 12px; }
 .operator-card { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; max-width: 460px; }
 .operator-card > * + * { margin-top: 0; }
 .operator-card .btn { margin-left: auto; }
