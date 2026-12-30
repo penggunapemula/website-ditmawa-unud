@@ -63,6 +63,18 @@ it('menambah, mengubah, dan menghapus data', function (string $key) {
     }
 })->with(array_keys(Registry::MAP));
 
+it('lists uploaded documents without requiring intl', function () {
+    $this->post(route('operator.cms.store', 'dokumen'), payload(Registry::get('dokumen')->fields(null)))
+        ->assertSessionHasNoErrors();
+
+    $this->get(Navigation::url('dokumen'))->assertOk()->assertSee('10 KB');
+});
+
+it('previews edited documents submitted with put', function () {
+    $this->put(route('operator.cms.preview', 'dokumen'), payload(Registry::get('dokumen')->fields(null)))
+        ->assertOk();
+});
+
 it('menggandakan data yang mendukung salinan', function (string $key) {
     $resource = Registry::get($key);
     $this->post(route('operator.cms.store', $key), payload($resource->fields(null)));

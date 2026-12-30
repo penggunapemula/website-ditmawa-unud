@@ -37,7 +37,7 @@
                             @case('bool') <x-badge :tone="$value ? 'success' : 'muted'">{{ $value ? 'Ya' : 'Tidak' }}</x-badge> @break
                             @case('date') {{ $value?->translatedFormat('d M Y') }} @break
                             @case('datetime') {{ $value?->translatedFormat('d M Y H.i') }} @break
-                            @case('size') {{ Number::fileSize((int) $value) }} @break
+                            @case('size') {{ \App\Support\FileSize::format((int) $value) }} @break
                             @case('badge') <x-badge>{{ $value }}</x-badge> @break
                             @case('status')
                                 @php($raw = $value instanceof BackedEnum ? $value->value : $value)

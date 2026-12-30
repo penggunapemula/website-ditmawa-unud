@@ -63,7 +63,7 @@ Route::middleware(['auth', 'operator', 'idle'])->group(function () {
             Route::post('cms/{section}', 'store')->name('cms.store');
             Route::post('cms/{section}/urutan', 'reorder')->name('cms.reorder');
             Route::post('cms/{section}/susun', 'arrange')->name('cms.arrange');
-            Route::post('cms/{section}/pratinjau', 'preview')->name('cms.preview');
+            Route::match(['post', 'put'], 'cms/{section}/pratinjau', 'preview')->name('cms.preview');
             Route::get('cms/{section}/{id}/ubah', 'edit')->name('cms.edit')->whereNumber('id');
             Route::post('cms/{section}/{id}/gandakan', 'duplicate')->name('cms.duplicate')->whereNumber('id');
             Route::put('cms/{section}/{id}', 'update')->name('cms.update')->whereNumber('id');
