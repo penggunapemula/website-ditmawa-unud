@@ -6,7 +6,7 @@
     <div class="hero-body">
         <h1>Layanan kemahasiswaan Universitas Udayana</h1>
         <p><?php echo e($site->site_description); ?></p>
-        <form class="hero-search glass" action="<?php echo e(route('public.search')); ?>" role="search">
+        <form class="hero-search glass" action="<?php echo e(route('public.search')); ?>" role="search" data-suggest="<?php echo e(route('public.search.suggest')); ?>">
             <?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
 <?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'search']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
@@ -28,7 +28,7 @@
 <?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
 <?php endif; ?>
             <label class="sr-only" for="hero-q">Cari informasi</label>
-            <input id="hero-q" name="q" placeholder="Cari beasiswa, pengumuman, dokumen" minlength="2" required>
+            <input id="hero-q" name="q" placeholder="Cari beasiswa, pengumuman, dokumen" minlength="2" maxlength="80" autocomplete="off" required>
             <button class="btn btn-primary">Cari</button>
         </form>
         <p class="suggest"><?php $__currentLoopData = ['beasiswa', 'PKM', 'organisasi', 'akun']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $word): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><a href="<?php echo e(route('public.search', ['q' => $word])); ?>"><?php echo e($word); ?></a><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></p>
@@ -133,6 +133,41 @@
 </section>
 <?php endif; ?>
 
+
+<section class="wrap needs reveal" aria-labelledby="needs-title">
+    <div class="section-head"><h2 id="needs-title">Mulai dari kebutuhan Anda</h2></div>
+    <ul class="needs-grid">
+        <?php $__currentLoopData = [
+            ['public.guide', 'graduation', 'Saya mahasiswa baru', 'Langkah awal, akun yang perlu aktif, dan sistem yang akan dipakai.'],
+            ['public.finder', 'search', 'Belum tahu layanannya', 'Jawab tiga pertanyaan singkat.'],
+            ['public.checklist', 'file-text', 'Menyiapkan berkas', 'Cek syarat sebelum mendaftar.'],
+            ['public.counseling', 'users', 'Butuh teman bicara', 'Jalur konseling mahasiswa.'],
+            ['aspirations.create', 'chat', 'Ada keluhan atau usul', 'Kirim tanpa akun, lalu lacak.'],
+        ]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as [$r, $icon, $title, $text]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+            <li><a href="<?php echo e(route($r)); ?>"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => $icon]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('icon'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['name' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($icon)]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
+<?php $attributes = $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
+<?php unset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
+<?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
+<?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
+<?php endif; ?><strong><?php echo e($title); ?></strong><span><?php echo e($text); ?></span></a></li>
+        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    </ul>
+</section>
+
 <?php ($tour = [
     ['graduation', 'Beasiswa', 'Lihat tenggat terdekat, syarat, dan berkas sebelum mendaftar.', 'scholarships.index', 'Cari beasiswa', $openScholarships->map(fn ($x) => [$x->name, 'Ditutup '.$x->close_at->translatedFormat('d M Y')])],
     ['flask', 'PKM', 'Dari gagasan sampai proposal: skema, periode, dan alur pendaftaran.', 'pkm.public.index', 'Buka informasi PKM', $open->map(fn ($x) => [$x->name, 'Ditutup '.$x->close_at->translatedFormat('d M Y')])],
@@ -145,6 +180,7 @@
             <div class="section-head"><h2 id="tour-title">Tur layanan</h2>
                 <div class="tour-steps" hidden><?php $__currentLoopData = $tour; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><button type="button" data-tour-go="<?php echo e($loop->index); ?>"><?php echo e($t[1]); ?></button><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
             </div>
+            <div class="tour-bar" aria-hidden="true"><b></b></div>
             <div class="tour-panels">
                 <?php $__currentLoopData = $tour; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as [$icon, $name, $text, $r, $cta, $rows]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <article class="tour-panel" data-tour-panel>
@@ -358,8 +394,15 @@
 <section class="reveal">
     <div class="wrap section-head"><h2>Galeri kegiatan</h2><a href="<?php echo e(route('public.gallery')); ?>">Semua album</a></div>
     <div class="strip" data-drag-scroll tabindex="0" aria-label="Geser untuk melihat foto">
-        <?php $__currentLoopData = $photos; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $photo): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><a href="<?php echo e(Storage::url($photo->image_path)); ?>" data-lightbox="home" data-caption="<?php echo e($photo->caption); ?>"><img src="<?php echo e(Storage::url($photo->image_path)); ?>" alt="<?php echo e($photo->caption ?: 'Foto kegiatan'); ?>" loading="lazy" width="320" height="220"></a><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        <?php $__currentLoopData = $photos; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $photo): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><a href="<?php echo e(Storage::url($photo->image_path)); ?>" data-lightbox="home" data-caption="<?php echo e($photo->caption); ?>"><img src="<?php echo e(Storage::url($photo->image_path)); ?>" <?php if($set = \App\Support\Img::srcset($photo->image_path)): ?> srcset="<?php echo e($set); ?>" sizes="320px" <?php endif; ?> alt="<?php echo e($photo->caption ?: 'Foto kegiatan'); ?>" loading="lazy" width="320" height="220"></a><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
     </div>
+</section>
+<?php endif; ?>
+
+<?php if($documents->isNotEmpty()): ?>
+<section class="wrap latest-docs reveal" aria-labelledby="docs-title">
+    <div class="section-head"><h2 id="docs-title">Dokumen terbaru</h2><a href="<?php echo e(route('public.documents')); ?>">Semua dokumen</a></div>
+    <ul class="docs"><?php $__currentLoopData = $documents; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><?php echo $__env->make('public.partials.document', ['d' => $d, 'level' => 'h3'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></ul>
 </section>
 <?php endif; ?>
 

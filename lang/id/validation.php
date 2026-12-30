@@ -28,7 +28,7 @@ return [
         'array' => ':Attribute tidak boleh memiliki lebih dari :max item.',
     ],
     'mimes' => ':Attribute harus berupa berkas dengan tipe: :values.',
-    'mimetypes' => ':Attribute harus berupa berkas dengan tipe: :values.',
+    'mimetypes' => 'Isi berkas :attribute tidak sesuai dengan jenisnya.',
     'min' => [
         'numeric' => ':Attribute minimal :min.',
         'file' => ':Attribute minimal :min kilobita.',
@@ -48,7 +48,8 @@ return [
     'required_if' => ':Attribute wajib diisi.',
     'string' => ':Attribute harus berupa teks.',
     'unique' => ':Attribute sudah digunakan.',
-    'uploaded' => ':Attribute gagal diunggah.',
+    'extensions' => 'Berkas :attribute harus berekstensi: :values.',
+    'uploaded' => ':Attribute gagal diunggah. Ukurannya mungkin melebihi batas server.',
     'attributes' => [
         'email' => 'email', 'password' => 'kata sandi', 'name' => 'nama', 'note' => 'catatan', 'title' => 'judul', 'body' => 'isi',
         'phone' => 'nomor telepon', 'nim' => 'NIM', 'role' => 'role', 'current_password' => 'kata sandi saat ini',

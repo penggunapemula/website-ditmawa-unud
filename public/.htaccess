@@ -36,3 +36,15 @@
     ExpiresByType text/css "access plus 1 year"
     ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
+
+# Batas unggah untuk Apache dengan mod_php (PHP-FPM memakai .user.ini).
+<IfModule mod_php.c>
+    php_value upload_max_filesize 12M
+    php_value post_max_size 128M
+    php_value max_file_uploads 40
+</IfModule>
+
+# Teks dikirim terkompresi.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>

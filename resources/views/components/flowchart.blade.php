@@ -12,7 +12,7 @@
         <section class="flow" id="flow-{{ $flow->id }}" role="tabpanel" aria-labelledby="tab-{{ $flow->id }}" data-flow @if($flow->program !== $active) hidden @endif>
             <div class="flow-track" data-flow-track style="--steps:{{ count($flow->steps) }}"><div class="flow-pin">
             <header class="flow-head">
-                <h3>{{ $flow->title }}</h3>
+                <h2>{{ $flow->title }}</h2>
                 @if($flow->is_sample)<x-sample/>@endif
                 <div class="flow-controls glass">
                     <button type="button" data-flow-prev aria-label="Langkah sebelumnya"><x-icon name="chevron-left"/></button>
@@ -50,7 +50,7 @@
                     @foreach($flow->steps as $i => $step)
                         <article data-panel="{{ $i }}" @if($i) hidden @endif>
                             <p class="muted">Langkah {{ $i + 1 }} dari {{ count($flow->steps) }}</p>
-                            <h4>{{ $step['title'] }}</h4>
+                            <h3>{{ $step['title'] }}</h3>
                             <p>{{ $step['text'] }}</p>
                             @if($step['docs'])<p><b>Dokumen:</b> {{ $step['docs'] }}</p>@endif
                             @if($step['due'])<p><b>Tenggat:</b> {{ $step['due'] }}</p>@endif

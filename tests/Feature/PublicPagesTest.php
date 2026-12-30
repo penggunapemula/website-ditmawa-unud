@@ -14,6 +14,12 @@ it('membuka semua halaman publik', function (string $path) {
     '/aspirasi/lacak', '/pengingat', '/kebijakan-privasi', '/luring', '/sitemap.xml', '/layanan/ekspor/csv', '/layanan/ekspor/pdf',
 ]);
 
+it('tidak menampilkan floating button Tanya AI', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSee('chat-fab');
+});
+
 it('mengalihkan alamat lama', function () {
     $this->get('/direktorat/tentang')->assertRedirect('/direktorat/profil');
     $this->get('/ruang-mahasiswa')->assertRedirect('/');

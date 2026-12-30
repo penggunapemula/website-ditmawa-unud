@@ -22,5 +22,6 @@
 @import './pages/auth.css' layer(pages);
 @import './pages/operator.css' layer(pages);
 @import './lingkar.css' layer(pages);
+@import './modern.css' layer(pages);
 @import './a11y.css';
 @import './print.css';

@@ -5,6 +5,7 @@ namespace App\Operator\Resources;
 use App\Models\DirectorateDocument;
 use App\Operator\Field as F;
 use App\Operator\Resource;
+use App\Support\DocumentFile;
 use App\Support\MediaStore;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -37,12 +38,17 @@ class DokumenResource extends Resource
         ];
     }
 
+    public function previewUrl(Model $item): ?string
+    {
+        return route('operator.documents.file', $item);
+    }
+
     public function prepare(array $data, ?Model $item, Request $request): array
     {
         if ($file = $request->file('file')) {
             $data['file_path'] = MediaStore::put($file, 'documents');
             $data['original_filename'] = $file->getClientOriginalName();
-            $data['mime_type'] = $file->getMimeType();
+            $data['mime_type'] = DocumentFile::MIMES[strtolower($file->getClientOriginalExtension())] ?? $file->getMimeType();
             $data['file_size'] = $file->getSize();
         }
         unset($data['file']);

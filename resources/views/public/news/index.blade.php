@@ -14,7 +14,7 @@
         <x-empty title="Berita tidak ditemukan" text="Ubah kata kunci atau pilih semua kategori."><a class="btn btn-ghost" href="{{ route('public.news.index') }}">Hapus filter</a></x-empty>
     @else
         <div class="editorial-grid">
-            @include('public.news.lead', ['item' => $news->first()])
+            @include('public.news.lead', ['item' => $news->first(), 'level' => 'h2', 'eager' => true])
             <ul class="news-list">@foreach($news->slice(1) as $item)<li>@include('public.news.row', ['item' => $item])</li>@endforeach</ul>
         </div>
         {{ $news->links('pagination') }}

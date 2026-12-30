@@ -13,6 +13,7 @@ export default function calendars() {
         let [year, month] = box.dataset.month.split('-').map(Number);
         month -= 1;
 
+        const label = (date) => new Date(`${date}T00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
         const showDay = (date, list) => {
             detail.replaceChildren(...list.map((event) => {
                 const link = document.createElement('a');
@@ -40,6 +41,7 @@ export default function calendars() {
                     $$('button', grid).forEach((other) => other.removeAttribute('aria-pressed'));
                     button.setAttribute('aria-pressed', 'true');
                     showDay(date, list);
+                    box.parentElement.dispatchEvent(new CustomEvent('datepick', { detail: { ids: list.map((event) => event.id), label: label(date) } }));
                 });
                 grid.append(button);
             }
@@ -56,5 +58,22 @@ export default function calendars() {
             grid.classList.add(Number(button.dataset.cal) > 0 ? 'from-right' : 'from-left');
         }));
         render();
+
+        const jump = Object.assign(document.createElement('button'), { type: 'button', className: 'btn btn-ghost', textContent: 'Hari ini' });
+        const row = Object.assign(document.createElement('div'), { className: 'cal-today' });
+        row.append(jump);
+        grid.after(row);
+        jump.addEventListener('click', () => {
+            [year, month] = [now.getFullYear(), now.getMonth()];
+            render();
+            const list = events.filter((event) => today >= event.date && today <= event.end);
+            const day = $('.is-today', grid);
+            if (list.length) {
+                day.click();
+                return;
+            }
+            detail.innerHTML = '<p class="muted">Tidak ada kegiatan hari ini.</p>';
+            box.parentElement.dispatchEvent(new CustomEvent('dateclear'));
+        });
     });
 }

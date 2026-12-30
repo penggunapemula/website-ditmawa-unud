@@ -13,11 +13,15 @@ class MediaStore
 
     public static function put(UploadedFile $file, string $dir): string
     {
-        $path = self::compress($file, $dir) ?? $file->store($dir, 'public');
+        // Ekstensi asli dipertahankan untuk dokumen; tebakan dari isi bisa menghasilkan ".zip".
+        $extension = strtolower($file->getClientOriginalExtension());
+        $path = self::compress($file, $dir) ?? (isset(DocumentFile::MIMES[$extension])
+            ? $file->storeAs($dir, bin2hex(random_bytes(20)).'.'.$extension, 'public')
+            : $file->store($dir, 'public'));
         Media::create([
             'path' => $path,
             'name' => $file->getClientOriginalName(),
-            'mime' => Storage::disk('public')->mimeType($path) ?: $file->getMimeType(),
+            'mime' => DocumentFile::MIMES[pathinfo($path, PATHINFO_EXTENSION)] ?? (Storage::disk('public')->mimeType($path) ?: $file->getMimeType()),
             'size' => Storage::disk('public')->size($path),
         ]);
 
@@ -43,11 +47,22 @@ class MediaStore
         if (max($w, $h) > self::MAX_SIDE) {
             $image = imagescale($image, (int) round($w * self::MAX_SIDE / max($w, $h)));
         }
-        ob_start();
-        imagewebp($image, null, 82);
         $path = $dir.'/'.bin2hex(random_bytes(16)).'.webp';
-        Storage::disk('public')->put($path, ob_get_clean());
+        self::write($image, $path);
+        foreach (Img::WIDTHS as $width) {
+            if ($width < imagesx($image)) {
+                self::write(imagescale($image, $width), Img::variant($path, $width));
+            }
+        }
 
         return $path;
+    }
+
+    private static function write(\GdImage $image, string $path): void
+    {
+        imagesavealpha($image, true);
+        ob_start();
+        imagewebp($image, null, 82);
+        Storage::disk('public')->put($path, ob_get_clean());
     }
 }

@@ -9,7 +9,7 @@
     <button type="button" class="btn btn-ghost" data-print><x-icon name="print"/>Cetak</button>
 </form>
 <dl class="kpis">
-    @foreach($metrics as $m)<div class="glass"><dt>{{ $m['label'] }}</dt><dd data-count="{{ $m['total'] }}">{{ $m['total'] }}</dd>@if($m['sample'])<x-sample/>@else<small>Database website</small>@endif</div>@endforeach
+    @foreach($metrics as $m)<div class="glass"><dt>{{ $m['label'] }}</dt><dd data-count="{{ $m['total'] }}">{{ $m['total'] }}</dd><dd class="sumber">@if($m['sample'])<x-sample/>@else<small>Database website</small>@endif</dd></div>@endforeach
 </dl>
 <div class="charts">
     @foreach($metrics as $key => $m)
@@ -28,9 +28,9 @@
     @endforeach
 </div>
 <h2>Tabel rekap</h2>
-<div class="table-wrap"><table class="table">
+<div class="table-wrap"><table class="table stack">
     <thead><tr><th scope="col">Data</th><th scope="col">Tahun</th><th scope="col">Jumlah</th><th scope="col">Sumber</th></tr></thead>
     <tbody>
-        @foreach($metrics as $m)@foreach(\App\Support\Stats::sum($m['rows'], 'year')->sortKeysDesc() as $y => $v)<tr><td>{{ $m['label'] }}</td><td>{{ $y }}</td><td>{{ $v }}</td><td>{{ $m['sample'] ? 'Data contoh' : 'Database website' }}</td></tr>@endforeach @endforeach
+        @foreach($metrics as $m)@foreach(\App\Support\Stats::sum($m['rows'], 'year')->sortKeysDesc() as $y => $v)<tr><td data-label="Data">{{ $m['label'] }}</td><td data-label="Tahun">{{ $y }}</td><td data-label="Jumlah">{{ $v }}</td><td data-label="Sumber">{{ $m['sample'] ? 'Data contoh' : 'Database website' }}</td></tr>@endforeach @endforeach
     </tbody>
 </table></div>

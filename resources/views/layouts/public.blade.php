@@ -91,10 +91,17 @@
 
 <dialog class="chat" id="chat" data-chat data-url="{{ route('live-chat.send') }}" aria-labelledby="chat-title">
     <header><div><h2 id="chat-title">Live chat</h2><small data-chat-status>{{ $site->isOpenNow() === false ? 'Di luar jam layanan. Pesan dibalas saat operator aktif.' : ($site->service_hours ?: 'Tinggalkan pesan untuk operator.') }}</small></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><x-icon name="x"/></button></header>
-    <div class="chat-log" data-chat-log aria-live="polite"><p class="muted">Tulis pertanyaan Anda. Jangan kirim data sensitif.</p></div>
+    <div class="chat-log" data-chat-log aria-live="polite">
+        <div class="chat-intro" data-chat-intro>
+            <p class="bubble from-ai">Halo! Saya asisten Direktorat Kemahasiswaan. Mau tanya soal apa?</p>
+            <div class="chat-chips" role="group" aria-label="Contoh pertanyaan">@foreach(['Beasiswa apa yang sedang dibuka?', 'Bagaimana alur daftar PKM?', 'Apa saja UKM yang ada?', 'Kontak dan jam layanan'] as $q)<button type="button" class="chip" data-chat-ask="{{ $q }}">{{ $q }}</button>@endforeach</div>
+            <p class="muted">Jawaban otomatis bisa keliru; periksa halaman sumbernya. Jangan kirim data pribadi.</p>
+        </div>
+    </div>
     <form data-chat-form>
         <label class="sr-only" for="chat-mode">Tujuan</label>
-        <select id="chat-mode" name="mode"><option value="operator">Operator</option>@if(config('services.anthropic.key'))<option value="ai">Asisten AI</option>@endif</select>
+        <select id="chat-mode" name="mode"><option value="ai">Asisten AI</option><option value="operator">Operator</option></select>
+        <button type="button" class="btn btn-ghost chat-handoff" data-chat-operator>Hubungi operator</button>
         <label class="sr-only" for="chat-body">Pesan</label>
         <input id="chat-body" name="body" maxlength="1000" required autocomplete="off" placeholder="Tulis pesan">
         <button class="btn btn-primary" aria-label="Kirim"><x-icon name="send"/></button>

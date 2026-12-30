@@ -26,6 +26,7 @@ class SettingsController extends Controller
             'kontak' => ['Kontak', ['address' => $area('Alamat', 1000), 'contact_email' => ['Email', 'email', 'nullable|email|max:255'], 'contact_phone' => $text('Telepon', 50), 'open_time' => ['Jam buka (WITA)', 'time', 'nullable|date_format:H:i'], 'close_time' => ['Jam tutup (WITA)', 'time', 'nullable|date_format:H:i'], 'service_hours' => $text('Keterangan jam layanan'), 'map_url' => $url('Tautan peta')]],
             'sosial' => ['Media sosial', ['social_media' => $area('Tautan media sosial (satu per baris)', 1000)]],
             'konseling' => ['Konseling dan darurat', ['counseling_name' => $text('Nama kanal konseling'), 'counseling_contact' => $text('Kontak konseling'), 'counseling_hours' => $text('Jam layanan konseling'), 'counseling_url' => $url('Tautan konseling'), 'emergency_contact' => $area('Kontak darurat (satu per baris)', 1000), 'taskforce_contact' => $text('Kontak Satgas penanganan kekerasan')]],
+            'asisten' => ['Asisten AI', ['ai_knowledge' => $area('Pengetahuan tambahan untuk asisten chat (pisahkan tiap topik dengan baris kosong; baris pertama jadi judul)', 20000)]],
             'privasi' => ['Privasi', ['privacy_policy' => $area('Kebijakan privasi')]],
         ];
 

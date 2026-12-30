@@ -142,6 +142,32 @@ function uploads() {
     });
 }
 
+/* Berkas yang baru dipilih bisa dilihat sebelum disimpan; PDF tampil langsung di bawah area unggah. */
+function filePreview() {
+    on('change', 'input[type="file"][data-file-preview]', (_, input) => {
+        const field = input.closest('.field');
+        const old = $('.file-preview', field);
+        if (old) {
+            URL.revokeObjectURL($('a', old)?.href);
+            old.remove();
+        }
+        const file = input.files[0];
+        if (!file) return;
+        const box = document.createElement('div');
+        box.className = 'file-preview';
+        const url = URL.createObjectURL(file);
+        const link = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener', textContent: `Buka ${file.name}` });
+        box.append(link);
+        if (file.type === 'application/pdf') {
+            box.append(Object.assign(document.createElement('iframe'), { className: 'doc-preview', src: url, title: `Pratinjau ${file.name}` }));
+        } else {
+            link.download = file.name;
+            box.append(Object.assign(document.createElement('small'), { textContent: 'Jenis berkas ini tidak bisa ditampilkan di peramban.' }));
+        }
+        field.append(box);
+    });
+}
+
 function editing() {
     on('click', '[data-repeater-add]', (_, button) => {
         const box = button.closest('[data-repeater]');
@@ -210,5 +236,6 @@ export default function operator() {
     confirmations();
     sorting();
     uploads();
+    filePreview();
     editing();
 }

@@ -37,6 +37,6 @@ class PublicAchievementController extends Controller
     {
         abort_unless($achievement->published_at && $achievement->status->value === 'approved', 404);
 
-        return view('public.achievements.show', ['item' => $achievement->load(['level', 'category']), 'story' => Story::live()->where('achievement_id', $achievement->id)->first()]);
+        return view('public.achievements.show', ['item' => $achievement->load(['level', 'category']), 'story' => Story::live()->where('achievement_id', $achievement->id)->first(), 'others' => Achievement::published()->whereKeyNot($achievement->id)->whereNotNull('photo')->latest('event_date')->take(11)->get()]);
     }
 }

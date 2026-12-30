@@ -21,8 +21,8 @@
 
 .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(46%, 170px), 1fr)); }
 .kpis > * { display: block; padding: 18px; text-decoration: none; color: var(--color-ink); min-width: 0; }
-.kpis dt { font-weight: 600; color: var(--color-ink-2); font-size: .92rem; }
-.kpis dd { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.1; color: var(--color-brand-950); font-variant-numeric: tabular-nums; }
+.kpis :is(dt, .kpi-label) { display: block; font-weight: 600; color: var(--color-ink-2); font-size: .92rem; }
+.kpis :is(dd[data-count], .kpi-value) { display: block; font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.1; color: var(--color-brand-950); font-variant-numeric: tabular-nums; }
 
 .charts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
 .chart-card, .panel .chart { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius); padding: 18px; min-width: 0; }

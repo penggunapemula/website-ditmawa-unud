@@ -23,6 +23,7 @@ use App\Support\Calendar;
 use App\Support\Stats;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 class ContentController extends Controller
@@ -45,6 +46,7 @@ class ContentController extends Controller
             'achievements' => Achievement::published()->with('level')->latest('event_date')->take(4)->get(),
             'galleries' => Gallery::where('is_published', true)->with('images')->latest('event_date')->take(8)->get(),
             'links' => ExternalLink::where('is_active', true)->orderBy('sort_order')->take(6)->get(),
+            'documents' => DirectorateDocument::where('is_public', true)->latest('published_at')->latest('id')->take(4)->get(),
             'organizations' => Organization::where('is_active', true)->orderBy('name')->take(3)->get(),
         ]);
     }
@@ -169,28 +171,51 @@ class ContentController extends Controller
 
     public function search(Request $request)
     {
-        $term = mb_substr(trim((string) $request->query('q')), 0, 80);
-        $groups = [];
-        if (mb_strlen($term) >= 2) {
-            $find = fn ($query, array $columns) => $query->where(function ($w) use ($columns, $term) {
-                foreach ($columns as $c) {
-                    $w->orWhere($c, 'like', "%{$term}%");
-                }
-            })->take(10)->get();
-            $map = fn ($rows, $title, $url, $text) => $rows->map(fn ($r) => ['title' => $r->{$title}, 'url' => $url($r), 'text' => strip_tags((string) $r->{$text})]);
-            $groups = array_filter([
-                'Berita' => $map($find(News::published(), ['title', 'excerpt']), 'title', fn ($r) => route('public.news.show', $r), 'excerpt'),
-                'Pengumuman' => $map($find(Announcement::live(), ['title', 'excerpt']), 'title', fn ($r) => route('public.announcements.show', $r), 'excerpt'),
-                'Layanan' => $map($find(Service::where('is_active', true), ['name', 'short_description']), 'name', fn ($r) => route('public.services').'#'.$r->slug, 'short_description'),
-                'Beasiswa' => $map($find(Scholarship::published(), ['name', 'provider']), 'name', fn ($r) => route('scholarships.show', $r->slug), 'provider'),
-                'Ormawa dan UKM' => $map($find(Organization::where('is_active', true), ['name', 'interest']), 'name', fn ($r) => route('organizations.show', $r->slug), 'description'),
-                'Dokumen' => $map($find(DirectorateDocument::where('is_public', true), ['title', 'description']), 'title', fn ($r) => route('public.documents.download', $r), 'description'),
-                'Tanya jawab' => $map($find(Faq::where('is_active', true), ['question', 'answer']), 'question', fn ($r) => route('public.faq').'#tanya-'.$r->id, 'answer'),
-                'Sistem informasi' => $map($find(ExternalLink::where('is_active', true), ['name', 'description']), 'name', fn ($r) => $r->url, 'description'),
-            ], fn ($rows) => $rows->isNotEmpty());
-        }
+        $term = $this->term($request);
 
-        return view('public.search', ['term' => $term, 'groups' => $groups]);
+        return view('public.search', ['term' => $term, 'groups' => $this->findContent($term, 10)]);
+    }
+
+    /** Saran langsung di bawah kotak cari; sumber datanya sama dengan halaman pencarian. */
+    public function suggest(Request $request)
+    {
+        $items = collect($this->findContent($this->term($request), 3))
+            ->flatMap(fn ($rows, $group) => $rows->map(fn ($row) => ['title' => $row['title'], 'group' => $group, 'url' => $row['url']]))
+            ->take(8)->values();
+
+        return response()->json(['items' => $items]);
+    }
+
+    private function term(Request $request): string
+    {
+        $term = $request->query('q');
+
+        return is_string($term) ? mb_substr(trim($term), 0, 80) : '';
+    }
+
+    /** @return array<string,Collection> hasil per kelompok, hanya konten yang terbit atau aktif */
+    private function findContent(string $term, int $perGroup): array
+    {
+        if (mb_strlen($term) < 2) {
+            return [];
+        }
+        $find = fn ($query, array $columns) => $query->where(function ($w) use ($columns, $term) {
+            foreach ($columns as $c) {
+                $w->orWhere($c, 'like', "%{$term}%");
+            }
+        })->take($perGroup)->get();
+        $map = fn ($rows, $title, $url, $text) => $rows->map(fn ($r) => ['title' => $r->{$title}, 'url' => $url($r), 'text' => strip_tags((string) $r->{$text})]);
+
+        return array_filter([
+            'Berita' => $map($find(News::published(), ['title', 'excerpt']), 'title', fn ($r) => route('public.news.show', $r), 'excerpt'),
+            'Pengumuman' => $map($find(Announcement::live(), ['title', 'excerpt']), 'title', fn ($r) => route('public.announcements.show', $r), 'excerpt'),
+            'Layanan' => $map($find(Service::where('is_active', true), ['name', 'short_description']), 'name', fn ($r) => route('public.services').'#'.$r->slug, 'short_description'),
+            'Beasiswa' => $map($find(Scholarship::published(), ['name', 'provider']), 'name', fn ($r) => route('scholarships.show', $r->slug), 'provider'),
+            'Ormawa dan UKM' => $map($find(Organization::where('is_active', true), ['name', 'interest']), 'name', fn ($r) => route('organizations.show', $r->slug), 'description'),
+            'Dokumen' => $map($find(DirectorateDocument::where('is_public', true), ['title', 'description']), 'title', fn ($r) => route('public.documents.download', $r), 'description'),
+            'Tanya jawab' => $map($find(Faq::where('is_active', true), ['question', 'answer']), 'question', fn ($r) => route('public.faq').'#tanya-'.$r->id, 'answer'),
+            'Sistem informasi' => $map($find(ExternalLink::where('is_active', true), ['name', 'description']), 'name', fn ($r) => $r->url, 'description'),
+        ], fn ($rows) => $rows->isNotEmpty());
     }
 
     public function stories()

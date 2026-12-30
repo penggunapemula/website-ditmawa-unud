@@ -85,6 +85,7 @@ Route::middleware(['auth', 'operator', 'idle'])->group(function () {
         Route::get('laporan/pdf', [ReportController::class, 'export'])->name('reports.export');
 
         Route::controller(ToolsController::class)->group(function () {
+            Route::get('dokumen/{document}/berkas', 'document')->name('documents.file');
             Route::get('media', 'media')->name('media.index');
             Route::post('media', 'mediaStore')->name('media.store');
             Route::delete('media/{media}', 'mediaDestroy')->name('media.destroy');

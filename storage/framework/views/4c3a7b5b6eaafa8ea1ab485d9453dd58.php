@@ -452,10 +452,17 @@
 <?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
 <?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
 <?php endif; ?></button></header>
-    <div class="chat-log" data-chat-log aria-live="polite"><p class="muted">Tulis pertanyaan Anda. Jangan kirim data sensitif.</p></div>
+    <div class="chat-log" data-chat-log aria-live="polite">
+        <div class="chat-intro" data-chat-intro>
+            <p class="bubble from-ai">Halo! Saya asisten Direktorat Kemahasiswaan. Mau tanya soal apa?</p>
+            <div class="chat-chips" role="group" aria-label="Contoh pertanyaan"><?php $__currentLoopData = ['Beasiswa apa yang sedang dibuka?', 'Bagaimana alur daftar PKM?', 'Apa saja UKM yang ada?', 'Kontak dan jam layanan']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $q): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><button type="button" class="chip" data-chat-ask="<?php echo e($q); ?>"><?php echo e($q); ?></button><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
+            <p class="muted">Jawaban otomatis bisa keliru; periksa halaman sumbernya. Jangan kirim data pribadi.</p>
+        </div>
+    </div>
     <form data-chat-form>
         <label class="sr-only" for="chat-mode">Tujuan</label>
-        <select id="chat-mode" name="mode"><option value="operator">Operator</option><?php if(config('services.anthropic.key')): ?><option value="ai">Asisten AI</option><?php endif; ?></select>
+        <select id="chat-mode" name="mode"><option value="ai">Asisten AI</option><option value="operator">Operator</option></select>
+        <button type="button" class="btn btn-ghost chat-handoff" data-chat-operator>Hubungi operator</button>
         <label class="sr-only" for="chat-body">Pesan</label>
         <input id="chat-body" name="body" maxlength="1000" required autocomplete="off" placeholder="Tulis pesan">
         <button class="btn btn-primary" aria-label="Kirim"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>

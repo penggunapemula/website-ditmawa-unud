@@ -53,7 +53,7 @@
 .banner h2 { color: #fff; }
 .banner .btn { margin-top: 12px; }
 
-.open-now, .intro, .editorial, .split.wrap, .systems-mini, section.reveal { margin-top: clamp(48px, 7vw, 88px); }
+.open-now, .needs, .intro, .editorial, .split.wrap, .latest-docs, .systems-mini, section.reveal { margin-top: clamp(48px, 7vw, 88px); }
 .section-head + .mosaic { margin-top: 0; }
 .open-now li { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: center; padding: 14px 18px; margin-top: 8px; background: var(--color-amber-soft); border-left: 4px solid var(--color-amber); border-radius: var(--radius-s); }
 .open-now a { font-weight: 750; }
@@ -82,3 +82,37 @@
 .systems-mini a:hover { border-color: var(--color-brand-300); }
 .systems-mini span { grid-column: 1; color: var(--color-ink-2); font-size: .9rem; }
 .systems-mini .icon { grid-column: 2; grid-row: 1; color: var(--color-brand-600); }
+
+/* Saran pencarian di bawah kotak cari. */
+.hero-search { position: relative; }
+.suggest-list { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; right: 0; max-height: min(264px, 42dvh); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-s); box-shadow: 0 18px 40px rgb(6 20 61 / .28); text-align: left; animation: rise 180ms var(--ease); }
+.suggest-list[hidden] { display: none; }
+.suggest-list a { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 12px; border-radius: 10px; color: var(--color-ink); text-decoration: none; }
+.suggest-list a:hover, .suggest-list a[aria-selected='true'] { background: var(--color-brand-100); color: var(--color-brand-950); }
+.suggest-title { font-weight: 650; min-width: 0; }
+.suggest-group { font-size: .78rem; font-weight: 700; color: var(--color-ink-2); }
+.suggest-empty { display: block; padding: 12px; color: var(--color-ink-2); }
+
+/* Susunan bento: satu ubin besar dan empat kecil, selalu mengisi penuh barisnya. */
+.needs-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.needs-grid li { display: grid; min-width: 0; }
+.needs-grid li:first-child { grid-column: 1 / -1; }
+.needs-grid a { display: flex; flex-direction: column; gap: 8px; padding: clamp(14px, 2.4vw, 22px); background-color: #fff; background-image: radial-gradient(220px circle at var(--gx, -999px) var(--gy, -999px), rgb(242 194 0 / .13), transparent 65%); border: 1px solid var(--color-line); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--color-ink); text-decoration: none; transition: translate var(--t) var(--ease), border-color var(--t); }
+.needs-grid a:hover { translate: 0 -3px; border-color: var(--color-brand-300); color: var(--color-ink); }
+.needs-grid .icon { width: 1.8rem; height: 1.8rem; color: var(--color-brand-700); }
+.needs-grid strong { line-height: 1.3; overflow-wrap: anywhere; }
+.needs-grid span { font-size: .88rem; color: var(--color-ink-2); }
+.needs-grid li:first-child a { justify-content: flex-end; background-color: var(--color-brand-900); border-color: var(--color-brand-900); color: #fff; }
+.needs-grid li:first-child strong { font-size: clamp(1.3rem, 2.6vw, 1.9rem); }
+.needs-grid li:first-child span { color: #DFE7F8; font-size: 1rem; }
+.needs-grid li:first-child .icon { color: var(--color-amber); width: 2.4rem; height: 2.4rem; }
+@media (min-width: 900px) {
+    .needs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .needs-grid li:first-child { grid-column: span 2; grid-row: span 2; }
+}
+/* Selama daftar saran terbuka, hero naik di atas lembaran dan cincin agar daftar tidak terpotong. */
+.hero-body { position: relative; }
+.hero:has(.suggest-list:not([hidden])) { z-index: 3; overflow: visible; }
+.hero:has(.suggest-list:not([hidden])) .hero-body { z-index: 5; }
+.page-head:has(.suggest-list:not([hidden])) { z-index: 5; overflow: visible; isolation: auto; }
+.page-head:has(.suggest-list:not([hidden])) > .orbit { display: none; }

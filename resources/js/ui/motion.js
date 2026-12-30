@@ -6,8 +6,8 @@ function countUp(element) {
     if (!Number.isFinite(total) || reducedMotion() || element.dataset.rolled) return;
     element.dataset.rolled = '1';
     const text = total.toLocaleString('id-ID');
-    element.setAttribute('aria-label', text);
-    element.replaceChildren(...[...text].map((char, i) => {
+    const spoken = Object.assign(document.createElement('span'), { className: 'sr-only', textContent: text });
+    element.replaceChildren(spoken, ...[...text].map((char, i) => {
         const column = document.createElement('span');
         column.className = 'odo';
         column.setAttribute('aria-hidden', 'true');

@@ -67,12 +67,16 @@ export default function filters() {
     });
     $$('[data-term]').forEach((list) => $$('[data-mark]', list).forEach((element) => mark(element, list.dataset.term)));
 
-    on('click', '[data-layout-toggle]', (_, button) => {
-        const list = $(button.dataset.layoutToggle);
-        const isList = list.classList.toggle('is-list');
-        button.setAttribute('aria-pressed', String(isList));
-        button.textContent = isList ? 'Tampilan kisi' : 'Tampilan daftar';
-        store.set('prestasi-list', isList);
+    on('click', '[data-layout-toggle]', (event, button) => {
+        const swap = () => {
+            const isList = $(button.dataset.layoutToggle).classList.toggle('is-list');
+            button.setAttribute('aria-pressed', String(isList));
+            button.textContent = isList ? 'Tampilan kisi' : 'Tampilan daftar';
+            store.set('prestasi-list', isList);
+        };
+        /* Ubin meluncur ke susunan barunya bila peramban mendukung View Transitions. */
+        if (event.isTrusted && !reducedMotion() && document.startViewTransition) document.startViewTransition(swap);
+        else swap();
     });
     if (store.get('prestasi-list', false)) $('[data-layout-toggle]')?.click();
 

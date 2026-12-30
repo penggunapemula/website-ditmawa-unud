@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Operator;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ResourceRequest;
 use App\Models\Competition;
+use App\Models\DirectorateDocument;
 use App\Models\Media;
 use App\Modules\PKM\Models\PkmPeriod;
 use App\Modules\PKM\Models\PkmScheme;
@@ -12,6 +13,7 @@ use App\Modules\PKM\Models\PkmTeam;
 use App\Operator\Registry;
 use App\Operator\Resource;
 use App\Support\ActivityLogger;
+use App\Support\DocumentFile;
 use App\Support\MediaStore;
 use App\Support\Navigation;
 use Illuminate\Database\Eloquent\Model;
@@ -235,10 +237,30 @@ class ResourceController extends Controller
         $resource = $this->resource($request);
         $rows = collect($resource->fields(null))
             ->reject(fn ($f) => in_array($f->type, ['image', 'images', 'file', 'steps', 'checkbox'], true))
-            ->mapWithKeys(fn ($f) => [$f->label => $f->options[$request->input($f->name)] ?? $request->input($f->name)])
+            ->mapWithKeys(function ($f) use ($request) {
+                $value = $request->input($f->name);
+
+                return [$f->label => is_scalar($value) ? ($f->options[$value] ?? $value) : null];
+            })
             ->filter(fn ($v) => is_scalar($v) && trim((string) $v) !== '');
 
-        return view('operator.resource.preview', ['resource' => $resource, 'rows' => $rows]);
+        return view('operator.resource.preview', ['resource' => $resource, 'rows' => $rows, 'attachment' => $this->previewFile($request, $resource)]);
+    }
+
+    /** Berkas yang baru dipilih ditanam langsung di halaman pratinjau, tanpa disimpan di server. */
+    private function previewFile(Request $request, Resource $resource): ?array
+    {
+        $request->validate(['file' => ['nullable', ...DocumentFile::rules()]]);
+        if ($file = $request->file('file')) {
+            $pdf = strtolower($file->getClientOriginalExtension()) === 'pdf';
+
+            return ['name' => $file->getClientOriginalName(), 'src' => $pdf ? 'data:application/pdf;base64,'.base64_encode($file->getContent()) : null];
+        }
+        if ($resource->key === 'dokumen' && ($document = DirectorateDocument::find($request->integer('id')))) {
+            return ['name' => $document->original_filename, 'src' => $document->mime_type === 'application/pdf' ? route('operator.documents.file', $document) : null];
+        }
+
+        return null;
     }
 
     private function remove(Model $item): bool

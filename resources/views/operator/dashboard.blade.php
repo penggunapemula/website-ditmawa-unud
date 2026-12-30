@@ -6,7 +6,7 @@
 <section class="panel todo"><h2>Perlu ditindaklanjuti</h2>
     @forelse($todo as [$label, $count, $url])<a href="{{ $url }}"><b>{{ $count }}</b><span>{{ $label }}</span><x-icon name="chevron-right"/></a>@empty<x-empty title="Tidak ada yang menunggu" text="Semua sudah ditangani."/>@endforelse
 </section>
-<dl class="kpis">@foreach($figures as [$label, $value, $url])<a href="{{ $url }}" class="glass"><dt>{{ $label }}</dt><dd data-count="{{ $value }}">{{ $value }}</dd></a>@endforeach</dl>
+<div class="kpis">@foreach($figures as [$label, $value, $url])<a href="{{ $url }}" class="glass"><span class="kpi-label">{{ $label }}</span><b class="kpi-value" data-count="{{ $value }}">{{ $value }}</b></a>@endforeach</div>
 <section class="panel"><div class="section-head"><h2>Tren kemahasiswaan</h2><span class="chips">@foreach([1, 6, 12] as $m)<a href="?bulan={{ $m }}" @if($months === $m) aria-current="true" @endif>{{ $m }} bulan</a>@endforeach</span></div>
     <div class="charts">@foreach($series as $name => $values)<x-chart :type="$months === 1 ? 'bar' : 'line'" :data="array_combine($labels, $values)" :title="$name"/>@endforeach</div>
 </section>

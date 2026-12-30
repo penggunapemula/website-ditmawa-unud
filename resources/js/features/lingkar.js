@@ -1,7 +1,7 @@
 /* Mikro-interaksi "Lingkar Udayana". Semuanya tambahan: halaman tetap utuh bila berkas ini gagal. */
 import { $, $$, on, reducedMotion } from '../lib';
 
-const GLOW = '.glass, .glass-dark, .tile, .systems-mini a, .dir-list li > a, .dir-list li > button, .org-dir a, .stories a, .todo > a, .deadlines li, .programs > div, .facts > div, .media-grid li';
+const GLOW = '.glass, .glass-dark, .tile, .needs-grid a, .systems-mini a, .dir-list li > a, .dir-list li > button, .org-dir a, .stories a, .todo > a, .deadlines li, .programs > div, .facts > div, .media-grid li';
 
 function pointer() {
     if (!matchMedia('(hover: hover)').matches) return;
@@ -67,6 +67,8 @@ function tour() {
             panel.classList.toggle('is-past', i < index);
         });
         buttons.forEach((button, i) => button.toggleAttribute('aria-current', i === index));
+        const bar = $('.tour-bar b', box);
+        if (bar) bar.style.transform = `scaleX(${(index + 1) / panels.length})`;
     };
     const room = () => box.offsetHeight - innerHeight;
     const follow = () => {

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\Assistant\Assistant;
 use App\Support\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 
 class LiveChatController extends Controller
 {
@@ -14,7 +14,7 @@ class LiveChatController extends Controller
         return ['messages' => $this->history((int) $request->session()->get('live_chat')), 'open' => $settings->isOpenNow()];
     }
 
-    public function send(Request $request)
+    public function send(Request $request, Assistant $assistant)
     {
         $data = $request->validate(['body' => 'required|string|max:1000', 'mode' => 'required|in:ai,operator']);
         $id = $request->session()->get('live_chat');
@@ -25,11 +25,8 @@ class LiveChatController extends Controller
         DB::table('live_chats')->where('id', $id)->update(['mode' => $data['mode'], 'updated_at' => now()]);
         $this->add($id, 'user', $data['body']);
         if ($data['mode'] === 'ai') {
-            $answer = $this->ask($id);
-            if (! $answer) {
-                DB::table('live_chats')->where('id', $id)->update(['mode' => 'operator']);
-            }
-            $this->add($id, 'ai', $answer ?: 'Asisten otomatis belum tersedia. Pesan Anda diteruskan ke operator.');
+            $answer = $assistant->answer($this->history($id), $request->session()->getId().'|'.$request->ip());
+            $this->add($id, 'ai', $answer['text'], $answer['sources']);
         }
 
         return ['messages' => $this->history($id)];
@@ -65,34 +62,18 @@ class LiveChatController extends Controller
         return redirect()->route('live-chat.inbox', ['chat' => $chat]);
     }
 
-    private function add(int $id, string $sender, string $body): void
+    private function add(int $id, string $sender, string $body, array $sources = []): void
     {
-        DB::table('live_chat_messages')->insert(['live_chat_id' => $id, 'sender' => $sender, 'body' => $body, 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('live_chat_messages')->insert(['live_chat_id' => $id, 'sender' => $sender, 'body' => $body, 'sources' => $sources ? json_encode($sources) : null, 'created_at' => now(), 'updated_at' => now()]);
     }
 
     private function history(int $id): array
     {
-        return DB::table('live_chat_messages')->where('live_chat_id', $id)->orderBy('id')->get(['sender', 'body'])->all();
-    }
+        return DB::table('live_chat_messages')->where('live_chat_id', $id)->orderBy('id')->get(['sender', 'body', 'sources'])
+            ->map(function ($message) {
+                $message->sources = json_decode($message->sources ?? '[]', true);
 
-    private function ask(int $id): ?string
-    {
-        if (! $key = config('services.anthropic.key')) {
-            return null;
-        }
-        $messages = collect($this->history($id))->take(-12)->skipWhile(fn ($m) => $m->sender !== 'user')
-            ->map(fn ($m) => ['role' => $m->sender === 'user' ? 'user' : 'assistant', 'content' => $m->body])->values()->all();
-        try {
-            $response = Http::withHeaders(['x-api-key' => $key, 'anthropic-version' => '2023-06-01'])->timeout(30)->post('https://api.anthropic.com/v1/messages', [
-                'model' => config('services.anthropic.model'), 'max_tokens' => 500, 'messages' => $messages,
-                'system' => 'Anda asisten layanan Direktorat Kemahasiswaan Universitas Udayana. Jawab singkat dalam bahasa pengguna, tanpa markdown. Jangan mengarang jadwal, syarat, atau kebijakan; jika tidak yakin, sarankan tombol Operator.',
-            ]);
-
-            return $response->successful() ? $response->json('content.0.text') : null;
-        } catch (\Throwable $e) {
-            report($e);
-
-            return null;
-        }
+                return $message;
+            })->all();
     }
 }

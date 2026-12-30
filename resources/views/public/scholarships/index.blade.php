@@ -10,6 +10,11 @@
     </form>
 </x-page-head>
 <div class="wrap section">
+    <nav class="chips" aria-label="Status beasiswa">
+        @foreach(['' => 'Semua', 'dibuka' => 'Dibuka', 'segera' => 'Segera', 'ditutup' => 'Ditutup'] as $value => $label)
+            <a href="{{ route('scholarships.index', array_filter(['q' => request('q'), 'jenis' => request('jenis'), 'status' => $value])) }}" @if((string) request('status') === $value) aria-current="true" @endif>{{ $label }}</a>
+        @endforeach
+    </nav>
     <p class="actions"><a class="btn btn-ghost" href="https://beasiswa.unud.ac.id" target="_blank" rel="noopener"><x-icon name="external"/>Beasiswa Unud</a><a class="btn btn-ghost" href="https://kip-kuliah.kemdiktisaintek.go.id" target="_blank" rel="noopener"><x-icon name="external"/>KIP Kuliah</a></p>
     @if($items->isEmpty())<x-empty title="Belum ada beasiswa yang cocok" text="Ubah filter atau periksa kanal resmi di atas."/>@endif
     <ul class="deadlines">

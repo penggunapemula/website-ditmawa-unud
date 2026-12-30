@@ -12,7 +12,7 @@
         <x-save :id="'berita-'.$news->id" :title="$news->title" :url="route('public.news.show', $news)" type="Berita"/>
         <button type="button" class="btn btn-ghost" data-print><x-icon name="print"/>Cetak</button>
     </div>
-    @if($news->featured_image)<figure style="view-transition-name:news-{{ $news->id }}"><img src="{{ Storage::url($news->featured_image) }}" alt="{{ $news->image_caption ?: $news->title }}" width="900" height="560"><figcaption>{{ $news->image_caption }}</figcaption></figure>@endif
+    @if($news->featured_image)<figure style="view-transition-name:news-{{ $news->id }}"><img src="{{ Storage::url($news->featured_image) }}" @if($set = \App\Support\Img::srcset($news->featured_image)) srcset="{{ $set }}" sizes="(min-width: 900px) 800px, 100vw" @endif alt="{{ $news->image_caption ?: $news->title }}" width="900" height="560"><figcaption>{{ $news->image_caption }}</figcaption></figure>@endif
     <div class="prose">{!! nl2br(e(strip_tags($news->content))) !!}</div>
     @if($embed = \App\Support\VideoEmbed::url($news->video_url))<div class="video"><iframe src="{{ $embed }}" title="Video: {{ $news->title }}" loading="lazy" allowfullscreen></iframe></div>@endif
 </article>

@@ -7,6 +7,7 @@ use App\Support\Settings;
 use Carbon\Carbon;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -21,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Carbon::setLocale('id');
+        if ($this->app->runningInConsole()) {
+            $this->serveWithUploadLimits();
+        }
         // Modul bimbingan sudah dihapus; skema tabelnya dipertahankan agar data lama aman.
         $this->loadMigrationsFrom(app_path('Modules/Chat/Database/Migrations'));
         Relation::morphMap(['user' => User::class]);
@@ -33,5 +37,15 @@ class AppServiceProvider extends ServiceProvider
                 'minutes' => config('auth.passwords.users.expire'),
             ]));
         View::composer(['layouts.*', 'errors.*', 'public.*', 'auth.*'], fn ($view) => $view->with('site', app(Settings::class)));
+    }
+
+    /** `php artisan serve` ikut membaca php/uploads.ini; batas bawaan PHP hanya 2 MB per berkas. */
+    private function serveWithUploadLimits(): void
+    {
+        // Awalan pemisah jalur berarti folder ini ditambahkan, bukan menggantikan folder bawaan PHP.
+        $dirs = (getenv('PHP_INI_SCAN_DIR') ?: '').PATH_SEPARATOR.base_path('php');
+        putenv("PHP_INI_SCAN_DIR={$dirs}");
+        $_ENV['PHP_INI_SCAN_DIR'] = $dirs;
+        ServeCommand::$passthroughVariables[] = 'PHP_INI_SCAN_DIR';
     }
 }

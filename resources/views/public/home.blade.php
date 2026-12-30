@@ -7,10 +7,10 @@
     <div class="hero-body">
         <h1>Layanan kemahasiswaan Universitas Udayana</h1>
         <p>{{ $site->site_description }}</p>
-        <form class="hero-search glass" action="{{ route('public.search') }}" role="search">
+        <form class="hero-search glass" action="{{ route('public.search') }}" role="search" data-suggest="{{ route('public.search.suggest') }}">
             <x-icon name="search"/>
             <label class="sr-only" for="hero-q">Cari informasi</label>
-            <input id="hero-q" name="q" placeholder="Cari beasiswa, pengumuman, dokumen" minlength="2" required>
+            <input id="hero-q" name="q" placeholder="Cari beasiswa, pengumuman, dokumen" minlength="2" maxlength="80" autocomplete="off" required>
             <button class="btn btn-primary">Cari</button>
         </form>
         <p class="suggest">@foreach(['beasiswa', 'PKM', 'organisasi', 'akun'] as $word)<a href="{{ route('public.search', ['q' => $word]) }}">{{ $word }}</a>@endforeach</p>
@@ -58,6 +58,22 @@
 </section>
 @endif
 
+{{-- Pintu masuk untuk pengunjung yang belum tahu nama layanannya. --}}
+<section class="wrap needs reveal" aria-labelledby="needs-title">
+    <div class="section-head"><h2 id="needs-title">Mulai dari kebutuhan Anda</h2></div>
+    <ul class="needs-grid">
+        @foreach([
+            ['public.guide', 'graduation', 'Saya mahasiswa baru', 'Langkah awal, akun yang perlu aktif, dan sistem yang akan dipakai.'],
+            ['public.finder', 'search', 'Belum tahu layanannya', 'Jawab tiga pertanyaan singkat.'],
+            ['public.checklist', 'file-text', 'Menyiapkan berkas', 'Cek syarat sebelum mendaftar.'],
+            ['public.counseling', 'users', 'Butuh teman bicara', 'Jalur konseling mahasiswa.'],
+            ['aspirations.create', 'chat', 'Ada keluhan atau usul', 'Kirim tanpa akun, lalu lacak.'],
+        ] as [$r, $icon, $title, $text])
+            <li><a href="{{ route($r) }}"><x-icon :name="$icon"/><strong>{{ $title }}</strong><span>{{ $text }}</span></a></li>
+        @endforeach
+    </ul>
+</section>
+
 @php($tour = [
     ['graduation', 'Beasiswa', 'Lihat tenggat terdekat, syarat, dan berkas sebelum mendaftar.', 'scholarships.index', 'Cari beasiswa', $openScholarships->map(fn ($x) => [$x->name, 'Ditutup '.$x->close_at->translatedFormat('d M Y')])],
     ['flask', 'PKM', 'Dari gagasan sampai proposal: skema, periode, dan alur pendaftaran.', 'pkm.public.index', 'Buka informasi PKM', $open->map(fn ($x) => [$x->name, 'Ditutup '.$x->close_at->translatedFormat('d M Y')])],
@@ -70,6 +86,7 @@
             <div class="section-head"><h2 id="tour-title">Tur layanan</h2>
                 <div class="tour-steps" hidden>@foreach($tour as $t)<button type="button" data-tour-go="{{ $loop->index }}">{{ $t[1] }}</button>@endforeach</div>
             </div>
+            <div class="tour-bar" aria-hidden="true"><b></b></div>
             <div class="tour-panels">
                 @foreach($tour as [$icon, $name, $text, $r, $cta, $rows])
                     <article class="tour-panel" data-tour-panel>
@@ -150,8 +167,15 @@
 <section class="reveal">
     <div class="wrap section-head"><h2>Galeri kegiatan</h2><a href="{{ route('public.gallery') }}">Semua album</a></div>
     <div class="strip" data-drag-scroll tabindex="0" aria-label="Geser untuk melihat foto">
-        @foreach($photos as $photo)<a href="{{ Storage::url($photo->image_path) }}" data-lightbox="home" data-caption="{{ $photo->caption }}"><img src="{{ Storage::url($photo->image_path) }}" alt="{{ $photo->caption ?: 'Foto kegiatan' }}" loading="lazy" width="320" height="220"></a>@endforeach
+        @foreach($photos as $photo)<a href="{{ Storage::url($photo->image_path) }}" data-lightbox="home" data-caption="{{ $photo->caption }}"><img src="{{ Storage::url($photo->image_path) }}" @if($set = \App\Support\Img::srcset($photo->image_path)) srcset="{{ $set }}" sizes="320px" @endif alt="{{ $photo->caption ?: 'Foto kegiatan' }}" loading="lazy" width="320" height="220"></a>@endforeach
     </div>
+</section>
+@endif
+
+@if($documents->isNotEmpty())
+<section class="wrap latest-docs reveal" aria-labelledby="docs-title">
+    <div class="section-head"><h2 id="docs-title">Dokumen terbaru</h2><a href="{{ route('public.documents') }}">Semua dokumen</a></div>
+    <ul class="docs">@foreach($documents as $d)@include('public.partials.document', ['d' => $d, 'level' => 'h3'])@endforeach</ul>
 </section>
 @endif
 

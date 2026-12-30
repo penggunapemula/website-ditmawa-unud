@@ -1,6 +1,6 @@
 .journey > .segmented { margin-bottom: 16px; }
 .flow-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
-.flow-head h3 { margin-right: auto; }
+.flow-head h2 { margin-right: auto; font-size: 1.15rem; }
 .flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px; }
 .flow-controls button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--color-brand-950); }
 .flow-controls button:hover { background: var(--color-brand-100); }
@@ -72,5 +72,5 @@
     /* Panel selalu punya baris sendiri di bawah diagram, tidak pernah mengambang di atasnya. */
     .flow.is-pinned .flow-pin { height: calc(100dvh - 170px); }
     .flow.is-pinned .flow-panel.glass { max-height: 26dvh; overflow-y: auto; padding: 14px 16px; }
-    .flow.is-pinned .flow-head h3 { flex-basis: 100%; font-size: 1.05rem; }
+    .flow.is-pinned .flow-head h2 { flex-basis: 100%; font-size: 1.05rem; }
 }

@@ -1,9 +1,11 @@
 <?php
 
 use App\Models\User;
+use App\Support\Assistant\Assistant;
 use App\Support\SampleContent;
 use App\Support\Trash;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Schema;
@@ -67,3 +69,25 @@ Artisan::command('contoh:isi', function () {
 Artisan::command('contoh:hapus', function () {
     $this->info(SampleContent::remove().' data contoh dihapus. Data operator tidak disentuh.');
 })->purpose('Menghapus seluruh data contoh, termasuk statistik dan alur bertanda contoh');
+
+Artisan::command('ai:cek', function (Assistant $assistant) {
+    if (! Assistant::configured()) {
+        $this->warn('GEMINI_API_KEY dan GROQ_API_KEY kosong. Chat tetap menjawab dari data website, tanpa AI.');
+
+        return 1;
+    }
+    Cache::forget('ai-error');
+    $answer = $assistant->answer([(object) ['sender' => 'user', 'body' => 'Apa saja layanan kemahasiswaan?']], 'cek-'.now()->timestamp);
+    if ($answer['by'] === 'ai') {
+        $this->info("AI tersambung. Contoh jawaban:\n".$answer['text']);
+
+        return 0;
+    }
+    $error = (string) Cache::get('ai-error', 'Batas harian tercapai atau jawaban kosong.');
+    $this->error($error);
+    if (str_contains($error, 'cURL error 60')) {
+        $this->line('PHP di Windows belum punya sertifikat. Unduh https://curl.se/ca/cacert.pem, lalu isi curl.cainfo di php.ini dengan lokasinya.');
+    }
+
+    return 1;
+})->purpose('Menguji sambungan asisten AI');

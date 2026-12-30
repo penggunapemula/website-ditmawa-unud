@@ -4,7 +4,7 @@
 <x-page-head title="Katalog Layanan" lead="Temukan layanan menurut kebutuhan. Belum yakin mulai dari mana?">
     <a class="btn btn-amber" href="{{ route('public.finder') }}">Jawab tiga pertanyaan</a>
 </x-page-head>
-<div class="wrap section directory" data-directory>
+<div class="wrap section directory" data-directory data-highlight>
     <aside class="filters">
         <label for="svc-q">Cari layanan</label><input id="svc-q" type="search" data-filter-text placeholder="Nama atau kata kunci">
         <fieldset><legend>Kategori</legend>
@@ -16,7 +16,7 @@
         <ul class="dir-list">
             @foreach($services as $s)
                 <li id="{{ $s->slug }}" data-item data-category="{{ $s->category }}" data-text="{{ Str::lower($s->name.' '.$s->short_description) }}">
-                    <button type="button" data-open="svc-{{ $s->id }}"><x-icon :name="$s->icon ?: 'layers'"/><span><strong>{{ $s->name }}</strong><small>{{ $s->short_description }}</small></span><x-badge>{{ $s->category ?: 'Umum' }}</x-badge></button>
+                    <button type="button" data-open="svc-{{ $s->id }}"><x-icon :name="$s->icon ?: 'layers'"/><span><strong data-mark>{{ $s->name }}</strong><small data-mark>{{ $s->short_description }}</small></span><x-badge>{{ $s->category ?: 'Umum' }}</x-badge></button>
                     <dialog class="sheet" id="svc-{{ $s->id }}" aria-labelledby="svc-t-{{ $s->id }}">
                         <button type="button" class="icon-btn" data-close aria-label="Tutup"><x-icon name="x"/></button>
                         <h2 id="svc-t-{{ $s->id }}">{{ $s->name }}</h2>

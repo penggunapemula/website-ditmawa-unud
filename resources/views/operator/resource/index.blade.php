@@ -22,13 +22,13 @@
 @if($tree) @include('operator.partials.tree') @endif
 @if($reorderable)<p class="muted">Seret baris untuk mengubah urutan.</p>@endif
 <div class="table-wrap"><table class="table stack">
-    <thead><tr><th><input type="checkbox" data-check-all aria-label="Pilih semua"></th>
+    <thead><tr><th class="col-pick"><label class="pick"><input type="checkbox" data-check-all aria-label="Pilih semua"></label></th>
         @foreach($columns as $key => $column)<th scope="col">@if(in_array($key, $sortable))<a href="{{ request()->fullUrlWithQuery(['urut' => $key, 'arah' => $sort === $key && $direction === 'asc' ? 'desc' : 'asc']) }}">{{ $column[0] }}@if($sort === $key) {{ $direction === 'asc' ? '↑' : '↓' }}@endif</a>@else{{ $column[0] }}@endif</th>@endforeach
         <th scope="col">Aksi</th></tr></thead>
     <tbody @if($reorderable) data-sortable="{{ route('operator.cms.reorder', $resource->key) }}" @endif>
         @foreach($items as $item)
             <tr data-id="{{ $item->getKey() }}" @class(['is-new' => session('highlight') === $item->getKey()]) @if($reorderable) draggable="true" @endif>
-                <td><input type="checkbox" name="ids[]" value="{{ $item->getKey() }}" form="bulk" aria-label="Pilih {{ $resource->title($item) }}"></td>
+                <td class="col-pick" data-label="Pilih"><label class="pick"><input type="checkbox" name="ids[]" value="{{ $item->getKey() }}" form="bulk" aria-label="Pilih {{ $resource->title($item) }}"></label></td>
                 @foreach($columns as $key => $column)
                     @php($value = data_get($item, $key))
                     <td data-label="{{ $column[0] }}">
@@ -37,7 +37,7 @@
                             @case('bool') <x-badge :tone="$value ? 'success' : 'muted'">{{ $value ? 'Ya' : 'Tidak' }}</x-badge> @break
                             @case('date') {{ $value?->translatedFormat('d M Y') }} @break
                             @case('datetime') {{ $value?->translatedFormat('d M Y H.i') }} @break
-                            @case('size') {{ \App\Support\FileSize::format((int) $value) }} @break
+                            @case('size') {{ Number::fileSize((int) $value) }} @break
                             @case('badge') <x-badge>{{ $value }}</x-badge> @break
                             @case('status')
                                 @php($raw = $value instanceof BackedEnum ? $value->value : $value)
@@ -51,6 +51,10 @@
                 <td class="row-actions" data-label="Aksi">
                     <a class="btn btn-ghost" href="{{ route('operator.cms.edit', [$resource->key, $item->getKey()]) }}">Ubah</a>
                     @if($url = $resource->previewUrl($item))<a class="btn btn-ghost" href="{{ $url }}" target="_blank" rel="noopener">{{ $resource->key === 'agenda' ? 'Lihat di kalender' : 'Lihat' }}</a>@endif
+                    @if($resource->publish)
+                        @php($live = (($state = $item->{$resource->publish[0]}) instanceof BackedEnum ? $state->value : $state) == $resource->publish[1])
+                        <form method="post" action="{{ route('operator.content.bulk', $resource->key) }}">@csrf<input type="hidden" name="ids[]" value="{{ $item->getKey() }}"><input type="hidden" name="action" value="{{ $live ? 'unpublish' : 'publish' }}"><button class="btn btn-ghost">{{ $live ? 'Sembunyikan' : 'Terbitkan' }}</button></form>
+                    @endif
                     @if($resource->duplicable)<form method="post" action="{{ route('operator.cms.duplicate', [$resource->key, $item->getKey()]) }}">@csrf<button class="btn btn-ghost">Gandakan</button></form>@endif
                     @if($resource->key === 'tautan')<form method="post" action="{{ route('operator.links.test', $item) }}">@csrf<button class="btn btn-ghost">Uji tautan</button></form>@endif
                     @if($resource->key === 'jadwal' && $item->state() === 'dibuka')

@@ -43,6 +43,16 @@
 .todo b { display: grid; place-items: center; min-width: 40px; height: 32px; border-radius: 10px; background: var(--color-amber-soft); color: var(--color-amber-ink); }
 .todo span { flex: 1; }
 .kpis > a.glass { background: rgb(255 255 255 / .85); }
+/* Kotak centang daftar berada di tengah barisnya dengan target sentuh 44 px. */
+.table .col-pick { width: 1%; padding-block: 4px; padding-inline: 6px; vertical-align: middle; }
+.pick { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+@media (max-width: 760px) {
+    .table.stack td.col-pick { align-items: center; width: 100%; padding-inline: 14px 4px; }
+}
+/* Centang di formulir sejajar dengan kotak isian di sebelahnya, bukan dengan judulnya. */
+@media (min-width: 701px) { .form-grid > .field:has(> .check:first-child) { padding-top: calc(1.65rem + 6px); } }
+.doc-preview { width: 100%; height: 70dvh; border: 1px solid var(--color-line); border-radius: var(--radius-s); background: #fff; }
+.file-preview { display: grid; gap: 8px; margin-top: 4px; }
 .page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .bulk { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .bulk select { width: auto; }

@@ -26,6 +26,7 @@ Route::controller(ContentController::class)->group(function () {
     Route::get('dokumen/{document}/unduh', 'documentDownload')->name('public.documents.download');
     Route::get('faq', 'faq')->name('public.faq');
     Route::get('pencarian', 'search')->name('public.search');
+    Route::get('pencarian/saran', 'suggest')->middleware('throttle:60,1')->name('public.search.suggest');
     Route::get('cerita', 'stories')->name('stories.index');
     Route::get('cerita/{slug}', 'story')->name('stories.show');
     Route::get('sitemap.xml', 'sitemap')->name('sitemap');

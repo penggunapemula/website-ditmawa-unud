@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Operator;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Aspiration;
+use App\Models\DirectorateDocument;
 use App\Models\ExternalLink;
 use App\Models\Media;
 use App\Operator\Registry;
 use App\Support\ActivityLogger;
+use App\Support\DocumentFile;
+use App\Support\Img;
 use App\Support\MediaStore;
 use App\Support\Trash;
 use Illuminate\Http\Request;
@@ -19,6 +22,17 @@ use Illuminate\Validation\Rules\Password;
 
 class ToolsController extends Controller
 {
+    /** Pratinjau berkas untuk operator, termasuk dokumen yang belum ditampilkan ke publik. */
+    public function document(DirectorateDocument $document)
+    {
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists($document->file_path), 404);
+
+        return $document->mime_type === 'application/pdf'
+            ? $disk->response($document->file_path, $document->original_filename)
+            : $disk->download($document->file_path, $document->original_filename);
+    }
+
     public function media(Request $request)
     {
         return view('operator.media', ['items' => Media::when($request->query('q'), fn ($q, $t) => $q->where('name', 'like', "%{$t}%"))->latest('id')->paginate(30)->withQueryString()]);
@@ -26,7 +40,7 @@ class ToolsController extends Controller
 
     public function mediaStore(Request $request)
     {
-        $request->validate(['files' => 'required|array|max:20', 'files.*' => 'file|mimes:jpg,jpeg,png,webp,pdf,doc,docx,xls,xlsx,ppt,pptx|max:4096']);
+        $request->validate(['files' => 'required|array|max:20', 'files.*' => ['file', 'extensions:jpg,jpeg,png,webp,'.implode(',', array_keys(DocumentFile::MIMES)), 'mimetypes:image/jpeg,image/png,image/webp,'.implode(',', [...DocumentFile::MIMES, ...DocumentFile::CONTAINERS]), 'max:4096']]);
         foreach ($request->file('files') as $file) {
             MediaStore::put($file, 'media');
         }
@@ -39,7 +53,7 @@ class ToolsController extends Controller
         if ($this->inUse($media->path)) {
             return back()->with('error', 'Berkas masih dipakai konten dan tidak dihapus.');
         }
-        Storage::disk('public')->delete($media->path);
+        Storage::disk('public')->delete([$media->path, ...array_map(fn (int $w) => Img::variant($media->path, $w), Img::WIDTHS)]);
         $media->delete();
 
         return back()->with('success', 'Berkas dihapus.');

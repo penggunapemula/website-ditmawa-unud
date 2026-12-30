@@ -14,7 +14,10 @@ export default function charts() {
     const hide = () => tip?.remove();
     on('pointerover', '[data-tip]', (_, target) => show(target));
     on('focusin', '[data-tip]', (_, target) => show(target));
-    on('pointerout', '[data-tip]', hide);
+    /* Pada sentuhan, nilai tetap tampil sampai pengguna menyentuh tempat lain. */
+    on('pointerout', '[data-tip]', (event) => event.pointerType === 'mouse' && hide());
+    on('click', '[data-tip]', (_, target) => show(target));
+    document.addEventListener('pointerdown', (event) => !event.target.closest?.('[data-tip]') && hide());
     on('focusout', '[data-tip]', hide);
     addEventListener('scroll', hide, { passive: true });
 }

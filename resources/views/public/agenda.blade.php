@@ -10,7 +10,7 @@
     </form>
 </x-page-head>
 <div class="wrap section agenda-layout" data-agenda>
-    <div class="segmented only-mobile" data-segmented data-agenda-view><button type="button" role="tab" aria-selected="true" data-view="list">Daftar</button><button type="button" role="tab" aria-selected="false" data-view="calendar">Kalender</button></div>
+    <div class="segmented only-mobile" role="tablist" aria-label="Tampilan agenda" data-segmented data-agenda-view><button type="button" role="tab" aria-selected="true" data-view="list">Daftar</button><button type="button" role="tab" aria-selected="false" data-view="calendar">Kalender</button></div>
     <section class="calendar" data-calendar data-month="{{ $month->format('Y-m') }}" data-events="{{ json_encode($all->map(fn ($a) => ['date' => $a->start_at->toDateString(), 'end' => ($a->end_at ?? $a->start_at)->toDateString(), 'title' => $a->title, 'id' => $a->id, 'time' => $a->start_at->format('H.i'), 'place' => $a->location])->values()) }}" aria-label="Kalender bulanan">
         <header><button type="button" class="icon-btn" data-cal="-1" aria-label="Bulan sebelumnya"><x-icon name="chevron-left"/></button><h2 data-cal-title aria-live="polite">{{ $month->translatedFormat('F Y') }}</h2><button type="button" class="icon-btn" data-cal="1" aria-label="Bulan berikutnya"><x-icon name="chevron-right"/></button></header>
         <div class="cal-grid" data-cal-grid></div>

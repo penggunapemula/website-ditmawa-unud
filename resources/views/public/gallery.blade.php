@@ -11,7 +11,7 @@
         <section class="album">
             <header>@if($cover)<img src="{{ Storage::url($cover) }}" alt="" width="160" height="110" loading="lazy">@endif<div><h2>{{ $g->title }}</h2><p class="muted">{{ $g->event_date?->translatedFormat('d F Y') }} · {{ $g->images->count() }} foto</p><p>{{ $g->description }}</p></div></header>
             @if($g->images->isEmpty())<x-empty title="Album ini belum berisi foto"/>@endif
-            <div class="photos">@foreach($g->images as $p)<a href="{{ Storage::url($p->image_path) }}" data-lightbox="g{{ $g->id }}" data-caption="{{ $p->caption ?: $g->title }}"><img src="{{ Storage::url($p->image_path) }}" alt="{{ $p->caption ?: $g->title }}" loading="lazy" width="300" height="220"></a>@endforeach</div>
+            <div class="photos">@foreach($g->images as $p)<a href="{{ Storage::url($p->image_path) }}" data-lightbox="g{{ $g->id }}" data-caption="{{ $p->caption ?: $g->title }}"><img src="{{ Storage::url($p->image_path) }}" @if($set = \App\Support\Img::srcset($p->image_path)) srcset="{{ $set }}" sizes="(min-width: 900px) 220px, 45vw" @endif alt="{{ $p->caption ?: $g->title }}" loading="lazy" width="300" height="220"></a>@endforeach</div>
         </section>
     @endforeach
     {{ $galleries->links('pagination') }}

@@ -2,7 +2,7 @@
 @section('title', 'Pencarian')
 @section('content')
 <x-page-head title="Pencarian">
-    <form class="hero-search glass" role="search"><x-icon name="search"/><label class="sr-only" for="q">Kata kunci</label><input id="q" name="q" value="{{ $term }}" minlength="2" required autofocus><button class="btn btn-primary">Cari</button></form>
+    <form class="hero-search glass" action="{{ route('public.search') }}" role="search" data-suggest="{{ route('public.search.suggest') }}"><x-icon name="search"/><label class="sr-only" for="q">Kata kunci</label><input id="q" name="q" value="{{ $term }}" minlength="2" maxlength="80" autocomplete="off" required autofocus><button class="btn btn-primary">Cari</button></form>
 </x-page-head>
 <div class="wrap section" data-directory>
     @if($term === '')<p class="muted">Ketik kata kunci untuk mulai mencari.</p>

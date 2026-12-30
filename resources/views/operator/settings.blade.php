@@ -7,6 +7,10 @@
     <div class="segmented" role="tablist" data-segmented>@foreach($tabs as $key => [$title])<button type="button" role="tab" aria-controls="tab-{{ $key }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}">{{ $title }}</button>@endforeach</div>
     @foreach($tabs as $key => [$title, $fields])
         <fieldset id="tab-{{ $key }}" role="tabpanel" @if(! $loop->first) hidden @endif><legend class="sr-only">{{ $title }}</legend>
+            @if($key === 'asisten')
+                <p class="note">{{ \App\Support\Assistant\Assistant::configured() ? 'Kunci AI terpasang. Uji sambungan dengan perintah: php artisan ai:cek' : 'Kunci AI belum dipasang: chat menjawab dari data website saja. Isi GEMINI_API_KEY di .env (lihat README).' }}@if($aiError = cache('ai-error')) <br>Kendala terakhir: {{ $aiError }}@endif</p>
+                <p class="muted">Asisten sudah membaca layanan, beasiswa, ormawa, alur, agenda, pengumuman, berita, dokumen, dan tanya jawab yang terbit. Tulis di sini hal lain yang perlu ia ketahui. Jangan masukkan data pribadi.</p>
+            @endif
             @foreach($fields as $name => [$label, $type])
                 <label for="s-{{ $name }}">{{ $label }}</label>
                 @if($type === 'textarea')<textarea id="s-{{ $name }}" name="{{ $name }}" rows="5">{{ old($name, $values[$name] ?? '') }}</textarea>

@@ -2,6 +2,8 @@
 
 namespace App\Operator;
 
+use App\Support\DocumentFile;
+
 class Field
 {
     public string $type = 'text';
@@ -34,7 +36,7 @@ class Field
             'email' => ['email', 'max:255'],
             'url' => ['url:http,https', 'max:255'],
             'image' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
-            'file' => ['file', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx', 'max:10240'],
+            'file' => DocumentFile::rules(),
             'checkbox' => ['boolean'],
             'images', 'steps' => ['array', 'max:30'],
             default => [],

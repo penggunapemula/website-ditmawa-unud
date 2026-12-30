@@ -11,7 +11,7 @@
 </x-page-head>
 <div class="wrap section">
     @if($items->isEmpty())<x-empty title="Belum ada organisasi yang cocok"><a class="btn btn-ghost" href="https://sinmawa.unud.ac.id/beranda/kemahasiswaan" target="_blank" rel="noopener">Lihat daftar di SINMAWA</a></x-empty>@endif
-    <ul class="org-dir">@foreach($items as $o)<li><a href="{{ route('organizations.show', $o->slug) }}">@if($o->logo)<img src="{{ Storage::url($o->logo) }}" alt="" width="56" height="56" loading="lazy">@else<span class="avatar">{{ Str::substr($o->name, 0, 1) }}</span>@endif<span><strong>{{ $o->name }}</strong><small>{{ $o->type }} · {{ $o->faculty ?: $o->level }}</small>@if($o->is_recruiting)<x-badge tone="success">Rekrutmen dibuka</x-badge>@endif</span></a></li>@endforeach</ul>
+    <ul class="org-dir">@foreach($items as $o)<li><a href="{{ route('organizations.show', $o->slug) }}">@if($o->logo)<img src="{{ Storage::url($o->logo) }}" alt="" width="56" height="56" loading="lazy" style="view-transition-name:ormawa-{{ $o->id }}">@else<span class="avatar">{{ Str::substr($o->name, 0, 1) }}</span>@endif<span><strong>{{ $o->name }}</strong><small>{{ $o->type }} · {{ $o->faculty ?: $o->level }}</small>@if($o->is_recruiting)<x-badge tone="success">Rekrutmen dibuka</x-badge>@endif</span></a></li>@endforeach</ul>
     {{ $items->links('pagination') }}
 </div>
 @endsection
