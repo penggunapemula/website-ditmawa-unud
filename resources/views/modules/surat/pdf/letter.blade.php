@@ -6,8 +6,8 @@
 <style>
     @page { margin: 42pt 56pt 62pt 56pt; }
     body { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; color: #111; line-height: 1.5; }
-    .kop { text-align: center; border-bottom: 3px double #10294f; padding-bottom: 8pt; }
-    .kop .inst { font-size: 17pt; font-weight: bold; color: #10294f; letter-spacing: .5pt; }
+    .kop { text-align: center; border-bottom: 3px double #132A4F; padding-bottom: 8pt; }
+    .kop .inst { font-size: 17pt; font-weight: bold; color: #132A4F; letter-spacing: .5pt; }
     .kop .fac { font-size: 12.5pt; font-weight: bold; text-transform: uppercase; }
     .kop .prodi { font-size: 10pt; }
     .kop .addr { font-size: 8.5pt; color: #555; }
@@ -21,7 +21,7 @@
     .tgl { text-align: right; margin: 18pt 0 8pt; }
     table.sign { width: 100%; border-collapse: separate; border-spacing: 8pt 0; margin-left: -8pt; page-break-inside: avoid; }
     table.sign td.box { width: 50%; vertical-align: top; border: 1px solid #c9d2e6; background: #f6f8fd; padding: 8pt 10pt; }
-    .sig-tag { font-size: 8pt; font-weight: bold; color: #10294f; text-transform: uppercase; letter-spacing: .4pt; }
+    .sig-tag { font-size: 8pt; font-weight: bold; color: #132A4F; text-transform: uppercase; letter-spacing: .4pt; }
     .sig-pos { font-size: 9pt; margin: 2pt 0 5pt; }
     .sig-name { font-size: 10.5pt; font-weight: bold; line-height: 1.25; }
     .sig-meta { font-size: 8.5pt; color: #444; line-height: 1.3; }

@@ -5,15 +5,15 @@
     <style>
         @page { margin: 34px 38px; }
         body { color: #17263d; font-family: DejaVu Sans, sans-serif; font-size: 10px; line-height: 1.55; }
-        .eyebrow { color: #35589a; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
-        h1 { margin: 5px 0; color: #102b56; font-size: 22px; }
+        .eyebrow { color: #27498B; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+        h1 { margin: 5px 0; color: #132A4F; font-size: 22px; }
         .muted { color: #637086; }
-        .summary { margin: 20px 0 18px; padding: 14px; border-left: 4px solid #e8b83f; background: #f3f6fb; }
+        .summary { margin: 20px 0 18px; padding: 14px; border-left: 4px solid #F2C200; background: #f3f6fb; }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 9px 10px; border-bottom: 1px solid #e0e6ef; text-align: left; }
-        th { background: #edf2fa; color: #102b56; font-size: 9px; text-transform: uppercase; }
+        th { background: #edf2fa; color: #132A4F; font-size: 9px; text-transform: uppercase; }
         .number { width: 90px; text-align: right; }
-        h2 { margin: 22px 0 8px; color: #102b56; font-size: 14px; }
+        h2 { margin: 22px 0 8px; color: #132A4F; font-size: 14px; }
         footer { margin-top: 24px; padding-top: 10px; border-top: 1px solid #dfe5ee; color: #637086; font-size: 8px; }
     </style>
 </head>
