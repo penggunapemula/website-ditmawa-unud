@@ -1,52 +1,87 @@
-# Website Direktorat Kemahasiswaan, Universitas Udayana
+# Website Direktorat Kemahasiswaan Universitas Udayana
 
-Website layanan kemahasiswaan: informasi publik tanpa login dan satu area operator untuk mengelola seluruh isinya.
+Repositori ini berisi website Direktorat Kemahasiswaan Universitas Udayana. Pengunjung dapat melihat informasi dan layanan kemahasiswaan tanpa perlu login. Pengelolaan konten website dilakukan melalui halaman operator.
 
-**Teknologi:** Laravel 12, PHP 8.2+, Blade, Tailwind CSS 4, Vite 7, dompdf, Pest 3. JavaScript murni tanpa pustaka antarmuka.
+**Teknologi yang digunakan:** Laravel 12, PHP 8.2+, Blade, Tailwind CSS 4, Vite 7, dompdf, dan Pest 3. Antarmuka menggunakan JavaScript tanpa framework UI tambahan.
 
-| Beranda | Ponsel |
+| Tampilan desktop | Tampilan ponsel |
 |---|---|
-| ![Beranda](docs/tangkapan-layar/beranda-desktop.jpg) | ![Beranda di ponsel](docs/tangkapan-layar/beranda-ponsel.jpg) |
+| ![Beranda desktop](docs/tangkapan-layar/beranda-desktop.jpg) | ![Beranda ponsel](docs/tangkapan-layar/beranda-ponsel.jpg) |
 
 ## Daftar isi
 
-[Pengguna](#pengguna) · [Fitur](#fitur) · [Persyaratan](#persyaratan) · [Instalasi dari nol](#instalasi-dari-nol) · [`.env`](#pengaturan-env) · [Data contoh](#data-contoh) · [Akun operator](#akun-operator) · [Panduan operator](#panduan-operator) · [Asisten AI](#asisten-ai-live-chat) · [Unggah berkas](#unggah-berkas) · [Tes](#tes) · [Deploy](#deploy) · [Cadangan](#cadangan-dan-pemulihan) · [Struktur folder](#struktur-folder) · [Pemecahan masalah](#pemecahan-masalah)
+- [Pengguna](#pengguna)
+- [Fitur](#fitur)
+- [Persyaratan](#persyaratan)
+- [Instalasi](#instalasi)
+- [Pengaturan .env](#pengaturan-env)
+- [Data contoh](#data-contoh)
+- [Akun operator](#akun-operator)
+- [Panduan operator](#panduan-operator)
+- [Asisten AI dan live chat](#asisten-ai-dan-live-chat)
+- [Unggah berkas](#unggah-berkas)
+- [Menjalankan tes](#menjalankan-tes)
+- [Deploy](#deploy)
+- [Cadangan dan pemulihan](#cadangan-dan-pemulihan)
+- [Struktur folder](#struktur-folder)
+- [Pengaturan desain](#pengaturan-desain)
+- [Menambah halaman atau menu](#menambah-halaman-atau-menu)
+- [Pemecahan masalah](#pemecahan-masalah)
 
 ## Pengguna
 
-| Pengguna | Akses |
-|---|---|
-| Pengunjung | Semua halaman publik, live chat, aspirasi. Tanpa akun |
-| Operator | Login di `/operator/masuk`, mengelola seluruh isi website |
+Website ini memiliki dua jenis pengguna:
 
-Tidak ada pendaftaran akun, akun mahasiswa, atau akun dosen.
+| Pengguna | Hak akses |
+|---|---|
+| Pengunjung | Membuka halaman publik, menggunakan live chat, dan mengirim aspirasi tanpa akun. |
+| Operator | Login melalui `/operator/masuk` untuk mengelola konten dan pengaturan website. |
+
+Saat ini tidak tersedia pendaftaran akun maupun akun khusus mahasiswa dan dosen.
 
 ## Fitur
 
-**Publik:** beranda, profil dan struktur organisasi, katalog layanan (ekspor CSV/PDF), beasiswa, PKM, Ormawa dan UKM, alur pendaftaran, konseling, berita, pengumuman, agenda, kalender tenggat (.ics), panduan mahasiswa baru, galeri, dokumen, tanya jawab, prestasi, cerita mahasiswa, statistik (PDF/CSV), direktori sistem informasi, kontak, aspirasi bertiket, pencarian, pencari layanan, pengingat di perangkat, halaman luring.
+### Halaman publik
 
-**Interaksi:**
+Pengunjung dapat mengakses beranda, profil dan struktur organisasi, layanan kemahasiswaan, beasiswa, PKM, Ormawa dan UKM, alur pendaftaran, konseling, berita, pengumuman, agenda, kalender tenggat dalam format `.ics`, panduan mahasiswa baru, galeri, dokumen, tanya jawab, prestasi, cerita mahasiswa, statistik, direktori sistem informasi, dan kontak.
 
-- Saran pencarian langsung, hitung mundur tenggat, tur layanan berbilah progres.
-- Bagan organisasi yang bisa dilipat dengan rincian dalam modal; filter layanan dengan sorotan kata.
-- Favorit pada Layanan dan Sistem Informasi; syarat beasiswa dibuka di tempat; filter prestasi dan galeri tanpa muat ulang.
-- Status dan cincin tenggat beasiswa, daftar periksa tersimpan; mosaik prestasi dan lightbox geser.
-- Alur pendaftaran bisa digeser dan posisinya diingat; klik tanggal agenda menyaring daftar.
-- Pratinjau dokumen PDF, bagikan, simpan.
-- Live chat dengan asisten AI (lihat [Asisten AI](#asisten-ai-live-chat)) atau operator; tombol kembali ke atas dengan penanda kemajuan baca.
-- Di ponsel: filter menjadi panel bawah (bottom sheet), tabel menjadi kartu.
-- Animasi guliran dan perpindahan halaman hanya di peramban yang mendukung, dan mati bila pengunjung memilih kurangi animasi.
+Website juga menyediakan beberapa fungsi tambahan, seperti pencarian, pencari layanan, pengingat di perangkat, pengiriman aspirasi dengan nomor tiket, serta ekspor data layanan dan statistik ke CSV atau PDF.
 
-**Operator:** dashboard, pengelolaan semua konten (aksi massal, ubah status dari daftar, pratinjau, jadwal terbit berita dan pengumuman, seret untuk mengurutkan), impor Excel/CSV, pustaka media, live chat dengan template balasan, aspirasi, log aktivitas, Sampah 30 hari, cadangan data, pengaturan, profil akun, lupa kata sandi, keluar otomatis.
+### Interaksi di halaman publik
+
+- Pencarian menampilkan saran saat pengguna mengetik.
+- Tenggat pendaftaran dilengkapi hitung mundur.
+- Bagan organisasi dapat dibuka dan dilipat untuk melihat informasi lebih lanjut.
+- Layanan dapat difilter, dengan kata yang sesuai ditandai pada hasil.
+- Pengguna dapat menyimpan layanan dan sistem informasi ke daftar favorit.
+- Informasi persyaratan beasiswa dapat dibuka tanpa berpindah halaman.
+- Prestasi dan galeri memiliki filter tanpa perlu memuat ulang halaman.
+- Alur pendaftaran dapat digeser, dan posisi terakhirnya disimpan.
+- Tanggal pada agenda dapat dipilih untuk menyaring daftar kegiatan.
+- Dokumen dapat dilihat melalui pratinjau PDF, dibagikan, atau disimpan.
+- Live chat dapat digunakan untuk menghubungi asisten AI atau operator.
+- Tersedia tombol kembali ke atas dengan indikator kemajuan membaca.
+- Pada layar ponsel, filter ditampilkan sebagai panel bawah dan tabel disesuaikan menjadi kartu.
+- Animasi hanya dijalankan pada peramban yang mendukungnya. Animasi juga mengikuti pengaturan reduce motion dari perangkat pengguna.
+
+### Halaman operator
+
+Operator dapat menggunakan dashboard untuk mengelola konten website, termasuk melakukan perubahan secara massal, mengubah status langsung dari daftar, melihat pratinjau, menjadwalkan publikasi berita dan pengumuman, serta mengatur urutan konten dengan drag-and-drop.
+
+Fitur operator lainnya meliputi impor Excel atau CSV, pustaka media, pengelolaan live chat dan template balasan, pengelolaan aspirasi, log aktivitas, Sampah dengan masa penyimpanan 30 hari, cadangan data, pengaturan website, pengelolaan profil, lupa kata sandi, dan keluar otomatis saat tidak aktif.
 
 ## Persyaratan
 
-- PHP 8.2+ dengan ekstensi `gd`, `mbstring`, `fileinfo`, `zip`, `xml`, dan `pdo_sqlite` atau `pdo_mysql`
-- Composer 2
-- Node.js 20.19+ atau 22.12+ dan npm
-- SQLite (bawaan) atau MySQL/MariaDB
+Pastikan perangkat pengembangan sudah memiliki:
 
-## Instalasi dari nol
+- PHP 8.2 atau lebih baru, dengan ekstensi `gd`, `mbstring`, `fileinfo`, `zip`, `xml`, serta `pdo_sqlite` atau `pdo_mysql`.
+- Composer 2.
+- Node.js 20.19+ atau 22.12+, beserta npm.
+- SQLite atau MySQL/MariaDB.
+
+## Instalasi
+
+Jalankan perintah berikut dari direktori proyek.
 
 ```bash
 composer install
@@ -60,129 +95,172 @@ npm run build
 php artisan serve
 ```
 
-Website: `http://localhost:8000`. Operator: `http://localhost:8000/operator/masuk`.
+Website dapat dibuka melalui `http://localhost:8000`. Halaman login operator tersedia di `http://localhost:8000/operator/masuk`.
 
-Untuk MySQL, aktifkan baris `DB_*` di `.env` sebelum migrasi. **Memperbarui dari versi sebelumnya:** jalankan `php artisan migrate --force` lalu `npm run build`; migrasi live chat hanya menambah kolom dan tabel. **Database lama:** buat cadangan dulu. Ada migrasi proyek yang menghapus tabel modul Surat.
+Secara bawaan, proyek menggunakan SQLite. Untuk menggunakan MySQL, sesuaikan variabel `DB_*` di `.env` sebelum menjalankan migrasi.
+
+**Saat memperbarui proyek dari versi sebelumnya**, jalankan:
+
+```bash
+php artisan migrate --force
+npm run build
+```
+
+Migrasi live chat menambahkan tabel dan kolom yang diperlukan. Sebelum memperbarui database lama, buat cadangan terlebih dahulu. Perlu diperhatikan bahwa terdapat migrasi proyek yang menghapus tabel pada modul Surat.
 
 ## Pengaturan `.env`
 
-| Variabel | Kegunaan |
+Beberapa variabel yang perlu diperhatikan:
+
+| Variabel | Keterangan |
 |---|---|
-| `APP_URL` | Alamat situs; dipakai tautan email, berbagi, dan gambar unggahan |
-| `APP_ENV`, `APP_DEBUG` | `production` dan `false` saat online |
-| `APP_TIMEZONE` | `Asia/Makassar` (WITA) |
-| `DB_*` | Koneksi database; bawaan SQLite |
-| `OPERATOR_EMAIL`, `OPERATOR_PASSWORD` | Akun yang dibuat seeder |
-| `OPERATOR_IDLE_MINUTES` | Batas diam sebelum keluar otomatis |
-| `MAIL_*` | Wajib diisi agar email lupa kata sandi terkirim. Bawaan `log` |
-| `GEMINI_API_KEY`, `GROQ_API_KEY` | Opsional, asisten live chat |
+| `APP_URL` | Alamat website. Digunakan untuk tautan email, fitur berbagi, dan URL gambar unggahan. |
+| `APP_ENV`, `APP_DEBUG` | Untuk server produksi, gunakan `production` dan `false`. |
+| `APP_TIMEZONE` | Zona waktu website. Gunakan `Asia/Makassar` untuk WITA. |
+| `DB_*` | Pengaturan koneksi database. Konfigurasi awal menggunakan SQLite. |
+| `OPERATOR_EMAIL`, `OPERATOR_PASSWORD` | Email dan kata sandi awal akun operator yang dibuat oleh seeder. |
+| `OPERATOR_IDLE_MINUTES` | Batas waktu tidak aktif sebelum operator dikeluarkan dari sesi. |
+| `MAIL_*` | Konfigurasi email untuk fitur lupa kata sandi. Nilai bawaan menggunakan `log`. |
+| `GEMINI_API_KEY`, `GROQ_API_KEY` | API key opsional untuk asisten AI pada live chat. |
 
 ## Data contoh
 
+Untuk memasukkan data contoh ke database lokal, jalankan:
+
 ```bash
-php artisan contoh:isi     # berita, agenda, beasiswa, ormawa, prestasi, galeri, bertanda "(contoh)"
-php artisan contoh:hapus   # hapus semuanya
+php artisan contoh:isi
 ```
 
-`contoh:hapus` juga menghapus statistik contoh dan alur pendaftaran yang masih bercentang "data contoh", termasuk alur bawaan `migrate --seed`. Catatan yang tanda "(contoh)"-nya sudah Anda hilangkan tidak dihapus. Jalankan sebelum situs online.
+Perintah tersebut menambahkan contoh berita, agenda, beasiswa, Ormawa, prestasi, dan galeri. Data yang dimasukkan diberi tanda `(contoh)`.
+
+Untuk menghapus data contoh, jalankan:
+
+```bash
+php artisan contoh:hapus
+```
+
+Perintah penghapusan juga menghapus statistik contoh dan alur pendaftaran yang masih ditandai sebagai data contoh. Ini termasuk alur bawaan dari `migrate --seed`. Data yang tanda `(contoh)`-nya sudah dihapus secara manual tidak ikut dihapus.
+
+Jalankan perintah penghapusan sebelum website digunakan secara resmi agar data contoh tidak ikut tampil.
 
 ## Akun operator
 
-Seeder membuat akun dari `OPERATOR_EMAIL` dan `OPERATOR_PASSWORD`. Kata sandi yang sudah diganti tidak ditimpa. Cara lain:
+Akun operator awal dibuat oleh seeder berdasarkan nilai `OPERATOR_EMAIL` dan `OPERATOR_PASSWORD` di `.env`. Kata sandi yang sudah pernah diganti tidak akan ditimpa oleh seeder.
+
+Akun operator juga dapat dibuat melalui perintah:
 
 ```bash
 php artisan operator:buat
 ```
 
-> **Sebelum online:** ganti kata sandi contoh di menu Profil Saya (nilai di `.env.example` diketahui siapa pun yang memegang proyek ini), lalu kosongkan `OPERATOR_PASSWORD`.
+Sebelum website dipublikasikan, ganti kata sandi awal melalui menu **Profil Saya**. Nilai yang tercantum di `.env.example` dapat diketahui oleh siapa pun yang memiliki salinan proyek. Setelah akun dibuat, kosongkan nilai `OPERATOR_PASSWORD` di konfigurasi produksi.
 
 ## Panduan operator
 
 ![Dashboard operator](docs/tangkapan-layar/dashboard-operator.jpg)
 
-| Pekerjaan | Langkah |
+| Kebutuhan | Cara melakukannya |
 |---|---|
-| Menambah konten | Pilih menu di bilah kiri, tekan **Tambah**, isi, lalu **Simpan** |
-| Melihat sebelum menyimpan | Tekan **Pratinjau** (terbuka di tab baru, belum tersimpan) |
-| Menerbitkan atau menyembunyikan | Tombol **Terbitkan**/**Sembunyikan** pada baris, atau centang beberapa baris lalu **Aksi massal** |
-| Mengunggah dokumen | Publikasi → Dokumen → Tambah. Biarkan **Tampilkan ke publik** tercentang agar muncul di Beranda (4 terbaru) dan halaman Dokumen |
-| Mengganti berkas | Dokumen → **Ubah** → pilih berkas baru → Simpan |
-| Mengurutkan | Seret baris; papan ketik: Alt + panah |
-| Memulihkan yang terhapus | Website → Sampah (tersimpan 30 hari) |
-| Membalas live chat | Komunikasi → Live Chat (lihat [di bawah](#membalas-live-chat)) |
-| Membalas aspirasi | Komunikasi → Aspirasi dan Pengaduan |
-| Mengganti identitas situs | Website → Pengaturan |
+| Menambahkan konten | Pilih menu pada bilah samping, klik **Tambah**, isi formulir, lalu klik **Simpan**. |
+| Melihat pratinjau | Klik **Pratinjau**. Halaman akan terbuka di tab baru dan perubahan belum disimpan. |
+| Menerbitkan atau menyembunyikan konten | Gunakan tombol **Terbitkan** atau **Sembunyikan** pada baris konten. Untuk beberapa konten sekaligus, gunakan **Aksi massal**. |
+| Mengunggah dokumen | Buka **Publikasi → Dokumen → Tambah**. Aktifkan **Tampilkan ke publik** agar dokumen muncul di halaman Dokumen dan empat dokumen terbaru di Beranda. |
+| Mengganti dokumen | Buka menu Dokumen, pilih **Ubah**, unggah berkas pengganti, lalu simpan. |
+| Mengubah urutan konten | Seret baris ke posisi yang diinginkan. Pengurutan juga dapat dilakukan dengan papan ketik menggunakan Alt + panah. |
+| Memulihkan konten yang dihapus | Buka **Website → Sampah**. Konten disimpan di sana selama 30 hari. |
+| Membalas live chat | Buka **Komunikasi → Live Chat**. Petunjuk lengkap tersedia pada bagian [Membalas live chat](#membalas-live-chat). |
+| Menanggapi aspirasi | Buka **Komunikasi → Aspirasi dan Pengaduan**. |
+| Mengubah identitas website | Buka **Website → Pengaturan**. |
 
 ### Membalas live chat
 
-1. Buka **Komunikasi → Live Chat**. Percakapan baru muncul sendiri; jumlah yang belum dibalas terlihat di judul tab.
-2. Saring dengan **Belum dibalas**, **Aktif**, atau **Selesai**, atau cari nama, nomor, dan isi pesan. Daftar menampilkan paling banyak 100 percakapan terbaru.
-3. Pilih percakapan, tulis balasan, lalu tekan **Kirim balasan** atau Ctrl+Enter. Di ponsel, tombol panah kembali ke daftar.
-4. **Sisipkan template balasan** mengisi kotak balasan. Buat, ubah, atau hapus template lewat **Kelola template balasan**.
-5. **Tandai selesai** menutup percakapan; bisa dibuka lagi.
-6. Suara pesan baru mati secara bawaan; nyalakan lewat **Bunyikan suara pesan baru**.
+1. Buka **Komunikasi → Live Chat**. Percakapan baru akan muncul di daftar. Jumlah percakapan yang belum dibalas ditampilkan pada judul tab.
+2. Gunakan filter **Belum dibalas**, **Aktif**, atau **Selesai**. Operator juga dapat mencari percakapan berdasarkan nama, nomor, atau isi pesan. Daftar menampilkan hingga 100 percakapan terbaru.
+3. Pilih percakapan, tulis balasan, lalu klik **Kirim balasan**. Operator juga dapat menggunakan Ctrl + Enter. Pada ponsel, gunakan tombol panah untuk kembali ke daftar percakapan.
+4. Tombol **Sisipkan template balasan** dapat digunakan untuk mengisi pesan dengan template yang tersedia. Template dapat dikelola melalui **Kelola template balasan**.
+5. Klik **Tandai selesai** untuk menutup percakapan. Percakapan yang sudah selesai masih dapat dibuka kembali.
+6. Suara notifikasi pesan baru tidak aktif secara bawaan. Aktifkan melalui **Bunyikan suara pesan baru** bila diperlukan.
 
-## Asisten AI (live chat)
+## Asisten AI dan live chat
 
-Tombol bulat di kanan bawah setiap halaman publik membuka panel chat. Pengunjung memilih **Asisten AI** atau **Operator** di bagian atas panel. Tanpa kunci, asisten tetap menjawab dengan mengutip data website dan chat operator berjalan seperti biasa; dengan kunci, jawaban asisten disusun AI.
+Tombol chat berada di bagian kanan bawah halaman publik. Saat membuka chat, pengunjung dapat memilih untuk berbicara dengan **Asisten AI** atau **Operator**.
 
-- Titik status hijau berarti dalam jam layanan, abu-abu di luar jam layanan. Jamnya diatur di **Website → Pengaturan**.
-- Enter mengirim, Shift+Enter baris baru, Esc menutup. Draf tersimpan selama tab terbuka.
-- Pesan yang gagal terkirim diberi tanda dan bisa dikirim ulang tanpa menjadi ganda.
-- Pembaruan memakai polling (4 detik saat panel terbuka, 20 detik saat tertutup) dan berhenti saat tab tidak aktif. Tidak perlu WebSocket atau layanan tambahan.
-- Pengunjung hanya bisa membaca percakapan milik sesinya sendiri.
+Jika API key belum diatur, asisten tetap dapat memberikan jawaban berdasarkan informasi yang tersedia di website. Live chat dengan operator tetap dapat digunakan. Jika API key sudah diisi, jawaban asisten akan dibuat menggunakan layanan AI.
 
-### Memasang kunci gratis
+Beberapa hal terkait live chat:
 
-1. Buka <https://aistudio.google.com/apikey>, masuk dengan akun Google, lalu buat API key.
-2. Isi di `.env`: `GEMINI_API_KEY=kunci-anda`
-3. Opsional, sebagai cadangan: buat kunci di <https://console.groq.com/keys> dan isi `GROQ_API_KEY=...`
-4. Jalankan:
+- Indikator hijau menunjukkan bahwa chat sedang berada dalam jam layanan. Indikator abu-abu berarti di luar jam layanan. Pengaturan jam layanan tersedia di **Website → Pengaturan**.
+- Tekan Enter untuk mengirim pesan, Shift + Enter untuk membuat baris baru, dan Esc untuk menutup panel chat.
+- Draf pesan disimpan selama tab masih terbuka.
+- Pesan yang gagal dikirim dapat dikirim ulang. Sistem mencegah pesan yang sama tersimpan dua kali.
+- Percakapan diperbarui menggunakan polling setiap 4 detik saat panel terbuka dan setiap 20 detik saat panel tertutup. Polling berhenti ketika tab tidak aktif.
+- Fitur ini tidak memerlukan WebSocket atau layanan tambahan.
+- Pengunjung hanya dapat melihat percakapan dari sesi miliknya sendiri.
 
-```bash
-php artisan config:clear
-php artisan ai:cek
-```
+### Mengatur API key
 
-`ai:cek` menampilkan contoh jawaban atau penyebab gagalnya. Jangan bagikan kunci dan jangan commit `.env`.
+1. Buat API key Gemini melalui <https://aistudio.google.com/apikey>.
+2. Tambahkan key tersebut ke `.env`:
 
-### Melatih asisten
+   ```env
+   GEMINI_API_KEY=kunci-anda
+   ```
 
-Model tidak dilatih ulang. Setiap ditanya, asisten mencari data yang relevan di database lalu menjawab berdasarkan itu:
+3. Sebagai penyedia cadangan, API key Groq dapat dibuat melalui <https://console.groq.com/keys>, lalu diisi pada variabel `GROQ_API_KEY`.
+4. Setelah mengubah `.env`, jalankan:
 
-- layanan, beasiswa, jadwal pendaftaran, alur, ormawa, pejabat, agenda, pengumuman, berita, dokumen (judul dan keterangan, bukan isi berkas), tanya jawab, panduan, sistem informasi, kontak, dan konseling;
-- catatan di operator: **Website → Pengaturan → Asisten AI**;
-- berkas `resources/ai/pengetahuan.md` (satu paragraf satu topik, baris pertama judul).
+   ```bash
+   php artisan config:clear
+   php artisan ai:cek
+   ```
 
-Jadi cukup lengkapi data itu. Data contoh dilabeli "DATA CONTOH" di lokal dan tidak dipakai sama sekali bila `APP_ENV=production`.
+Perintah `ai:cek` akan menampilkan contoh jawaban atau informasi jika pemeriksaan gagal. Jangan membagikan API key dan jangan memasukkan berkas `.env` ke Git.
 
-### Batas dan privasi
+### Sumber informasi asisten
 
-- Bawaan: 30 pertanyaan AI per pengunjung dan 500 per hari (`AI_LIMIT_PER_VISITOR`, `AI_LIMIT_PER_DAY`). Selebihnya dijawab tanpa AI.
-- Kuota gratis ditentukan penyedia dan bisa berubah. Model bisa diganti lewat `GEMINI_MODEL` dan `GROQ_MODEL`.
-- Email dan deretan angka panjang (NIM, NIK, telepon) disamarkan sebelum dikirim, tetapi nama atau cerita pribadi tidak. Paket gratis dapat memakai isi percakapan untuk pengembangan layanan penyedia.
-- AI bisa keliru. Jawaban menyertakan tautan halaman sumber, dan pengunjung bisa beralih ke operator.
+Asisten tidak menjalani pelatihan ulang. Setiap kali menerima pertanyaan, sistem mencari informasi yang sesuai dari database dan sumber pengetahuan proyek, lalu menggunakannya untuk menyusun jawaban.
+
+Sumber informasi yang digunakan meliputi:
+
+- Data layanan, beasiswa, jadwal pendaftaran, alur, Ormawa, pejabat, agenda, pengumuman, berita, dokumen (judul dan keterangan, bukan isi berkas), tanya jawab, panduan, sistem informasi, kontak, dan konseling.
+- Catatan tambahan yang diatur melalui **Website → Pengaturan → Asisten AI**.
+- Berkas `resources/ai/pengetahuan.md`. Gunakan satu paragraf untuk satu topik dan letakkan judul topik pada baris pertama.
+
+Untuk memperbarui informasi yang digunakan asisten, cukup perbarui sumber-sumber tersebut. Data contoh ditandai sebagai `DATA CONTOH` pada lingkungan lokal dan tidak digunakan saat `APP_ENV=production`.
+
+### Batas penggunaan dan privasi
+
+- Batas bawaan adalah 30 pertanyaan AI per pengunjung dan 500 pertanyaan per hari. Nilainya dapat diubah melalui `AI_LIMIT_PER_VISITOR` dan `AI_LIMIT_PER_DAY`.
+- Jika batas tercapai, chat tetap dapat memberikan jawaban tanpa menggunakan AI.
+- Kuota layanan gratis mengikuti kebijakan penyedia dan dapat berubah. Model dapat diatur melalui `GEMINI_MODEL` dan `GROQ_MODEL`.
+- Alamat email dan rangkaian angka panjang seperti NIM, NIK, serta nomor telepon disamarkan sebelum dikirim ke penyedia AI. Nama dan cerita pribadi tidak otomatis disamarkan.
+- Pada paket gratis, isi percakapan dapat digunakan oleh penyedia untuk pengembangan layanan.
+- Jawaban AI mungkin tidak selalu tepat. Tautan halaman sumber disertakan pada jawaban, dan pengunjung dapat menghubungi operator untuk mendapatkan bantuan.
 
 ## Unggah berkas
 
-| Jenis | Format | Batas per berkas |
-|---|---|---|
+Batas ukuran berkas yang digunakan aplikasi:
+
+| Jenis berkas | Format | Batas ukuran |
+|---|---|---:|
 | Dokumen | PDF, Word, Excel, PowerPoint | 10 MB |
 | Gambar | JPG, PNG, WebP | 4 MB |
-| Pustaka media | gambar dan dokumen | 4 MB |
+| Pustaka media | Gambar dan dokumen | 4 MB |
 | Lampiran aspirasi | JPG, PNG, PDF | 4 MB |
 
-PHP bawaan hanya menerima 2 MB. Proyek ini menaikkannya secara otomatis:
+Konfigurasi PHP biasanya membatasi unggahan hingga 2 MB. Proyek ini menyediakan pengaturan tambahan sesuai jenis server yang digunakan.
 
-| Server | Berkas yang dipakai |
+| Server | Berkas konfigurasi |
 |---|---|
-| `php artisan serve` | `php/uploads.ini` (hentikan lalu jalankan ulang server setelah memperbarui proyek) |
-| PHP-FPM atau FastCGI | `public/.user.ini` (berlaku setelah beberapa menit) |
-| Apache `mod_php` | `public/.htaccess` |
+| `php artisan serve` | `php/uploads.ini`. Setelah memperbarui proyek, hentikan lalu jalankan kembali server. |
+| PHP-FPM atau FastCGI | `public/.user.ini`. Perubahan dapat memerlukan waktu beberapa menit untuk diterapkan. |
+| Apache `mod_php` | `public/.htaccess`. |
 
-Nginx juga perlu `client_max_body_size 128M;`. Formulir operator menampilkan batas yang benar-benar berlaku; bila masih tertulis 2 MB, ubah `upload_max_filesize` dan `post_max_size` di `php.ini`.
+Untuk Nginx, tambahkan `client_max_body_size 128M;` pada konfigurasi server. Formulir operator menampilkan batas unggah yang sedang berlaku. Jika batas yang tampil masih 2 MB, periksa nilai `upload_max_filesize` dan `post_max_size` pada `php.ini`.
 
-## Tes
+## Menjalankan tes
+
+Untuk menjalankan seluruh tes dan memeriksa format kode, gunakan:
 
 ```bash
 php artisan test
@@ -190,6 +268,8 @@ php artisan test
 ```
 
 ## Deploy
+
+Jalankan perintah berikut pada server produksi:
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -199,78 +279,105 @@ php artisan storage:link
 php artisan optimize
 ```
 
-- Arahkan web server ke folder `public/`, pakai HTTPS, set `APP_ENV=production` dan `APP_DEBUG=false`.
-- Aktifkan kompresi teks (gzip/brotli) dan cache panjang untuk `public/build`. Tanpa kompresi skor performa turun. Apache: aturannya sudah ada di `.htaccess` bila `mod_deflate` aktif.
-- Cron tiap menit: `* * * * * php /path/artisan schedule:run` (pembersihan Sampah).
-- Bila `QUEUE_CONNECTION=database`, jalankan `php artisan queue:work`.
-- `composer install --no-dev` menghapus alat tes; jalankan tes di komputer pengembangan.
+Hal-hal yang perlu diperiksa sebelum website digunakan:
+
+- Arahkan document root web server ke direktori `public/`.
+- Aktifkan HTTPS, lalu atur `APP_ENV=production` dan `APP_DEBUG=false`.
+- Aktifkan kompresi gzip atau Brotli dan cache untuk berkas di `public/build`. Pada Apache, aturan kompresi sudah tersedia di `.htaccess` jika `mod_deflate` aktif.
+- Tambahkan cron untuk menjalankan scheduler setiap menit:
+
+  ```cron
+  * * * * * php /path/artisan schedule:run
+  ```
+
+  Scheduler digunakan, antara lain, untuk membersihkan Sampah.
+- Jika menggunakan `QUEUE_CONNECTION=database`, jalankan worker dengan `php artisan queue:work`.
+- Jalankan tes di lingkungan pengembangan sebelum deploy. Instalasi dengan `composer install --no-dev` tidak menyertakan perangkat tes.
 
 ## Cadangan dan pemulihan
 
-Unduh dari menu Cadangan Data. Berkas berisi data pribadi; simpan di tempat terbatas. Pemulihan **mengganti** isi tabel:
+Cadangan database dapat diunduh melalui menu **Cadangan Data** pada halaman operator. Berkas cadangan dapat berisi data pribadi, jadi simpan di lokasi yang aksesnya dibatasi.
+
+Untuk memulihkan cadangan, jalankan migrasi terlebih dahulu, kemudian jalankan perintah berikut:
 
 ```bash
 php artisan migrate --force
 php artisan cadangan:pulihkan /path/cadangan.zip
 ```
 
-Perintah lain: `php artisan sampah:bersihkan` menghapus permanen isi Sampah yang lebih dari 30 hari.
+Proses pemulihan akan mengganti isi tabel dengan data dari berkas cadangan.
+
+Untuk menghapus permanen data Sampah yang sudah melewati 30 hari, jalankan:
+
+```bash
+php artisan sampah:bersihkan
+```
 
 ## Struktur folder
 
+```text
+app/Operator/          Definisi jenis konten operator (kolom, isian, aksi)
+app/Http/Controllers/  Controller Public/, Operator/, dan Auth/
+app/Modules/           Modul Prestasi, PKM, dan Chat (termasuk migrasi lama)
+app/Support/           Menu, pengaturan, statistik, PDF, media, gambar, dan Sampah
+config/                ditmawa.php (menu dan halaman), operator.php
+php/                   Konfigurasi batas unggah untuk php artisan serve
+resources/views/       Layout, komponen, halaman public, operator, auth, errors, PDF, dan email
+resources/css/         Tokens, base, layout, components, pages, lingkar, modern, a11y, dan print
+resources/js/          Library, UI, dan fitur JavaScript
+routes/                public.php, web.php, dan console.php
+tests/                 Tes Pest
 ```
-app/Operator/          definisi jenis konten operator (kolom, isian, aksi)
-app/Http/Controllers/  Public/, Operator/, Auth/
-app/Modules/           Prestasi, PKM, Chat (hanya migrasi lama)
-app/Support/           menu, pengaturan, statistik, PDF, media, gambar, Sampah
-config/                ditmawa.php (menu, halaman), operator.php
-php/                   batas unggah untuk php artisan serve
-resources/views/       layouts, components, public, operator, auth, errors, pdf, emails
-resources/css/         tokens, base, layout, components/, pages/, lingkar, modern, a11y, print
-resources/js/          lib, ui/, features/
-routes/                public.php, web.php, console.php
-tests/                 tes Pest
-```
 
-Rincian: [docs/STRUKTUR-PROYEK.md](docs/STRUKTUR-PROYEK.md), [docs/BASIS-DATA.md](docs/BASIS-DATA.md). Riwayat perubahan: [CHANGELOG.md](CHANGELOG.md).
+Dokumentasi tambahan tersedia di [docs/STRUKTUR-PROYEK.md](docs/STRUKTUR-PROYEK.md) dan [docs/BASIS-DATA.md](docs/BASIS-DATA.md). Catatan perubahan versi dapat dilihat di [CHANGELOG.md](CHANGELOG.md).
 
-## Desain
+## Pengaturan desain
 
-Palet ada di `resources/css/tokens.css`. Ubah warna di berkas itu; email, PDF, grafik, dan `manifest.webmanifest` menyimpan salinan nilainya sendiri.
+Palet warna utama website disimpan di `resources/css/tokens.css`. Ubah nilai warna melalui berkas tersebut. Perlu diperhatikan bahwa email, PDF, grafik, dan `manifest.webmanifest` memiliki salinan nilai warna masing-masing.
 
 | Nama | Nilai | Nama | Nilai |
 |---|---|---|---|
-| navy-950 | `#050A4A` | amber | `#F2D200` |
-| brand-950 | `#070F5C` | amber-soft | `#FFF8CC` |
-| brand-900 | `#0B1680` | amber-ink | `#5C4A00` |
-| brand-700 | `#1526B0` | bg | `#F6F7FC` |
-| brand-600 | `#2A3FD0` | ink | `#121840` |
-| brand-300 | `#8A98EE` | ink-2 | `#454D73` |
-| brand-100 | `#DDE1FB` | line | `#E3E6F3` |
-| brand-50 | `#F0F2FE` | | |
+| `navy-950` | `#050A4A` | `amber` | `#F2D200` |
+| `brand-950` | `#070F5C` | `amber-soft` | `#FFF8CC` |
+| `brand-900` | `#0B1680` | `amber-ink` | `#5C4A00` |
+| `brand-700` | `#1526B0` | `bg` | `#F6F7FC` |
+| `brand-600` | `#2A3FD0` | `ink` | `#121840` |
+| `brand-300` | `#8A98EE` | `ink-2` | `#454D73` |
+| `brand-100` | `#DDE1FB` | `line` | `#E3E6F3` |
+| `brand-50` | `#F0F2FE` | | |
 
-Perbandingan sekitar 60% terang, 30% biru, 10% emas. Emas tidak dipakai sebagai warna teks di atas putih. Gerak: 150 ms (tombol), 250 ms (menu dan tab), 450 ms (panel), 700 ms (momen utama); hanya `transform` dan `opacity`, dan dimatikan bila pengunjung memilih kurangi animasi. Komponen Blade: `x-badge`, `x-brand`, `x-chart`, `x-empty`, `x-flowchart`, `x-icon`, `x-orbit`, `x-page-head`, `x-sample`, `x-save`, `x-share`.
+Komposisi warna yang digunakan kira-kira 60% warna terang, 30% biru, dan 10% emas. Warna emas tidak digunakan sebagai teks di atas latar putih.
 
-Tailwind hanya dipakai untuk tema dan preflight; kelas utilitas sengaja tidak diimpor agar tidak bentrok dengan kelas komponen.
+Durasi transisi yang digunakan adalah 150 ms untuk tombol, 250 ms untuk menu dan tab, 450 ms untuk panel, serta 700 ms untuk elemen utama. Animasi dibatasi pada `transform` dan `opacity`, serta mengikuti pengaturan reduce motion dari perangkat.
+
+Komponen Blade yang tersedia antara lain `x-badge`, `x-brand`, `x-chart`, `x-empty`, `x-flowchart`, `x-icon`, `x-orbit`, `x-page-head`, `x-sample`, `x-save`, dan `x-share`.
+
+Tailwind digunakan untuk tema dan preflight. Kelas utilitas Tailwind tidak diimpor agar tidak bertabrakan dengan kelas CSS komponen yang digunakan proyek.
 
 ## Menambah halaman atau menu
 
-1. Tambah rute di `routes/public.php`, method di controller `Public/`, dan view di `resources/views/public/`.
-2. Daftarkan nama rute di `pages` pada `config/ditmawa.php`, lalu pilih di operator, menu Menu Website.
-3. Jenis konten operator baru: buat turunan `App\Operator\Resource`, daftarkan di `App\Operator\Registry` dan `App\Support\Navigation`.
+Untuk menambahkan halaman publik:
+
+1. Tambahkan rute pada `routes/public.php`.
+2. Buat method yang diperlukan pada controller di `Public/`.
+3. Buat tampilan pada `resources/views/public/`.
+4. Daftarkan nama rute pada bagian `pages` di `config/ditmawa.php`.
+5. Atur halaman tersebut melalui menu **Menu Website** di halaman operator.
+
+Untuk menambahkan jenis konten yang dapat dikelola operator, buat turunan dari `App\Operator\Resource`, kemudian daftarkan pada `App\Operator\Registry` dan `App\Support\Navigation`.
 
 ## Pemecahan masalah
 
-| Gejala | Tindakan |
+| Masalah | Yang bisa diperiksa |
 |---|---|
-| Tampilan tanpa gaya atau lama | `npm run build`, hapus `public/hot` bila ada, muat ulang penuh (Ctrl+F5) |
-| "Berkas gagal diunggah" | Lihat [Unggah berkas](#unggah-berkas); jalankan ulang server |
-| Dokumen tidak muncul di Beranda | Pastikan **Publik** bernilai Ya; hanya 4 terbaru yang tampil |
-| Gambar unggahan tidak tampil | `php artisan storage:link`; samakan `APP_URL` dengan alamat situs |
-| Galat 500 setelah mengubah `.env` | `php artisan config:clear` |
-| Sesi kedaluwarsa (419) terus | Periksa `APP_URL` dan tabel `sessions` |
-| Email atur ulang tidak sampai | Isi `MAIL_*`; dengan `log`, isinya ada di `storage/logs` |
-| Akun operator tidak ada | `php artisan operator:buat` |
-| Asisten hanya mengutip data, tidak menyusun jawaban | Jalankan `php artisan ai:cek` |
-| `ai:cek` menampilkan cURL error 60 (Windows) | Unduh <https://curl.se/ca/cacert.pem>, isi `curl.cainfo` di `php.ini`, jalankan ulang server |
-| Formulir Proposal PKM tidak bisa disimpan | Buat Skema PKM dan Periode PKM terlebih dahulu |
+| Tampilan tidak memiliki gaya atau tidak terbarui | Jalankan `npm run build`, hapus `public/hot` jika ada, lalu muat ulang halaman dengan Ctrl + F5. |
+| Berkas gagal diunggah | Periksa konfigurasi pada bagian [Unggah berkas](#unggah-berkas), lalu jalankan ulang server jika diperlukan. |
+| Dokumen tidak muncul di Beranda | Pastikan opsi **Publik** bernilai Ya. Beranda hanya menampilkan empat dokumen terbaru. |
+| Gambar unggahan tidak tampil | Jalankan `php artisan storage:link` dan pastikan `APP_URL` sesuai dengan alamat website. |
+| Muncul error 500 setelah mengubah `.env` | Jalankan `php artisan config:clear`. |
+| Sesi sering kedaluwarsa dengan error 419 | Periksa `APP_URL` dan pastikan tabel `sessions` tersedia. |
+| Email pengaturan ulang kata sandi tidak diterima | Periksa konfigurasi `MAIL_*`. Jika menggunakan driver `log`, isi email dapat dilihat di `storage/logs`. |
+| Akun operator belum tersedia | Jalankan `php artisan operator:buat`. |
+| Asisten hanya mengambil kutipan data dan tidak menyusun jawaban AI | Jalankan `php artisan ai:cek` dan periksa konfigurasi API key. |
+| `ai:cek` menampilkan cURL error 60 di Windows | Unduh sertifikat dari <https://curl.se/ca/cacert.pem>, atur `curl.cainfo` di `php.ini`, lalu jalankan ulang server. |
+| Formulir Proposal PKM tidak dapat disimpan | Buat Skema PKM dan Periode PKM terlebih dahulu. |
