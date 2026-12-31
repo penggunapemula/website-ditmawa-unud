@@ -2,7 +2,7 @@
  * Hanya halaman luring dan aset statis yang disimpan. Halaman HTML selalu diambil dari jaringan,
  * dan area operator, formulir, serta data pribadi tidak pernah masuk cache.
  */
-const CACHE = 'ditmawa-v1';
+const CACHE = 'ditmawa-v2';
 const OFFLINE = '/luring';
 
 self.addEventListener('install', (event) => {

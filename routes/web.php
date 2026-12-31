@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Route;
 require __DIR__.'/public.php';
 
 Route::post('live-chat/pesan', [LiveChatController::class, 'send'])->middleware('throttle:20,1')->name('live-chat.send');
-Route::get('live-chat/pesan', [LiveChatController::class, 'messages'])->name('live-chat.messages');
+Route::get('live-chat/pesan', [LiveChatController::class, 'messages'])->middleware('throttle:90,1,chat-poll')->name('live-chat.messages');
+Route::post('live-chat/nilai', [LiveChatController::class, 'rate'])->middleware('throttle:30,1,chat-rate')->name('live-chat.rate');
 
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
     Route::get('operator/masuk', 'show')->name('operator.login');
@@ -32,6 +33,10 @@ Route::middleware(['auth', 'operator', 'idle'])->group(function () {
     Route::get('live-chat/operator/percakapan', [LiveChatController::class, 'operatorChats'])->name('live-chat.operator.chats');
     Route::get('live-chat/operator/{chat}/pesan', [LiveChatController::class, 'operatorMessages'])->whereNumber('chat')->name('live-chat.operator.messages');
     Route::post('live-chat/operator/{chat}', [LiveChatController::class, 'reply'])->whereNumber('chat')->name('live-chat.reply');
+    Route::post('live-chat/operator/{chat}/status', [LiveChatController::class, 'status'])->whereNumber('chat')->name('live-chat.status');
+    Route::post('live-chat/operator/template', [LiveChatController::class, 'saveTemplate'])->name('live-chat.template.store');
+    Route::put('live-chat/operator/template/{template}', [LiveChatController::class, 'saveTemplate'])->whereNumber('template')->name('live-chat.template.update');
+    Route::delete('live-chat/operator/template/{template}', [LiveChatController::class, 'deleteTemplate'])->whereNumber('template')->name('live-chat.template.destroy');
 
     // Berita dan pengumuman mempertahankan nama rute lama.
     foreach ([

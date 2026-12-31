@@ -1,8 +1,8 @@
-.auth { min-height: 100dvh; background: linear-gradient(120deg, rgb(6 20 61 / .92), rgb(39 73 139 / .75)), url('/images/rektorat.webp') center / cover fixed; }
+.auth { min-height: 100dvh; background: linear-gradient(120deg, rgb(5 10 74 / .92), rgb(21 38 176 / .75)), url('/images/rektorat.webp') center / cover fixed; }
 .auth-grid { display: grid; min-height: 100dvh; }
 .auth-side { position: relative; overflow: clip; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 24px; color: #fff; }
 .auth-side h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.6rem); }
-.auth-side p { color: #DFE7F8; margin-top: 8px; max-width: 40ch; }
+.auth-side p { color: #E2E5FB; margin-top: 8px; max-width: 40ch; }
 .auth-side .brand-text { color: #fff; }
 .auth-side > .orbit { display: none; }
 .auth-side > div { display: none; }
@@ -21,7 +21,7 @@
     .auth-grid { grid-template-columns: 1.1fr 1fr; }
     .auth-side { padding: 40px; }
     .auth-side > div { display: block; }
-    .auth-side > .orbit { display: block; flex: 1 1 0; align-self: center; width: min(100%, 420px); min-height: 0; color: rgb(242 194 0 / .5); animation: spin 90s linear infinite; }
+    .auth-side > .orbit { display: block; flex: 1 1 0; align-self: center; width: min(100%, 420px); min-height: 0; color: rgb(242 210 0 / .5); animation: spin 90s linear infinite; }
 }
 @media (max-width: 899px) { .auth-side > .btn { display: none; } }
 .auth-card { animation: spring-in 700ms var(--spring) backwards; }

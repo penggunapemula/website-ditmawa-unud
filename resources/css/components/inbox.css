@@ -1,0 +1,53 @@
+/* Konsol live chat operator: ponsel satu layar, desktop tiga kolom. */
+.ib { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.ib > .panel { min-width: 0; margin: 0; padding: 14px; }
+.ib-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.ib-filters button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--color-line); border-radius: 99px; background: #fff; font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer; }
+.ib-filters [aria-pressed='true'] { background: var(--color-brand-900); border-color: var(--color-brand-900); color: #fff; }
+.ib-sound { font-size: .84rem; }
+.ib-state, .ib-loading { font-size: .85rem; color: var(--color-ink-2); }
+.ib-chats { max-height: 60dvh; overflow-y: auto; }
+.ib-chats a { display: flex; gap: 10px; align-items: flex-start; padding: 10px 8px; border-radius: 14px; text-decoration: none; color: var(--color-ink); }
+.ib-chats a:hover { background: var(--color-brand-50); }
+.ib-chats a[aria-current] { background: var(--color-brand-100); }
+.ib-avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--grad-blue); color: #fff; font-size: .75rem; font-weight: 800; }
+.ib-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; line-height: 1.4; }
+.ib-info small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-ink-2); }
+.ib-info em { font-style: normal; font-size: .72rem; color: var(--color-ink-2); }
+.ib-wait { font-size: .72rem; font-weight: 750; padding: 1px 8px; border-radius: 99px; background: var(--color-amber-soft); color: var(--color-amber-ink); }
+.ib-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; font-size: .74rem; color: var(--color-ink-2); }
+.ib-open:not([hidden]) { display: flex; flex-direction: column; gap: 10px; height: calc(100dvh - 215px); min-height: 420px; }
+.ib-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ib-head h2 { flex: 1; min-width: 0; font-size: 1.1rem; }
+.ib-log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px; }
+.ib-msg { display: flex; flex-direction: column; align-items: flex-start; }
+.ib-msg.from-operator { align-items: flex-end; }
+.ib-msg .bubble { max-width: 85%; margin: 0; }
+.ib-msg.from-operator .bubble { background: var(--color-brand-700); color: #fff; }
+.ib-msg.from-ai .bubble { background: #fff; border: 1px solid var(--color-line); }
+.ib-msg small { font-size: .72rem; color: var(--color-ink-2); }
+.bubble { padding: 8px 14px; border-radius: 18px; background: var(--color-brand-50); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ib-reply { display: grid; gap: 8px; }
+.ib-reply textarea { max-height: 30dvh; }
+.ib-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ib-detail dt { font-size: .8rem; color: var(--color-ink-2); }
+.ib-detail dd { font-weight: 700; margin-bottom: 8px; }
+.ib-templates summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.ib-templates li { padding-block: 10px; border-bottom: 1px solid var(--color-line); }
+.ib-template { display: grid; gap: 8px; margin-bottom: 8px; }
+.ib-back { display: inline-grid; }
+@media (max-width: 899px) {
+    .ib[data-view='chat'] > .ib-list, .ib[data-view='list'] > .ib-thread { display: none; }
+    .ib[data-view='list'] [data-ib-detail] { display: none; }
+    .ib-open:not([hidden]) { height: calc(100dvh - 200px); }
+}
+@media (min-width: 900px) {
+    .ib { grid-template-columns: 300px minmax(0, 1fr); }
+    .ib-back { display: none; }
+    .ib-detail { grid-column: 2; }
+    .ib-chats { max-height: calc(100dvh - 330px); min-height: 240px; }
+}
+@media (min-width: 1280px) {
+    .ib { grid-template-columns: 300px minmax(0, 1fr) 280px; }
+    .ib-detail { grid-column: auto; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}

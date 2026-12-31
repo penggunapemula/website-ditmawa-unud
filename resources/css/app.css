@@ -17,11 +17,14 @@
 @import './components/overlays.css' layer(components);
 @import './components/data.css' layer(components);
 @import './components/flowchart.css' layer(components);
+@import './components/chat.css' layer(components);
+@import './components/inbox.css' layer(components);
 @import './pages/home.css' layer(pages);
 @import './pages/public.css' layer(pages);
 @import './pages/auth.css' layer(pages);
 @import './pages/operator.css' layer(pages);
 @import './lingkar.css' layer(pages);
 @import './modern.css' layer(pages);
+@import './interaksi.css' layer(pages);
 @import './a11y.css';
 @import './print.css';

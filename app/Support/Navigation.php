@@ -61,7 +61,7 @@ class Navigation
 
     public static function waitingChats(): int
     {
-        return DB::table('live_chats as c')->where('mode', 'operator')
+        return DB::table('live_chats as c')->where('mode', 'operator')->where('status', 'aktif')
             ->whereRaw("(select sender from live_chat_messages m where m.live_chat_id = c.id order by m.id desc limit 1) = 'user'")->count();
     }
 }

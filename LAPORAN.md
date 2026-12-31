@@ -1,41 +1,46 @@
-# Laporan akhir (30 Desember 2026)
+# Laporan penyempurnaan (31 Desember 2026)
 
 ## Hasil uji
 | Uji | Hasil |
 |---|---|
-| `php artisan test` | 197 lulus, 0 gagal (awal proyek ini: 96 gagal, 175 lulus) |
+| `php artisan test` | 208 lulus, 0 gagal (198 tes lama tetap lulus tanpa diubah, 10 tes baru) |
 | `npm run build` | Berhasil |
-| Unggah lewat peramban | PDF 9 MB, PDF kecil, DOCX, DOC, XLSX, XLS, PPTX, PPT: tersimpan, tampil di Beranda, bisa diunduh |
-| Operator | Tambah, ubah, hapus di menu konten; unggah media, simpan pengaturan dan profil, cadangan, pulihkan dari Sampah |
-| Klik dan sentuh | Saran cari, filter, modal, akordeon, agenda, alur, grafik, lembar filter ponsel |
-| Aksesibilitas (axe, WCAG A/AA) | Bersih pada halaman publik dan beberapa halaman operator |
-| Tanpa JavaScript | Cari, filter, dan tautan beranda tetap ada |
-| Lebar layar | 320x640, 568x320, 768x1024, 1024x768, 1920x1080, serta 390 dan 1440 |
+| `./vendor/bin/pint --test` | Lulus |
+| Skenario chat di Chromium | AI lalu pindah ke operator; chat muncul di operator tanpa muat ulang; lencana pengunjung; gagal saat luring lalu kirim ulang tanpa ganda; pesan sangat panjang; lebih dari 50 percakapan |
+| Papan ketik ponsel | Disimulasikan dengan mengecilkan layar; belum di ponsel asli |
+| Lebar layar | 320, 360, 390, 430, 768, 820, 1024, 1280, 1366, 1920 px dan 844x390: tanpa gulir mendatar pada halaman yang diperiksa |
+| axe (WCAG 2.1 A/AA) | Tanpa temuan pada 17 halaman publik, panel chat, dan 4 halaman operator, desktop dan ponsel |
 
 ## Lighthouse
-Beranda (98) dan Berita (99 performa, lainnya 100) diukur ulang setelah asisten AI ditambahkan; halaman lain dari pengukuran sebelumnya.
-
-Diukur lokal, setelan ponsel, sekali jalan, lewat perantara yang menambah kompresi gzip.
+Diukur lokal dengan `php artisan serve`, setelan ponsel, sekali jalan.
 
 | Halaman | Performa | Aksesibilitas | Praktik baik | SEO |
 |---|---|---|---|---|
-| Beranda | 98 | 100 | 100 | 100 |
-| Prestasi, Berita, Beasiswa, Agenda, Statistik, Layanan, Dokumen | 100 | 100 | 100 | 100 |
+| Beranda, Berita, Prestasi | 99 | 100 | 100 | 100 |
+| Layanan, Beasiswa, Agenda, Statistik, Kontak, Profil | 100 | 100 | 100 | 100 |
 
-Halaman publik lain tidak diukur ulang pada putaran ini. Tanpa kompresi (`php artisan serve` langsung), skor Beranda dan Prestasi pernah 89 dan 86.
+Halaman publik lain tidak diukur.
 
-## Asisten AI
-Diuji dengan jawaban tiruan untuk Gemini dan Groq, serta lewat peramban tanpa kunci. **Sambungan ke Gemini atau Groq yang asli belum diuji** karena tidak ada kunci dan jaringan uji memblokirnya. Setelah mengisi kunci, jalankan `php artisan ai:cek`.
+## Satu hal yang perlu Anda putuskan
+Tes lama `PublicPagesTest` memastikan Beranda **tidak** memuat tombol mengambang "Tanya AI" (`chat-fab`), sedangkan permintaan baru meminta tombol live chat mengambang. Tombol baru dibuat (`.lc-launcher`, berlabel "Buka live chat") dan tes lama dibiarkan. Tes itu lulus karena nama kelasnya berbeda, bukan karena tidak ada tombol. Bila tombol mengambang memang tidak diinginkan, hapus `.lc-launcher`; bila diinginkan, tes tersebut sebaiknya diperbarui.
+
+## Tangkapan layar
+`docs/tangkapan-layar/sebelum-sesudah/`. Berkas berawalan `baru-` menampilkan fitur yang sebelumnya belum ada. Isinya memakai data contoh.
 
 ## Belum diuji
-- Safari, Firefox, dan ponsel fisik. Semua uji memakai Chrome tanpa layar.
-- Windows, Apache, PHP-FPM, Nginx: aturan batas unggah untuk server ini belum dicoba.
-- MySQL/MariaDB, pengiriman email, pembaca layar, impor berkas Excel/CSV sampai tersimpan.
-- Peta tertanam di halaman Kontak dan layanan luar (jaringan uji memblokirnya).
+- **Gemini dan Groq asli**: tidak ada kunci dan jaringan uji memblokirnya. Jalur AI diuji tanpa kunci (jawaban dari data website) dan dengan jawaban tiruan di tes. Setelah mengisi kunci, jalankan `php artisan ai:cek`.
+- Safari, Firefox, dan ponsel fisik (termasuk notch dan papan ketik asli). Semua uji memakai Chromium tanpa layar.
+- Pembaca layar sungguhan. Yang diperiksa hanya aturan otomatis axe.
+- MySQL/MariaDB, termasuk migrasi baru. Diuji di SQLite.
+- Email atur ulang kata sandi dengan warna baru tidak dilihat di klien email. PDF hanya dicek pada halaman pertama rekap statistik.
+- Server produksi (Apache, Nginx, PHP-FPM) dan beban banyak pengunjung sekaligus.
+- Peta tertanam dan layanan luar.
 
 ## Batasan yang perlu diketahui
-- Tautan di footer setinggi 32 px dan ringkasan menu sidebar 40 px, di bawah target sentuh 44 px. Dibiarkan karena footer dan sidebar diminta tetap sama.
+- Target sentuh di bawah 44 px tersisa pada tautan footer (32 px), ringkasan menu sidebar (40 px), serta tombol lihat kata sandi dan tombol Masuk di halaman login. Dibiarkan karena ketiga bagian itu diminta tetap sama.
+- Live chat memakai polling, jadi pesan baru muncul setelah beberapa detik, bukan seketika.
+- Daftar percakapan operator menampilkan 100 terbaru; yang lebih lama ditemukan lewat pencarian.
+- Favorit dan draf tersimpan di peramban masing-masing, tidak di server.
 - View Transitions dan animasi guliran hanya di peramban yang mendukung.
-- Pratinjau isi hanya untuk PDF; berkas Office diunduh.
 - Ada migrasi bawaan proyek yang menghapus tabel Surat. Cadangkan database produksi sebelum `migrate`.
 - Kata sandi contoh di `.env.example` harus diganti sebelum online.

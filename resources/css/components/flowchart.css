@@ -21,16 +21,16 @@
 .flow-back { stroke: var(--color-brand-300); stroke-dasharray: 2 8; }
 .flow-dot { fill: var(--color-amber); stroke: #fff; stroke-width: 3; }
 .node { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.node button[data-node] { position: relative; width: min(100%, 290px); min-height: 76px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 12px 34px; border: 2px solid var(--color-brand-300); border-radius: 16px; background: #fff; color: var(--color-ink); font-weight: 700; text-align: center; cursor: pointer; transition: transform 250ms var(--spring), border-color var(--t), background-color var(--t); }
+.node button[data-node] { position: relative; width: min(100%, 290px); min-height: 76px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 12px 34px; border: 2px solid var(--color-brand-300); border-radius: 16px; background: #fff; color: var(--color-ink); font-weight: 700; text-align: center; cursor: pointer; transition: transform 250ms var(--spring); }
 .node small { color: var(--color-ink-2); font-weight: 600; font-size: .75rem; }
 /* Bentuk: mulai dan selesai berupa kapsul, proses kotak, keputusan bersudut potong. */
 .node-start button[data-node], .node-end button[data-node] { border-radius: 99px; background: var(--color-brand-950); border-color: var(--color-brand-950); color: #fff; }
-.node-start button[data-node] small, .node-end button[data-node] small { color: #C6D3F0; }
+.node-start button[data-node] small, .node-end button[data-node] small { color: #CDD2F8; }
 .node-ask button[data-node] { border-color: transparent; background: var(--color-amber-soft); clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%); border-radius: 0; }
 .node.is-done button[data-node] { border-color: var(--color-brand-700); }
-.node.is-active button[data-node] { transform: scale(1.06); border-color: var(--color-amber); box-shadow: 0 0 0 6px rgb(242 194 0 / .28); animation: flow-pulse 1.8s ease-in-out infinite; }
+.node.is-active button[data-node] { transform: scale(1.06); border-color: var(--color-amber); box-shadow: 0 0 0 6px rgb(242 210 0 / .28); animation: flow-pulse 1.8s ease-in-out infinite; }
 .node-ask.is-active button[data-node] { background: var(--color-amber); }
-@keyframes flow-pulse { 50% { box-shadow: 0 0 0 11px rgb(242 194 0 / .10); } }
+@keyframes flow-pulse { 50% { box-shadow: 0 0 0 11px rgb(242 210 0 / .10); } }
 .node .tick { position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; fill: none; stroke: var(--color-ok); stroke-width: 3.5; }
 .node-start .tick, .node-end .tick { stroke: var(--color-amber); }
 .node .tick path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 350ms var(--ease); }
@@ -45,7 +45,7 @@
 .flow-finish { position: relative; overflow: clip; margin-top: 16px; padding: 28px; text-align: center; border-radius: var(--radius); background: var(--color-brand-950); color: #fff; animation: rise 300ms var(--ease); }
 .flow-finish h4 { color: #fff; }
 .flow-finish p { margin: 8px auto 16px; }
-.flow-finish .orbit { position: absolute; width: 360px; left: 50%; top: 50%; margin: -180px; color: rgb(242 194 0 / .5); opacity: 0; animation: bloom 800ms var(--ease) forwards; }
+.flow-finish .orbit { position: absolute; width: 360px; left: 50%; top: 50%; margin: -180px; color: rgb(242 210 0 / .5); opacity: 0; animation: bloom 800ms var(--ease) forwards; }
 @keyframes bloom { from { opacity: 1; transform: scale(.2) rotate(-40deg); } to { opacity: .22; transform: scale(1.2) rotate(0); } }
 .flow-finish :is(h4, p, a) { position: relative; }
 

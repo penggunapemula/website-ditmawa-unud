@@ -63,7 +63,7 @@ export default function konstelasi() {
             dot.dx += ((px / distance) * push * 30 - dot.dx) * 0.09;
             dot.dy += ((py / distance) * push * 30 - dot.dy) * 0.09;
             context.globalAlpha = 0.35 + 0.65 * eased;
-            context.fillStyle = dot.ring % 2 ? '#DBE4FB' : '#F2C200';
+            context.fillStyle = dot.ring % 2 ? '#DDE1FB' : '#F2D200';
             context.beginPath();
             context.arc(x + dot.dx, y + dot.dy, dot.size, 0, 6.2832);
             context.fill();

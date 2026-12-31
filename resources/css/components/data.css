@@ -3,7 +3,7 @@
 .table th, .table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
 .table th { background: var(--color-brand-50); color: var(--color-brand-950); white-space: nowrap; }
 .table tr:last-child td { border-bottom: 0; }
-.table tbody tr:hover { background: #F9FAFD; }
+.table tbody tr:hover { background: #F9F9FE; }
 .table img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; }
 .table tr.is-new { animation: flash 3s var(--ease); }
 .table tr.is-dragging, [draggable].is-dragging { opacity: .4; }
@@ -45,15 +45,15 @@
 .chart.is-waiting .line { stroke-dashoffset: 1; }
 .donut { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .donut svg { width: 160px; }
-.donut circle { transition: stroke-width var(--t); }
+.donut circle {  }
 .donut circle:hover { stroke-width: 8; }
 .donut text { font-size: 7px; font-weight: 800; fill: var(--color-brand-950); }
 .donut ul { flex: 1 1 180px; font-size: .9rem; }
 .donut li { display: flex; gap: 8px; align-items: center; }
 .donut li i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
 .donut li b { margin-left: auto; }
-.bars b { transition: transform 700ms var(--ease), width 600ms var(--ease); }
-.donut circle { transition: stroke-width var(--t), stroke-dasharray 600ms var(--ease), stroke-dashoffset 600ms var(--ease); }
+.bars b { transition: transform 700ms var(--ease); }
+.donut circle { transition: stroke-dasharray 600ms var(--ease), stroke-dashoffset 600ms var(--ease); }
 /* Kerangka muat selama data filter diambil. */
 [data-stats].is-loading { pointer-events: none; }
 [data-stats].is-loading :is(.kpis > *, .chart-card, .table-wrap) { position: relative; overflow: hidden; }

@@ -1,0 +1,25 @@
+/* Favorit pada Layanan dan Sistem Informasi. */
+.dir-list li.has-fav { position: relative; }
+.dir-list li.has-fav > :is(button:not(.fav), a) { padding-right: 60px; height: 100%; }
+.dir-list li > button.fav { display: grid; place-items: center; position: absolute; top: 50%; right: 8px; width: 44px; height: 44px; padding: 0; background: none; border: 0; translate: 0 -50%; color: var(--color-ink-2); }
+.dir-list li > button.fav[aria-pressed='true'] { color: var(--color-brand-700); }
+.dir-list .fav[aria-pressed='true'] path { fill: var(--color-amber); }
+.fav-filter { min-height: 44px; padding: 8px 16px; border: 1px solid var(--color-line); border-radius: 99px; background: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+.fav-filter[aria-pressed='true'] { background: var(--color-brand-900); border-color: var(--color-brand-900); color: #fff; }
+.only-favorites [data-item]:not(.is-favorite), .only-favorites [data-group].no-favorite { display: none; }
+
+.syarat summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--color-brand-700); cursor: pointer; }
+.syarat ul { list-style: disc; padding-left: 1.3em; overflow-wrap: anywhere; }
+.syarat[open] ul { animation: rise var(--t) var(--ease); }
+
+.narrative > section[id] { position: relative; }
+.narrative > section[id]::before { content: ''; position: absolute; left: -16px; top: 4px; bottom: 40px; width: 4px; border-radius: 4px; background: var(--grad-gold); transform: scaleY(0); transform-origin: top; transition: transform var(--t-slow) var(--ease); }
+.narrative > section.is-current::before { transform: scaleY(1); }
+
+.hasil > * + * { margin-top: var(--gap); }
+#prestasi-hasil.is-loading, #galeri-hasil.is-loading { opacity: .5; pointer-events: none; transition: opacity var(--t-fast); }
+
+.sukses { width: 64px; height: 64px; fill: none; stroke: var(--color-ok); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; animation: pop var(--t-hero) var(--spring); }
+.sukses :is(circle, path) { stroke-dasharray: 1; animation: gambar var(--t-hero) var(--ease) both; }
+.sukses path { animation-delay: 250ms; }
+@keyframes gambar { from { stroke-dashoffset: 1; } }

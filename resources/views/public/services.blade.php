@@ -4,7 +4,7 @@
 <x-page-head title="Katalog Layanan" lead="Temukan layanan menurut kebutuhan. Belum yakin mulai dari mana?">
     <a class="btn btn-amber" href="{{ route('public.finder') }}">Jawab tiga pertanyaan</a>
 </x-page-head>
-<div class="wrap section directory" data-directory data-highlight>
+<div class="wrap section directory" data-directory data-highlight data-favorites="layanan">
     <aside class="filters">
         <label for="svc-q">Cari layanan</label><input id="svc-q" type="search" data-filter-text placeholder="Nama atau kata kunci">
         <fieldset><legend>Kategori</legend>

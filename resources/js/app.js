@@ -8,6 +8,8 @@ import gallery from './features/gallery';
 import saved from './features/saved';
 import guides from './features/guides';
 import chat from './features/chat';
+import inbox from './features/inbox';
+import pages from './features/pages';
 import journeys from './features/flowchart';
 import operator from './features/operator';
 import trees from './features/tree';
@@ -17,7 +19,7 @@ import suggest from './features/suggest';
 import moments from './features/moments';
 import totop from './features/totop';
 
-[...ui, filters, charts, calendars, organization, gallery, saved, guides, chat, journeys, operator, trees, lingkar, suggest, moments, totop].forEach((start) => start());
+[...ui, filters, charts, calendars, organization, gallery, saved, guides, chat, inbox, pages, journeys, operator, trees, lingkar, suggest, moments, totop].forEach((start) => start());
 
 /* Hiasan kanvas menunggu halaman selesai dimuat agar tidak menunda isi. */
 const decorate = () => (window.requestIdleCallback ?? setTimeout)(konstelasi);

@@ -1,8 +1,8 @@
 <style>
-@page{margin:36px 36px 48px}body{font:11px DejaVu Sans;color:#17263D}table{width:100%;border-collapse:collapse;margin-bottom:14px}
-.kop td{border:0;border-bottom:3px solid #F2C200;padding-bottom:8px}.kop img{width:56px}.kop b{font-size:15px;color:#132A4F}
-h1{font-size:16px;color:#132A4F}h2{font-size:12px;color:#27498B;margin:14px 0 6px}th{background:#132A4F;color:#fff;text-align:left}.data td,.data th{border:1px solid #E5EAF0;padding:5px}
-.bar{background:#27498B;height:10px}.bars td{padding:2px 4px;border:0}
+@page{margin:36px 36px 48px}body{font:11px DejaVu Sans;color:#121840}table{width:100%;border-collapse:collapse;margin-bottom:14px}
+.kop td{border:0;border-bottom:3px solid #F2D200;padding-bottom:8px}.kop img{width:56px}.kop b{font-size:15px;color:#0B1680}
+h1{font-size:16px;color:#0B1680}h2{font-size:12px;color:#1526B0;margin:14px 0 6px}th{background:#0B1680;color:#fff;text-align:left}.data td,.data th{border:1px solid #E3E6F3;padding:5px}
+.bar{background:#1526B0;height:10px}.bars td{padding:2px 4px;border:0}
 </style>
 <table class="kop"><tr>@if($logo)<td style="width:66px"><img src="{{ $logo }}" alt=""></td>@endif<td><b>UNIVERSITAS UDAYANA</b><br>Direktorat Kemahasiswaan</td></tr></table>
 <h1>Rekapitulasi Kemahasiswaan</h1>

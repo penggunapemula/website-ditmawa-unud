@@ -2,7 +2,8 @@
 @section('title', $item->title)
 @section('description', (string) ($item->excerpt ?: Str::limit(strip_tags((string) $item->body), 150)))
 @section('content')
-<article class="article wrap-narrow">
+<div class="read-progress" data-read-progress aria-hidden="true"></div>
+<article class="article wrap-narrow" data-article>
     <nav class="crumbs" aria-label="Remah roti"><a href="{{ route('home') }}">Beranda</a><a href="{{ route('public.announcements') }}">Pengumuman</a></nav>
     @if($item->priority === 'penting')<x-badge tone="amber">Penting</x-badge>@endif
     <h1>{{ $item->title }}</h1>

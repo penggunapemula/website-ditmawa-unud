@@ -431,63 +431,7 @@
 <?php endif; ?>Menu</button>
 </nav>
 
-<dialog class="chat" id="chat" data-chat data-url="<?php echo e(route('live-chat.send')); ?>" aria-labelledby="chat-title">
-    <header><div><h2 id="chat-title">Live chat</h2><small data-chat-status><?php echo e($site->isOpenNow() === false ? 'Di luar jam layanan. Pesan dibalas saat operator aktif.' : ($site->service_hours ?: 'Tinggalkan pesan untuk operator.')); ?></small></div><button type="button" class="icon-btn" data-close aria-label="Tutup"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'x']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('icon'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes(['name' => 'x']); ?>
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
-<?php $attributes = $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
-<?php unset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
-<?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
-<?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
-<?php endif; ?></button></header>
-    <div class="chat-log" data-chat-log aria-live="polite">
-        <div class="chat-intro" data-chat-intro>
-            <p class="bubble from-ai">Halo! Saya asisten Direktorat Kemahasiswaan. Mau tanya soal apa?</p>
-            <div class="chat-chips" role="group" aria-label="Contoh pertanyaan"><?php $__currentLoopData = ['Beasiswa apa yang sedang dibuka?', 'Bagaimana alur daftar PKM?', 'Apa saja UKM yang ada?', 'Kontak dan jam layanan']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $q): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><button type="button" class="chip" data-chat-ask="<?php echo e($q); ?>"><?php echo e($q); ?></button><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
-            <p class="muted">Jawaban otomatis bisa keliru; periksa halaman sumbernya. Jangan kirim data pribadi.</p>
-        </div>
-    </div>
-    <form data-chat-form>
-        <label class="sr-only" for="chat-mode">Tujuan</label>
-        <select id="chat-mode" name="mode"><option value="ai">Asisten AI</option><option value="operator">Operator</option></select>
-        <button type="button" class="btn btn-ghost chat-handoff" data-chat-operator>Hubungi operator</button>
-        <label class="sr-only" for="chat-body">Pesan</label>
-        <input id="chat-body" name="body" maxlength="1000" required autocomplete="off" placeholder="Tulis pesan">
-        <button class="btn btn-primary" aria-label="Kirim"><?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
-<?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'send']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
-<?php $component->withName('icon'); ?>
-<?php if ($component->shouldRender()): ?>
-<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
-<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
-<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
-<?php endif; ?>
-<?php $component->withAttributes(['name' => 'send']); ?>
-<?php echo $__env->renderComponent(); ?>
-<?php endif; ?>
-<?php if (isset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
-<?php $attributes = $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
-<?php unset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
-<?php endif; ?>
-<?php if (isset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
-<?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
-<?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
-<?php endif; ?></button>
-        <small data-chat-sent aria-live="polite"></small>
-    </form>
-</dialog>
+<?php echo $__env->make('public.partials.live-chat', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 <div class="toasts" aria-live="polite" data-toasts></div>
 </body>
 </html>

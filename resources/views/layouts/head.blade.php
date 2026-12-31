@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#132A4F">
+<meta name="theme-color" content="#0B1680">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title', 'Beranda') | Ditmawa Universitas Udayana</title>
 <meta name="description" content="@yield('description', $site->site_description)">

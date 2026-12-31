@@ -3,7 +3,7 @@
     $data = collect($data);
     $max = max(1, (int) $data->max());
     $sum = max(1, (int) $data->sum());
-    $colors = ['#27498B', '#F2C200', '#7195D9', '#132A4F', '#C79F00', '#3A5FA8', '#40516B', '#DBE4FB'];
+    $colors = ['#1526B0', '#F2D200', '#8A98EE', '#0B1680', '#B39B00', '#2A3FD0', '#454D73', '#DDE1FB'];
     $n = max(1, $data->count());
 @endphp
 <figure {{ $attributes->merge(['class' => 'chart chart-'.$type]) }} data-chart>

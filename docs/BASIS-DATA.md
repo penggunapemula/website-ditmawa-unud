@@ -85,8 +85,9 @@ Dibuat dari skema hasil `php artisan migrate`. Sumber kebenarannya berkas migras
 | Tabel | Kolom |
 |---|---|
 | `aspirations` | id, ticket, secret_hash, category, body, name, contact, attachment, status, reply, replied_at, created_at, updated_at |
-| `live_chat_messages` | id, live_chat_id, sender, body, created_at, updated_at |
-| `live_chats` | id, name, mode, created_at, updated_at |
+| `live_chat_messages` | id, live_chat_id, sender, body, sources, client_id, helpful, created_at, updated_at |
+| `live_chat_templates` | id, title, body, created_at, updated_at |
+| `live_chats` | id, name, mode, status, closed_at, operator_read_id, visitor_read_id, created_at, updated_at |
 | `notifications` | id, type, notifiable_type, notifiable_id, data, read_at, created_at, updated_at |
 | `page_feedback` | id, path, helpful, created_at, updated_at |
 

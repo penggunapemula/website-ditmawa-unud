@@ -3,9 +3,9 @@
     position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 44px; padding: 10px 20px; border-radius: 99px; border: 1px solid var(--bd);
     background: var(--bg); color: var(--fg); font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer;
-    transition: transform var(--t) var(--ease), box-shadow var(--t), opacity var(--t);
+    transition: transform var(--t-fast) var(--ease), opacity var(--t-fast);
 }
-.btn:hover { color: var(--fg); transform: translateY(-1px); box-shadow: 0 6px 16px rgb(12 28 56 / .14); }
+.btn:hover { color: var(--fg); transform: translateY(-1px); box-shadow: 0 6px 16px rgb(7 15 92 / .14); }
 .btn:active { transform: translateY(0) scale(.98); }
 .btn:disabled, .btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-primary { --bg: var(--color-brand-700); --fg: #fff; }
@@ -21,12 +21,12 @@
 @keyframes spin { to { rotate: 1turn; } }
 
 .icon-btn { position: relative; display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
-.icon-btn:hover { background: rgb(39 73 139 / .10); color: inherit; }
+.icon-btn:hover { background: rgb(21 38 176 / .10); color: inherit; }
 .icon-btn .count { position: absolute; top: 2px; right: 0; }
 .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--color-amber); color: var(--color-brand-950); font-size: .75rem; font-weight: 750; }
 
 input:not([type='checkbox'], [type='radio'], [type='file'], [type='hidden']), select, textarea {
-    width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid #C9D2E0; border-radius: var(--radius-s);
+    width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid #CBD0EA; border-radius: var(--radius-s);
     background: #fff; color: var(--color-ink); font: inherit;
 }
 textarea { resize: vertical; }
@@ -54,7 +54,7 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .field-error { color: var(--color-bad); font-weight: 600; font-size: .9rem; }
 @media (max-width: 700px) { .form-grid { grid-template-columns: 1fr; } }
 
-.dropzone { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 2px dashed #B8C4D8; border-radius: var(--radius-s); background: var(--color-brand-50); }
+.dropzone { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 2px dashed #BCC2E4; border-radius: var(--radius-s); background: var(--color-brand-50); }
 .dropzone.is-over { border-color: var(--color-brand-700); background: var(--color-brand-100); }
 .dropzone img { width: 200px; max-height: 140px; object-fit: cover; border-radius: 10px; }
 
@@ -74,9 +74,9 @@ legend { font-weight: 700; margin-bottom: 8px; }
 
 .segmented { position: relative; display: inline-flex; max-width: 100%; overflow-x: auto; gap: 4px; padding: 4px; border-radius: 99px; background: var(--color-brand-100); }
 .segmented [role='tab'] { position: relative; z-index: 1; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 99px; background: transparent; color: var(--color-brand-900); font-weight: 650; white-space: nowrap; cursor: pointer; }
-.segmented [aria-selected='true'] { background: #fff; box-shadow: 0 2px 8px rgb(12 28 56 / .14); }
+.segmented [aria-selected='true'] { background: #fff; box-shadow: 0 2px 8px rgb(7 15 92 / .14); }
 .segmented.has-slider [aria-selected='true'] { background: transparent; box-shadow: none; }
-.segmented .slider { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 99px; background: #fff; box-shadow: 0 2px 8px rgb(12 28 56 / .14); transition: transform 280ms var(--spring), width 280ms var(--ease); }
+.segmented .slider { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 99px; background: #fff; box-shadow: 0 2px 8px rgb(7 15 92 / .14); transition: transform 280ms var(--spring); }
 
 .password { position: relative; }
 .password input { padding-right: 52px; }

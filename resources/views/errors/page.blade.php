@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} | Ditmawa Universitas Udayana</title>
     <style>
-        body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#06143D,#27498B);color:#fff;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;text-align:center}
+        body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#050A4A,#1526B0);color:#fff;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;text-align:center}
         img{width:72px}h1{margin:12px 0 4px}a,button{display:inline-block;margin:6px;padding:12px 20px;border-radius:99px;border:1px solid #ffffff55;color:#fff;background:#ffffff1f;font:inherit;text-decoration:none;cursor:pointer}
-        a.main{background:#F2C200;border-color:#F2C200;color:#0C1C38}input{padding:12px 16px;border-radius:99px;border:0;font:inherit;max-width:70vw}
+        a.main{background:#F2D200;border-color:#F2D200;color:#070F5C}input{padding:12px 16px;border-radius:99px;border:0;font:inherit;max-width:70vw}
     </style>
 </head>
 <body>

@@ -29,6 +29,7 @@ Tidak ada pendaftaran akun, akun mahasiswa, atau akun dosen.
 
 - Saran pencarian langsung, hitung mundur tenggat, tur layanan berbilah progres.
 - Bagan organisasi yang bisa dilipat dengan rincian dalam modal; filter layanan dengan sorotan kata.
+- Favorit pada Layanan dan Sistem Informasi; syarat beasiswa dibuka di tempat; filter prestasi dan galeri tanpa muat ulang.
 - Status dan cincin tenggat beasiswa, daftar periksa tersimpan; mosaik prestasi dan lightbox geser.
 - Alur pendaftaran bisa digeser dan posisinya diingat; klik tanggal agenda menyaring daftar.
 - Pratinjau dokumen PDF, bagikan, simpan.
@@ -36,7 +37,7 @@ Tidak ada pendaftaran akun, akun mahasiswa, atau akun dosen.
 - Di ponsel: filter menjadi panel bawah (bottom sheet), tabel menjadi kartu.
 - Animasi guliran dan perpindahan halaman hanya di peramban yang mendukung, dan mati bila pengunjung memilih kurangi animasi.
 
-**Operator:** dashboard, pengelolaan semua konten (aksi massal, ubah status dari daftar, pratinjau, jadwal terbit berita dan pengumuman, seret untuk mengurutkan), impor Excel/CSV, pustaka media, live chat, aspirasi, log aktivitas, Sampah 30 hari, cadangan data, pengaturan, profil akun, lupa kata sandi, keluar otomatis.
+**Operator:** dashboard, pengelolaan semua konten (aksi massal, ubah status dari daftar, pratinjau, jadwal terbit berita dan pengumuman, seret untuk mengurutkan), impor Excel/CSV, pustaka media, live chat dengan template balasan, aspirasi, log aktivitas, Sampah 30 hari, cadangan data, pengaturan, profil akun, lupa kata sandi, keluar otomatis.
 
 ## Persyaratan
 
@@ -61,7 +62,7 @@ php artisan serve
 
 Website: `http://localhost:8000`. Operator: `http://localhost:8000/operator/masuk`.
 
-Untuk MySQL, aktifkan baris `DB_*` di `.env` sebelum migrasi. **Database lama:** buat cadangan dulu. Ada migrasi proyek yang menghapus tabel modul Surat.
+Untuk MySQL, aktifkan baris `DB_*` di `.env` sebelum migrasi. **Memperbarui dari versi sebelumnya:** jalankan `php artisan migrate --force` lalu `npm run build`; migrasi live chat hanya menambah kolom dan tabel. **Database lama:** buat cadangan dulu. Ada migrasi proyek yang menghapus tabel modul Surat.
 
 ## Pengaturan `.env`
 
@@ -108,12 +109,28 @@ php artisan operator:buat
 | Mengganti berkas | Dokumen → **Ubah** → pilih berkas baru → Simpan |
 | Mengurutkan | Seret baris; papan ketik: Alt + panah |
 | Memulihkan yang terhapus | Website → Sampah (tersimpan 30 hari) |
+| Membalas live chat | Komunikasi → Live Chat (lihat [di bawah](#membalas-live-chat)) |
 | Membalas aspirasi | Komunikasi → Aspirasi dan Pengaduan |
 | Mengganti identitas situs | Website → Pengaturan |
 
+### Membalas live chat
+
+1. Buka **Komunikasi → Live Chat**. Percakapan baru muncul sendiri; jumlah yang belum dibalas terlihat di judul tab.
+2. Saring dengan **Belum dibalas**, **Aktif**, atau **Selesai**, atau cari nama, nomor, dan isi pesan. Daftar menampilkan paling banyak 100 percakapan terbaru.
+3. Pilih percakapan, tulis balasan, lalu tekan **Kirim balasan** atau Ctrl+Enter. Di ponsel, tombol panah kembali ke daftar.
+4. **Sisipkan template balasan** mengisi kotak balasan. Buat, ubah, atau hapus template lewat **Kelola template balasan**.
+5. **Tandai selesai** menutup percakapan; bisa dibuka lagi.
+6. Suara pesan baru mati secara bawaan; nyalakan lewat **Bunyikan suara pesan baru**.
+
 ## Asisten AI (live chat)
 
-Tombol **Tanya AI** di kanan bawah. Tanpa kunci pun chat tetap menjawab dengan mengutip data website; dengan kunci, jawabannya disusun AI.
+Tombol bulat di kanan bawah setiap halaman publik membuka panel chat. Pengunjung memilih **Asisten AI** atau **Operator** di bagian atas panel. Tanpa kunci, asisten tetap menjawab dengan mengutip data website dan chat operator berjalan seperti biasa; dengan kunci, jawaban asisten disusun AI.
+
+- Titik status hijau berarti dalam jam layanan, abu-abu di luar jam layanan. Jamnya diatur di **Website → Pengaturan**.
+- Enter mengirim, Shift+Enter baris baru, Esc menutup. Draf tersimpan selama tab terbuka.
+- Pesan yang gagal terkirim diberi tanda dan bisa dikirim ulang tanpa menjadi ganda.
+- Pembaruan memakai polling (4 detik saat panel terbuka, 20 detik saat tertutup) dan berhenti saat tab tidak aktif. Tidak perlu WebSocket atau layanan tambahan.
+- Pengunjung hanya bisa membaca percakapan milik sesinya sendiri.
 
 ### Memasang kunci gratis
 
@@ -219,7 +236,20 @@ Rincian: [docs/STRUKTUR-PROYEK.md](docs/STRUKTUR-PROYEK.md), [docs/BASIS-DATA.md
 
 ## Desain
 
-Palet ada di `resources/css/tokens.css` (navy `#06143D`, biru `#27498B`, emas `#F2C200`). Emas tidak dipakai sebagai warna teks di atas putih. Gerak diatur di `lingkar.css` dan `modern.css`. Komponen Blade: `x-badge`, `x-brand`, `x-chart`, `x-empty`, `x-flowchart`, `x-icon`, `x-orbit`, `x-page-head`, `x-sample`, `x-save`, `x-share`.
+Palet ada di `resources/css/tokens.css`. Ubah warna di berkas itu; email, PDF, grafik, dan `manifest.webmanifest` menyimpan salinan nilainya sendiri.
+
+| Nama | Nilai | Nama | Nilai |
+|---|---|---|---|
+| navy-950 | `#050A4A` | amber | `#F2D200` |
+| brand-950 | `#070F5C` | amber-soft | `#FFF8CC` |
+| brand-900 | `#0B1680` | amber-ink | `#5C4A00` |
+| brand-700 | `#1526B0` | bg | `#F6F7FC` |
+| brand-600 | `#2A3FD0` | ink | `#121840` |
+| brand-300 | `#8A98EE` | ink-2 | `#454D73` |
+| brand-100 | `#DDE1FB` | line | `#E3E6F3` |
+| brand-50 | `#F0F2FE` | | |
+
+Perbandingan sekitar 60% terang, 30% biru, 10% emas. Emas tidak dipakai sebagai warna teks di atas putih. Gerak: 150 ms (tombol), 250 ms (menu dan tab), 450 ms (panel), 700 ms (momen utama); hanya `transform` dan `opacity`, dan dimatikan bila pengunjung memilih kurangi animasi. Komponen Blade: `x-badge`, `x-brand`, `x-chart`, `x-empty`, `x-flowchart`, `x-icon`, `x-orbit`, `x-page-head`, `x-sample`, `x-save`, `x-share`.
 
 Tailwind hanya dipakai untuk tema dan preflight; kelas utilitas sengaja tidak diimpor agar tidak bentrok dengan kelas komponen.
 

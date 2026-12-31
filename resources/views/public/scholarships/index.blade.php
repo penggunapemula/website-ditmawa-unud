@@ -23,7 +23,9 @@
             @php($span = max(1, $s->open_at->diffInDays($s->close_at)))
             <li>
                 <div class="ring" style="--p:{{ $state === 'dibuka' ? min(100, round($s->daysLeft() / $span * 100)) : ($state === 'segera' ? 100 : 0) }}"><b>{{ $state === 'dibuka' ? $s->daysLeft() : '–' }}</b><small>{{ $state === 'dibuka' ? 'hari lagi' : $state }}</small></div>
-                <div><h2><a href="{{ route('scholarships.show', $s->slug) }}">{{ $s->name }}</a></h2><p>{{ $s->provider }} · {{ $s->type }}</p><p class="muted">{{ $s->open_at->translatedFormat('d M Y') }} sampai {{ $s->close_at->translatedFormat('d M Y') }}</p></div>
+                <div><h2><a href="{{ route('scholarships.show', $s->slug) }}">{{ $s->name }}</a></h2><p>{{ $s->provider }} · {{ $s->type }}</p><p class="muted">{{ $s->open_at->translatedFormat('d M Y') }} sampai {{ $s->close_at->translatedFormat('d M Y') }}</p>
+                    @if($need = array_merge($s->lines('requirements'), $s->lines('documents')))<details class="syarat"><summary>Lihat syarat</summary><ul>@foreach($need as $line)<li>{{ $line }}</li>@endforeach</ul></details>@endif
+                </div>
                 <x-badge :tone="['dibuka' => 'success', 'segera' => 'info', 'ditutup' => 'muted'][$state]">{{ ucfirst($state) }}</x-badge>
                 <x-save :id="'beasiswa-'.$s->id" :title="$s->name" :url="route('scholarships.show', $s->slug)" type="Beasiswa" :date="$s->close_at->toDateString()"/>
             </li>

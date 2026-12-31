@@ -29,6 +29,10 @@ foreach ($attributes->all() as $__key => $__value) {
 unset($__defined_vars, $__key, $__value); ?>
 <?php
 $p = [
+    'maximize' => '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
+    'minimize' => '<path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/>',
+    'headset' => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/>',
+    'sparkle' => '<path d="M12 3l2 6 6 3-6 3-2 6-2-6-6-3 6-3z"/>',
     'home' => '<path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/>',
     'search' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',

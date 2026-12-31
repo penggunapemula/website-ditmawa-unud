@@ -12,7 +12,7 @@
     </div>
 </div>
 @endif
-<div class="wrap section directory" data-directory>
+<div class="wrap section directory" data-directory data-highlight data-favorites="sistem">
     <aside class="filters">
         <label for="sys-q">Cari sistem</label><input id="sys-q" type="search" data-filter-text placeholder="Contoh: beasiswa">
         <fieldset><legend>Kategori</legend><button type="button" data-filter="" aria-pressed="true">Semua</button>@foreach($groups->keys() as $k)<button type="button" data-filter="{{ $k }}" aria-pressed="false">{{ $k }}</button>@endforeach</fieldset>
@@ -24,7 +24,7 @@
                     <li data-item data-category="{{ $category }}" data-text="{{ Str::lower($l->name.' '.$l->description) }}">
                         <a href="{{ $l->url }}" target="{{ $l->target }}" rel="noopener">
                             @if($l->logo)<img src="{{ Storage::url($l->logo) }}" alt="" width="40" height="40" loading="lazy">@else<x-icon name="link"/>@endif
-                            <span><strong>{{ $l->name }}</strong><small>{{ $l->description }}</small><small class="host">{{ parse_url($l->url, PHP_URL_HOST) }}</small></span><x-icon name="external"/>
+                            <span><strong data-mark>{{ $l->name }}</strong><small data-mark>{{ $l->description }}</small><small class="host">{{ parse_url($l->url, PHP_URL_HOST) }}</small></span><x-icon name="external"/>
                         </a>
                     </li>
                 @endforeach

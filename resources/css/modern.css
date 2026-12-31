@@ -36,10 +36,6 @@ h4 { font-size: clamp(1rem, .97rem + .2vw, 1.1rem); }
 .doc-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .doc-bar h2 { font-size: 1.1rem; min-width: 0; overflow-wrap: anywhere; }
 
-/* Akordeon membuka dan menutup dengan mulus di peramban yang mendukung. */
-.accordion { interpolate-size: allow-keywords; }
-.accordion::details-content { height: 0; overflow: clip; transition: height 260ms var(--ease), content-visibility 260ms allow-discrete; }
-.accordion[open]::details-content { height: auto; }
 
 /* Lembar filter di ponsel. */
 .filter-open, .filter-close { display: none; }
@@ -47,7 +43,7 @@ h4 { font-size: clamp(1rem, .97rem + .2vw, 1.1rem); }
     .toolbar.has-sheet .filter-open { display: inline-flex; }
     /* Disembunyikan sejak awal (bukan setelah skrip jalan) agar halaman tidak melompat. */
     html.js .public .toolbar:has(> select):not(.is-sheet-open) > :is(select, a.btn, button[type='button']:not(.filter-open)) { display: none; }
-    .toolbar.has-sheet.is-sheet-open { position: fixed; z-index: 55; inset: auto 0 0 0; max-height: 80dvh; overflow-y: auto; flex-direction: column; align-items: stretch; margin: 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); border-radius: var(--radius) var(--radius) 0 0; background: #fff; box-shadow: 0 0 0 100vmax rgb(6 20 61 / .5); animation: slide-up 260ms var(--ease); }
+    .toolbar.has-sheet.is-sheet-open { position: fixed; z-index: 55; inset: auto 0 0 0; max-height: 80dvh; overflow-y: auto; flex-direction: column; align-items: stretch; margin: 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); border-radius: var(--radius) var(--radius) 0 0; background: #fff; box-shadow: 0 0 0 100vmax rgb(5 10 74 / .5); animation: slide-up 260ms var(--ease); }
     .toolbar.has-sheet.is-sheet-open > * { flex: none; width: 100%; }
     .toolbar.has-sheet.is-sheet-open > .filter-open { display: none; }
     .toolbar.has-sheet.is-sheet-open > .filter-close { display: inline-flex; align-self: flex-end; width: auto; }
@@ -111,7 +107,7 @@ h4 { font-size: clamp(1rem, .97rem + .2vw, 1.1rem); }
 .flow-panel h3 { font-size: 1.05rem; }
 
 /* Tombol ke atas, di atas tombol asisten */
-.to-top { position: fixed; z-index: 23; right: 19px; bottom: calc(148px + env(safe-area-inset-bottom)); width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(var(--color-amber) var(--read, 0%), rgb(39 73 139 / .18) 0); box-shadow: 0 8px 20px rgb(12 28 56 / .22); cursor: pointer; isolation: isolate; }
+.to-top { position: fixed; z-index: 23; right: 19px; bottom: calc(148px + env(safe-area-inset-bottom)); width: 46px; height: 46px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(var(--color-amber) var(--read, 0%), rgb(21 38 176 / .18) 0); box-shadow: 0 8px 20px rgb(7 15 92 / .22); cursor: pointer; isolation: isolate; }
 .to-top[hidden] { display: none; }
 .to-top::before { content: ''; position: absolute; inset: 3px; z-index: -1; border-radius: 50%; background: #fff; }
 .to-top svg { width: 20px; height: 20px; fill: none; stroke: var(--color-brand-900); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -120,6 +116,6 @@ h4 { font-size: clamp(1rem, .97rem + .2vw, 1.1rem); }
 
 /* Kilau pada tombol utama saat disentuh kursor */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .public .btn-primary { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%); background-size: 250% 100%; background-position: 150% 0; transition: background-position 600ms var(--ease), transform 200ms var(--ease); }
+    .public .btn-primary { background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%); background-size: 250% 100%; background-position: 150% 0; transition: transform 200ms var(--ease); }
     .public .btn-primary:hover { background-position: -50% 0; transform: translateY(-1px); }
 }

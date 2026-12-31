@@ -92,7 +92,13 @@ export default function filters() {
             const page = new DOMParser().parseFromString(await response.text(), 'text/html');
             const fresh = page.querySelector(form.dataset.ajaxFilter);
             const before = target.cloneNode(true);
-            target.replaceChildren(...fresh.childNodes);
+            const swap = () => {
+                target.replaceChildren(...fresh.childNodes);
+                if (store.get('prestasi-list', false)) $('#prestasi-list', target)?.classList.add('is-list');
+            };
+            /* Susunan baru meluncur dari yang lama bila peramban mendukung. */
+            if (document.startViewTransition && !reducedMotion()) await document.startViewTransition(swap).updateCallbackDone;
+            else swap();
             morph(before, target);
             history.replaceState(null, '', url);
         } catch {
